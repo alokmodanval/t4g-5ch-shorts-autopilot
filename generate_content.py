@@ -177,15 +177,38 @@ Return ONLY valid JSON (~95-115 words total across 4 beats, 100% scientifically 
 
     if ch_key == "ch4_sheru":
         idx = int(state.get("sheru_topic_index", 0))
+        genres = [
+            "Space & Science Wonder",
+            "Jungle Adventure",
+            "Clever Panchatantra-Style Fable",
+            "Bedtime Magic & Wonder",
+            "Eco & Nature Discovery",
+            "School Curiosity & Puzzle",
+        ]
+        heroes = [
+            "Chhote Sheru (brave lion cub)",
+            "Tara (curious young space-science explorer)",
+            "Rocky Robot (friendly mini helper bot)",
+            "Cheeku Tota (bright green parrot)",
+            "Golu Haathi (gentle wise baby elephant)",
+            "Tinku Kachhua (calm clever turtle)",
+            "Meenu Billi (inquisitive little cat)",
+        ]
+        genre = genres[idx % len(genres)]
+        featured_hero = heroes[idx % len(heroes)]
         if idx < len(SHERU_MORAL_THEMES):
             title_theme, plot = SHERU_MORAL_THEMES[idx]
-            theme_block = f"THEME: {title_theme}\nPLOT: {plot}"
+            theme_block = f"GENRE: {genre}\nTHEME: {title_theme}\nPLOT: {plot}"
             topic_val = title_theme
         else:
-            theme_block = "Invent a COMPLETELY NEW joyful kids moral story (different adventure, different moral: e.g. kindness, gratitude, brushing teeth, helping parents, safety, curiosity, truthfulness, saving trees) NOT similar to any previous story."
+            theme_block = (
+                f"GENRE: {genre}\n"
+                f"MAIN HERO CHARACTER FOR THIS EPISODE: {featured_hero} (optionally joined by 1-2 buddies from Chhote Sheru, Cheeku Tota, Golu Haathi, Tinku Kachhua, Meenu Billi, Rocky Robot, Tara).\n"
+                "Invent a COMPLETELY NEW joyful kids story in this genre with a fresh setting, clever plot twist, and uplifting moral or fun discovery (NOT similar to any previous story)."
+            )
             topic_val = "Unique 6 word story title"
         extra["sheru_theme"] = topic_val
-        prompt = f"""Write a sweet, cheerful Hindi/Hinglish kids moral story Short starring superhero lion cub Chhote Sheru & friends (Cheeku parrot, Golu rabbit, Chintu squirrel).
+        prompt = f"""Write a sweet, imaginative Hindi/Hinglish kids story Short for 'The Sheru Verse' universe, starring multiple memorable characters (not always the same hero) across varied kid-friendly genres!
 {theme_block}
 AVOID PREVIOUS STORIES (DO NOT REPEAT): {avoid}
 
@@ -193,14 +216,14 @@ Return ONLY valid JSON (~95-115 words total across 4 beats, 22-30 words per beat
 {{
   "topic_short": "{topic_val}",
   "hud_tag": "KIDS STORY",
-  "yt_title": "Cute Hindi/Hinglish kids title under 88 chars ending with #Shorts",
-  "yt_description": "Short heartwarming story summary + moral + LIKE & SUBSCRIBE The Sheru Verse (NO < or >)",
-  "yt_tags": ["The Sheru Verse", "Chhote Sheru", "Kids Hindi Story", "Moral Story", "Shorts"],
+  "yt_title": "Cute Hindi/Hinglish kids title featuring the main character under 88 chars ending with #Shorts",
+  "yt_description": "Short heartwarming story summary + moral/wonder + LIKE & SUBSCRIBE The Sheru Verse (NO < or >)",
+  "yt_tags": ["The Sheru Verse", "Hindi Kids Story", "Moral Story", "Chhote Sheru", "Shorts"],
   "beats": [
-    {{"id": "b1", "kicker": "JUNGLE GARDEN STORY", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 1 setup in warm Hindi", "caption_lines": ["<=34 chars", "<=34 chars", "<=34 chars"]}},
-    {{"id": "b2", "kicker": "PROBLEM TIME", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 2 gentle mistake/problem", "caption_lines": ["...", "...", "..."]}},
-    {{"id": "b3", "kicker": "CHHOTE SHERU HERO!", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 3 superhero Chhote Sheru kind solution", "caption_lines": ["...", "...", "..."]}},
-    {{"id": "b4", "kicker": "AAJ KI SEEKH", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 4 moral lesson + The Sheru Verse like & subscribe", "caption_lines": ["...", "...", "..."], "strip": "LIKE & SUBSCRIBE THE SHERU VERSE!"}}
+    {{"id": "b1", "kicker": "SHORT STORY GENRE KICKER", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 1 setup introducing this episode's hero & setting in warm Hindi", "caption_lines": ["<=34 chars", "<=34 chars", "<=34 chars"]}},
+    {{"id": "b2", "kicker": "TWIST OR PUZZLE", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 2 gentle mistake, mystery, or adventure hurdle", "caption_lines": ["...", "...", "..."]}},
+    {{"id": "b3", "kicker": "HERO SMART ACTION!", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 3 how this episode's main character solves it kindly or cleverly", "caption_lines": ["...", "...", "..."]}},
+    {{"id": "b4", "kicker": "AAJ KI SEEKH", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 4 moral/takeaway + The Sheru Verse like & subscribe", "caption_lines": ["...", "...", "..."], "strip": "LIKE & SUBSCRIBE THE SHERU VERSE!"}}
   ]
 }}"""
         return prompt, extra

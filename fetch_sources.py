@@ -60,11 +60,13 @@ EDU_CURATED_TOPICS = [
 ]
 
 SHERU_MORAL_THEMES = [
-    ("Chhote Sheru Aur Guddu Bandar Ka Sabr (Patience)", "Guddu impatiently plucks unripe mangoes while Chhote Sheru waits and cares for the tree until sweet golden mangoes ripen."),
-    ("Chhote Sheru Aur Cheeku Ka Time Table (Punctuality)", "Cheeku forgets morning playtime by sleeping late; Chhote Sheru teaches simple joyful morning discipline so no friend misses fun."),
-    ("Chhote Sheru Aur Golu Ka Paani Bachao Mission (Sharing & Conservation)", "Leaving taps open dries the garden pond; Chhote Sheru and friends fix leaks and share clean water."),
-    ("Chhote Sheru Aur Tinku Kachhua Ki Himmat (Never Give Up)", "Tinku feels too slow for the forest treasure trail, until Chhote Sheru shows steady small steps win cleanly."),
-    ("Chhote Sheru Aur Meenu Billi Ka Safai Abhiyaan (Cleanliness)", "Litter spoils the picnic meadow; Chhote Sheru inspires everyone to sort leaves and wrappers into bright bins."),
+    ("Tara Aur Rocky Robot Ki Chaand Yatra (Space Wonder)", "Curious little Tara builds a cardboard-and-starlight mini rocket with Rocky Robot to learn why the moon changes shapes and how sharing curiosity makes big dreams fly."),
+    ("Chhote Sheru Aur Guddu Bandar Ka Sabr (Jungle Adventure)", "Guddu impatiently plucks unripe mangoes while Chhote Sheru cares for the tree until sweet golden mangoes ripen for everyone."),
+    ("Tinku Kachhua Aur Chalak Lomdi Ki Paheli (Clever Fable)", "A sly fox tries to trick forest friends over the river bridge, until calm Tinku Kachhua solves the riddle using smart observation instead of panic."),
+    ("Cheeku Tota Aur Jugnuon Ka Khoya Raasta (Bedtime Magic)", "Little Cheeku loses his nest path at dusk, and gentle fireflies guide him home safely while teaching why darkness helps stars and nature rest."),
+    ("Golu Haathi Ka Jadoo Beej Aur Baarish (Eco Mystery)", "Golu Haathi wonders where giant banyan trees come from; Chintu squirrel shows how one tiny seed plus patience, soil, and raindrops grows a whole forest."),
+    ("Meenu Billi Aur Ghumte Taaron Ka Sawaal (Science Mystery)", "Meenu Billi stays puzzled why shadows shrink at noon and grow long at evening, until friends act out a playful torch-and-ball earth spin game."),
+    ("Rocky Robot Aur Paani Bachao Mission (Teamwork & Kindness)", "When the meadow pond runs low in summer, Rocky Robot, Chhote Sheru, and Golu Haathi team up to fix leaking stones and save every drop."),
 ]
 
 
