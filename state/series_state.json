@@ -1,0 +1,35 @@
+{
+  "next_dharma_day": 5,
+  "completed_days": [1, 2, 3, 4],
+  "edu_topic_index": 0,
+  "sheru_topic_index": 0,
+  "recent_topics": {
+    "ch1_t4g": [
+      "OpenAI vs Apple 12 Counterclaims Hardware Trade Secrets",
+      "Switzerland BACS Autonomous AI Agent Cyberattacks"
+    ],
+    "ch2_tools4genz": [
+      "Cursor Grok Build Rebrand and Amazon Ergo 1.1T Open-Weight Model",
+      "BYOK + NVIDIA OpenShell CNCF Sandbox"
+    ],
+    "ch3_edu": [
+      "Why Sky is Blue and Sunset is Red Rayleigh Scattering",
+      "ISS 89 Percent Gravity Continuous Free Fall",
+      "Faraday Cage Lift Network Drop",
+      "Bernoulli Fast Train Suction",
+      "Moon Escape Velocity"
+    ],
+    "ch4_sheru": [
+      "Chhote Sheru and Chintu Gilahari Teamwork Broken Swing",
+      "Chhote Sheru and Cheeku Tota Honesty Story",
+      "Chhote Sheru Pyasa Paudha Save Water",
+      "Chhote Sheru Suraj Dada Wake Up Early"
+    ],
+    "ch5_dharma": [
+      "Rigveda 1.1.1",
+      "Rigveda 1.1.2",
+      "Rigveda 1.1.3",
+      "Rigveda 1.1.4"
+    ]
+  }
+}

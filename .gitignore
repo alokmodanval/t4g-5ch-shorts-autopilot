@@ -1,0 +1,7 @@
+secrets/
+.env
+output/
+*.mp4
+*.m4a
+__pycache__/
+state/pending_uploads.json

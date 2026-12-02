@@ -1,0 +1,358 @@
+# -*- coding: utf-8 -*-
+"""Zero-Antigravity-Token content planner (Gemini Flash / Gemma 4) + Female TTS synthesizer."""
+import json
+import os
+import re
+import subprocess
+import time
+import wave
+from pathlib import Path
+from google import genai
+from google.genai import types
+
+from config import CHANNELS, OUTPUT_DIR, get_ffmpeg, get_gemini_api_key
+from fetch_sources import (
+    EDU_CURATED_TOPICS,
+    SHERU_MORAL_THEMES,
+    fetch_dev_tools_candidates,
+    fetch_recent_yt_titles,
+    fetch_tech_news_candidates,
+    get_next_dharma_verse,
+)
+
+TEXT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.7-flash", "gemini-3.6-flash", "gemma-4-31b-it", "gemini-3.8-flash", "gemma-4-26b-a4b-it"]
+
+
+def _extract_json(text: str) -> dict:
+    s = text.strip()
+    m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", s, re.DOTALL)
+    if m:
+        s = m.group(1)
+    else:
+        i0, i1 = s.find("{"), s.rfind("}")
+        if i0 != -1 and i1 != -1:
+            s = s[i0:i1 + 1]
+    return json.loads(s)
+
+
+def _normalize_plan(data: dict) -> dict:
+    assert "beats" in data and len(data["beats"]) == 4, "Need exactly 4 beats"
+    tot_words = 0
+    for idx, b in enumerate(data["beats"], 1):
+        b["id"] = b.get("id") or f"b{idx}"
+        spoken = b.get("spoken") or b.get("narration") or b.get("script") or b.get("text")
+        if not spoken or not str(spoken).strip():
+            raise ValueError(f"Beat {idx} missing 'spoken' text")
+        b["spoken"] = str(spoken).strip()
+        tot_words += len(b["spoken"].split())
+        b["kicker"] = str(b.get("kicker") or "HIGHLIGHT")[:38]
+        b["title_top"] = str(b.get("title_top") or "")[:32]
+        b["title_accent"] = str(b.get("title_accent") or "")[:34]
+        caps = b.get("caption_lines") or [b["spoken"][:34]]
+        b["caption_lines"] = [str(c).strip()[:42] for c in caps if str(c).strip()] or [b["spoken"][:34]]
+    assert tot_words >= 45, f"Script too short ({tot_words} words)"
+    return data
+
+
+def _call_llm_json(client: genai.Client, prompt: str) -> dict:
+    last_err = None
+    for mdl in TEXT_MODELS:
+        for attempt in range(2):
+            try:
+                print(f"  Planning script via {mdl} (try {attempt+1})...")
+                cfg_kw = {}
+                if mdl.startswith("gemini-"):
+                    cfg_kw["config"] = types.GenerateContentConfig(response_mime_type="application/json")
+                resp = client.models.generate_content(model=mdl, contents=prompt, **cfg_kw)
+                data = _normalize_plan(_extract_json(resp.text or ""))
+                return data
+            except Exception as e:
+                last_err = e
+                print(f"    {mdl} retry: {str(e)[:140]}")
+                time.sleep(2.0)
+    raise RuntimeError(f"All text planning models failed: {last_err}")
+
+
+def _sanitize_desc(txt: str) -> str:
+    return txt.replace("<", "(").replace(">", ")").strip()[:4500]
+
+
+def _build_prompt(ch_key: str, state: dict, recent_titles: list[str]) -> tuple[str, dict]:
+    avoid = "; ".join(recent_titles[:20] + state.get("recent_topics", {}).get(ch_key, [])[:30])
+    extra = {}
+
+    if ch_key == "ch1_t4g":
+        cands = fetch_tech_news_candidates()
+        feed_txt = "\n".join(f"- {c['title']} ({c['summary'][:140]})" for c in cands[:12])
+        prompt = f"""Pick ONE fresh, factual, high-impact tech/AI/cybersecurity news story from these feeds that is NOT in already-covered topics.
+ALREADY COVERED (DO NOT REPEAT): {avoid}
+LIVE FEEDS:
+{feed_txt}
+
+Return ONLY valid JSON with crisp natural Romanized Hinglish narration for a 4-beat YouTube Short (total ~85-105 words spoken across 4 beats):
+{{
+  "topic_short": "5 word topic summary",
+  "hud_tag": "MAX 18 CHARS CAPS",
+  "yt_title": "Catchy Hinglish YT Shorts title under 88 chars ending with #Shorts",
+  "yt_description": "4 crisp factual Hinglish bullet points + subscribe @t4g_tech_news CTA + hashtags (NO angle brackets < or >)",
+  "yt_tags": ["T4G", "TechNewsHindi", "AI", "Shorts"],
+  "beats": [
+    {{"id": "b1", "kicker": "MAX 32 CHARS", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "22-26 word energetic Hinglish hook with exact fact", "caption_lines": ["<=34 chars line 1", "<=34 chars line 2", "<=34 chars line 3"], "strip": "Short 1-line summary max 64 chars"}},
+    {{"id": "b2", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "...", "bar_label": "SHORT METRIC TITLE", "bar_value": "EXACT NUMBER OR STAT", "bar_pct": 82}},
+    {{"id": "b3", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "..."}},
+    {{"id": "b4", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "Wrap-up + impact + T4G subscribe CTA in Hinglish", "caption_lines": ["...", "...", "..."], "strip": "SUBSCRIBE T4G FOR DAILY TECH NEWS"}}
+  ]
+}}"""
+        return prompt, extra
+
+    if ch_key == "ch2_tools4genz":
+        cands = fetch_dev_tools_candidates()
+        feed_txt = "\n".join(f"- {c['title']} ({c['summary'][:140]})" for c in cands[:12])
+        prompt = f"""Pick ONE fresh AI developer tool, CLI agent, open-source repo, or coding framework story from these feeds NOT in already-covered topics.
+ALREADY COVERED: {avoid}
+LIVE DEV FEEDS:
+{feed_txt}
+
+Return ONLY valid JSON for a 4-beat Hinglish Short (~85-105 words total):
+{{
+  "topic_short": "5 word dev topic",
+  "hud_tag": "MAX 18 CHARS CAPS",
+  "yt_title": "Catchy Hinglish developer YT title under 88 chars ending with #Shorts",
+  "yt_description": "Practical dev workflow breakdown in Hinglish + subscribe @tools4genz CTA + hashtags (NO < or >)",
+  "yt_tags": ["Tools4genz", "AIDevTools", "Coding", "Shorts"],
+  "beats": [
+    {{"id": "b1", "kicker": "MAX 32 CHARS", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "22-26 word Hinglish developer hook", "caption_lines": ["<=34 chars", "<=34 chars", "<=34 chars"], "strip": "Short summary <=64 chars"}},
+    {{"id": "b2", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "...", "bar_label": "TOOL ARCHITECTURE METRIC", "bar_value": "KEY SPEC", "bar_pct": 86}},
+    {{"id": "b3", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "..."}},
+    {{"id": "b4", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "Actionable takeaway + Tools4genz subscribe CTA", "caption_lines": ["...", "...", "..."], "strip": "SUBSCRIBE TOOLS4GENZ FOR AI DEV TOOLS"}}
+  ]
+}}"""
+        return prompt, extra
+
+    if ch_key == "ch3_edu":
+        idx = int(state.get("edu_topic_index", 0))
+        if idx < len(EDU_CURATED_TOPICS):
+            edu = EDU_CURATED_TOPICS[idx]
+            extra["edu_item"] = edu
+            prompt = f"""Write an accurate, exciting Hinglish JEE/NEET/NCERT Physics explanation Short strictly on this verified concept:
+CONCEPT: {edu['topic']}
+VERIFIED PHYSICS FACT: {edu['fact']}
+FORMULA: {edu['formula']}
+EXAM TAG: {edu['exam']}
+
+Return ONLY valid JSON (~95-115 words total across 4 beats):
+{{
+  "topic_short": "{edu['topic']}",
+  "hud_tag": "JEE / NEET SCIENCE",
+  "yt_title": "Punchy Hinglish Science YT title under 88 chars ending with #Shorts",
+  "yt_description": "Clear concept bullets + exact formula + T4G Education subscribe CTA (NO < or >)",
+  "yt_tags": ["T4G Education", "Physics", "JEE", "NEET", "Shorts"],
+  "beats": [
+    {{"id": "b1", "kicker": "{edu['exam']}", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "Curiosity hook question in Hinglish", "caption_lines": ["<=34 chars", "<=34 chars", "<=34 chars"], "strip": "Concept trigger <=64 chars"}},
+    {{"id": "b2", "kicker": "CORE PHYSICS LAW", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "Explain exact formula clearly in Hinglish", "caption_lines": ["...", "...", "..."], "strip": "{edu['formula']}"}},
+    {{"id": "b3", "kicker": "REAL NUMBER PROOF", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "Give exact real numerical comparison from verified fact", "caption_lines": ["...", "...", "..."], "strip": "Verified quantitative contrast", "bars": {json.dumps(edu['bars'])}}},
+    {{"id": "b4", "kicker": "EXAM TAKEAWAY", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "Everyday intuition recap + T4G Education subscribe CTA", "caption_lines": ["...", "...", "..."], "strip": "SUBSCRIBE T4G EDUCATION FOR JEE / NEET"}}
+  ]
+}}"""
+        else:
+            prompt = f"""Pick ONE brand-new everyday Physics, Chemistry, Math, or Space Science mystery (NCERT Class 9-12 / JEE / NEET) that is COMPLETELY DIFFERENT from all already-covered topics.
+ALREADY COVERED (DO NOT REPEAT): {avoid}
+
+Return ONLY valid JSON (~95-115 words total across 4 beats, 100% scientifically accurate real constants & formula):
+{{
+  "topic_short": "5 word science topic",
+  "img_query": "3 word Wikimedia photo search query",
+  "hud_tag": "JEE / NEET SCIENCE",
+  "yt_title": "Punchy Hinglish Science YT title under 88 chars ending with #Shorts",
+  "yt_description": "Clear concept bullets + exact formula + T4G Education subscribe CTA (NO < or >)",
+  "yt_tags": ["T4G Education", "Physics", "JEE", "NEET", "Shorts"],
+  "beats": [
+    {{"id": "b1", "kicker": "NCERT / JEE / NEET", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "Curiosity hook question in Hinglish", "caption_lines": ["<=34 chars", "<=34 chars", "<=34 chars"], "strip": "Concept trigger <=64 chars"}},
+    {{"id": "b2", "kicker": "CORE SCIENTIFIC LAW", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "Explain exact formula/law clearly in Hinglish", "caption_lines": ["...", "...", "..."], "strip": "Exact formula <=60 chars"}},
+    {{"id": "b3", "kicker": "REAL NUMBER PROOF", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "Exact numerical contrast from established science", "caption_lines": ["...", "...", "..."], "strip": "Quantitative comparison", "bars": [["Label A", "Value A", 90], ["Label B", "Value B", 35]]}},
+    {{"id": "b4", "kicker": "EXAM TAKEAWAY", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "Everyday intuition recap + T4G Education subscribe CTA", "caption_lines": ["...", "...", "..."], "strip": "SUBSCRIBE T4G EDUCATION FOR JEE / NEET"}}
+  ]
+}}"""
+        return prompt, extra
+
+    if ch_key == "ch4_sheru":
+        idx = int(state.get("sheru_topic_index", 0))
+        if idx < len(SHERU_MORAL_THEMES):
+            title_theme, plot = SHERU_MORAL_THEMES[idx]
+            theme_block = f"THEME: {title_theme}\nPLOT: {plot}"
+            topic_val = title_theme
+        else:
+            theme_block = "Invent a COMPLETELY NEW joyful kids moral story (different adventure, different moral: e.g. kindness, gratitude, brushing teeth, helping parents, safety, curiosity, truthfulness, saving trees) NOT similar to any previous story."
+            topic_val = "Unique 6 word story title"
+        extra["sheru_theme"] = topic_val
+        prompt = f"""Write a sweet, cheerful Hindi/Hinglish kids moral story Short starring superhero lion cub Chhote Sheru & friends (Cheeku parrot, Golu rabbit, Chintu squirrel).
+{theme_block}
+AVOID PREVIOUS STORIES (DO NOT REPEAT): {avoid}
+
+Return ONLY valid JSON (~95-115 words total across 4 beats, 22-30 words per beat, child-friendly warm Hindi):
+{{
+  "topic_short": "{topic_val}",
+  "hud_tag": "KIDS STORY",
+  "yt_title": "Cute Hindi/Hinglish kids title under 88 chars ending with #Shorts",
+  "yt_description": "Short heartwarming story summary + moral + LIKE & SUBSCRIBE The Sheru Verse (NO < or >)",
+  "yt_tags": ["The Sheru Verse", "Chhote Sheru", "Kids Hindi Story", "Moral Story", "Shorts"],
+  "beats": [
+    {{"id": "b1", "kicker": "JUNGLE GARDEN STORY", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 1 setup in warm Hindi", "caption_lines": ["<=34 chars", "<=34 chars", "<=34 chars"]}},
+    {{"id": "b2", "kicker": "PROBLEM TIME", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 2 gentle mistake/problem", "caption_lines": ["...", "...", "..."]}},
+    {{"id": "b3", "kicker": "CHHOTE SHERU HERO!", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 3 superhero Chhote Sheru kind solution", "caption_lines": ["...", "...", "..."]}},
+    {{"id": "b4", "kicker": "AAJ KI SEEKH", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 4 moral lesson + The Sheru Verse like & subscribe", "caption_lines": ["...", "...", "..."], "strip": "LIKE & SUBSCRIBE THE SHERU VERSE!"}}
+  ]
+}}"""
+        return prompt, extra
+
+    if ch_key == "ch5_dharma":
+        verse = get_next_dharma_verse(state)
+        extra["verse"] = verse
+        prompt = f"""Create a respectful, GenZ-relatable Hinglish explanation script strictly grounded ONLY in this verified Vedic verse and scholarly commentaries (DO NOT invent anything outside these references):
+DAY NUMBER: {verse['day']}
+REFERENCE: {verse['ref']} (Rishi {verse['rishi']}, Devata {verse['devata']}, Chhandas {verse['chhandas']})
+DEVANAGARI: {verse['devanagari']}
+IAST: {verse['iast']}
+PADAPATHA: {json.dumps(verse['padapatha_focus'], ensure_ascii=False)}
+BHASHYAS: {json.dumps(verse['bhashyas'], ensure_ascii=False)}
+
+Return ONLY valid JSON (~95-115 words total across 4 beats):
+{{
+  "topic_short": "Day {verse['day']} {verse['ref']}",
+  "hud_tag": "{verse['ref'].upper()}",
+  "yt_title": "Day {verse['day']}: Catchy authentic {verse['ref']} GenZ title under 88 chars | T4G Dharma #Shorts",
+  "yt_description": "T4G Dharma Day {verse['day']} with exact Devanagari mantra, Rishi/Devata/Chhandas, Sayana, Dayananda & scholarly references (NO < or >)",
+  "yt_tags": ["T4G Dharma", "{verse['ref']}", "Day {verse['day']}", "Rigveda", "Sanatana Dharma", "Shorts"],
+  "beats": [
+    {{"id": "b1", "kicker": "DAY {verse['day']} • {verse['ref'].upper()}", "title_top": "MAX 24 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Hook mentioning Day {verse['day']} & reciting crisp mantra essence in Hinglish", "caption_lines": ["<=34 chars", "<=34 chars", "<=34 chars"]}},
+    {{"id": "b2", "kicker": "WORD-BY-WORD PADAPATHA", "title_top": "PADAPATHA MEANING", "title_accent": "{verse['ref'].upper()}", "spoken": "Explain key Sanskrit words accurately in Hinglish", "caption_lines": ["...", "...", "..."]}},
+    {{"id": "b3", "kicker": "VERIFIED COMMENTARIES", "title_top": "SAYANA & DAYANANDA", "title_accent": "SCHOLARLY CROSS-CHECK", "spoken": "Cite Sayana, Swami Dayananda & Vedic scholarship accurately in Hinglish", "caption_lines": ["...", "...", "..."]}},
+    {{"id": "b4", "kicker": "GENZ TAKEAWAY • DAY {verse['day']}", "title_top": "MAX 24 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Practical life takeaway + Day {verse['day']+1} T4G Dharma subscribe CTA", "caption_lines": ["...", "...", "..."], "strip": "DAY {verse['day']+1} NEXT • SUBSCRIBE @T4G_Dharma"}}
+  ]
+}}"""
+        return prompt, extra
+
+    raise ValueError(f"Unknown channel {ch_key}")
+
+
+def _save_pcm_wav(pcm: bytes, path: Path) -> None:
+    if pcm[:4] == b"RIFF":
+        path.write_bytes(pcm)
+    else:
+        with wave.open(str(path), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(24000)
+            wf.writeframes(pcm)
+
+
+def _probe_dur(ffmpeg: str, path: Path) -> float:
+    p = subprocess.run([ffmpeg, "-i", str(path)], capture_output=True, text=True)
+    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", p.stderr)
+    if not m:
+        raise RuntimeError(f"Duration probe failed for {path}")
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+
+
+def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_lookup: bool = False) -> dict:
+    """Plan script (Gemini Flash/Gemma) + synthesize 4 female voice beats (Gemini TTS) cleanly."""
+    cfg = CHANNELS[ch_key]
+    ffmpeg = get_ffmpeg()
+    client = genai.Client(api_key=get_gemini_api_key(), http_options={"api_version": "v1beta"})
+
+    ch_out = OUTPUT_DIR / run_tag / ch_key
+    audio_dir = ch_out / "audio"
+    audio_dir.mkdir(parents=True, exist_ok=True)
+    pkg_file = ch_out / "content_package.json"
+
+    if pkg_file.exists():
+        existing = json.loads(pkg_file.read_text(encoding="utf-8"))
+        if all(Path(b["wav"]).exists() for b in existing["beats"]):
+            print(f"[{ch_key}] CACHED script+audio -> {existing['total_speech']}s")
+            return existing
+
+    recent = [] if skip_yt_lookup else fetch_recent_yt_titles(ch_key)
+    prompt, extra = _build_prompt(ch_key, state, recent)
+    plan = _call_llm_json(client, prompt)
+    plan["yt_description"] = _sanitize_desc(plan["yt_description"])
+    plan["yt_title"] = plan["yt_title"][:98]
+
+    # Synthesize 4 female voice beats
+    tot_dur = 0.0
+    for idx, beat in enumerate(plan["beats"], 1):
+        bid = beat.get("id") or f"b{idx}"
+        beat["id"] = bid
+        raw_wav = audio_dir / f"{bid}_raw.wav"
+        clean_wav = audio_dir / f"{bid}.wav"
+
+        if not raw_wav.exists() or raw_wav.stat().st_size < 10_000:
+            pcm = None
+            last_err = None
+            for mdl in cfg["tts_models"]:
+                for _ in range(2):
+                    try:
+                        print(f"  [{ch_key}] TTS {bid} via {mdl} ({cfg['voice']})...")
+                        resp = client.models.generate_content(
+                            model=mdl,
+                            contents=beat["spoken"],
+                            config=types.GenerateContentConfig(
+                                response_modalities=["AUDIO"],
+                                speech_config=types.SpeechConfig(
+                                    voice_config=types.VoiceConfig(
+                                        prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=cfg["voice"])
+                                    )
+                                ),
+                            ),
+                        )
+                        for part in resp.parts:
+                            if getattr(part, "inline_data", None) and part.inline_data.data:
+                                pcm = part.inline_data.data
+                                break
+                        if pcm:
+                            break
+                    except Exception as e:
+                        last_err = e
+                        time.sleep(2.5)
+                if pcm:
+                    break
+            if not pcm:
+                raise RuntimeError(f"TTS failed for {ch_key}/{bid}: {last_err}")
+            _save_pcm_wav(pcm, raw_wav)
+
+        subprocess.run([
+            ffmpeg, "-y", "-i", str(raw_wav),
+            "-af", (
+                f"silenceremove=start_periods=1:start_silence=0.04:start_threshold=-42dB,"
+                f"areverse,silenceremove=start_periods=1:start_silence=0.04:start_threshold=-42dB,areverse,"
+                f"atempo={cfg['atempo']},apad=pad_dur=0.18,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=44100"
+            ),
+            "-ac", "2", "-c:a", "pcm_s16le", str(clean_wav),
+        ], check=True, capture_output=True)
+        d = round(_probe_dur(ffmpeg, clean_wav), 3)
+        beat["wav"] = str(clean_wav)
+        beat["duration"] = d
+        tot_dur += d
+
+    # Hard Shorts duration safety clamp (30s - 56.5s): auto-fit both too-fast and too-long scripts cleanly
+    if tot_dur > 56.5 or tot_dur < 30.5:
+        target = 52.0 if tot_dur > 56.5 else 33.0
+        ratio = max(0.84, min(1.35, round(tot_dur / target, 3)))
+        print(f"  [{ch_key}] Duration-fitting {tot_dur:.1f}s -> atempo={ratio}x...")
+        new_tot = 0.0
+        for beat in plan["beats"]:
+            w = Path(beat["wav"])
+            tmp = w.with_suffix(".tmp.wav")
+            subprocess.run([ffmpeg, "-y", "-i", str(w), "-af", f"atempo={ratio}", "-c:a", "pcm_s16le", str(tmp)], check=True, capture_output=True)
+            os.replace(tmp, w)
+            d = round(_probe_dur(ffmpeg, w), 3)
+            beat["duration"] = d
+            new_tot += d
+        tot_dur = new_tot
+
+    assert 22.0 <= tot_dur <= 58.0, f"{ch_key} duration out of bounds: {tot_dur:.2f}s"
+    plan["ch_key"] = ch_key
+    plan["total_speech"] = round(tot_dur, 3)
+    plan["extra"] = extra
+    pkg_file.write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"[{ch_key}] PACKAGE READY: {plan['topic_short']} ({tot_dur:.2f}s)")
+    return plan

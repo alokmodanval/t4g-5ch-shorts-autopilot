@@ -1,0 +1,90 @@
+name: Daily 5-Channel Shorts Autopilot
+
+on:
+  schedule:
+    # 22:00 UTC == 03:30 AM IST daily -> renders & schedules all 5 channels for 06:00 AM IST
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+    inputs:
+      publish_mode:
+        description: 'schedule_6am or immediate'
+        required: false
+        default: 'schedule_6am'
+      dry_run:
+        description: 'Render only without uploading'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  produce-and-schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install system deps (FFmpeg + Noto Devanagari fonts)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+
+      - name: Install Python packages + Playwright Chromium
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Decode YouTube OAuth tokens from GitHub Secrets
+        env:
+          TOKEN_T4G_NEWS: ${{ secrets.TOKEN_T4G_NEWS }}
+          TOKEN_TOOLS4GENZ: ${{ secrets.TOKEN_TOOLS4GENZ }}
+          TOKEN_T4G_EDU: ${{ secrets.TOKEN_T4G_EDU }}
+          TOKEN_SHERU: ${{ secrets.TOKEN_SHERU }}
+          TOKEN_T4G_DHARMA: ${{ secrets.TOKEN_T4G_DHARMA }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$TOKEN_T4G_NEWS" > secrets/token_t4g_news.json
+          printf '%s' "$TOKEN_TOOLS4GENZ" > secrets/token_tools4genz.json
+          printf '%s' "$TOKEN_T4G_EDU" > secrets/token_social_media_trending.json
+          printf '%s' "$TOKEN_SHERU" > secrets/token_therichestmansheru.json
+          printf '%s' "$TOKEN_T4G_DHARMA" > secrets/token_subhashchandran-21.json
+
+      - name: Run 5-Channel Autopilot Pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          FLAGS="--publish-mode ${{ github.event.inputs.publish_mode || 'schedule_6am' }}"
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            FLAGS="$FLAGS --dry-run"
+          fi
+          python run_autopilot.py $FLAGS
+
+      - name: Upload QC Previews & Dashboard Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-shorts-report-${{ github.run_number }}
+          path: |
+            dashboard.html
+            state/history.json
+            output/**/qc_frames/*.jpg
+          retention-days: 7
+
+      - name: Save Updated Series State & Dashboard
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/series_state.json state/history.json dashboard.html
+          git diff --staged --quiet || git commit -m "Update daily shorts state & dashboard [skip ci]"
+          git push
