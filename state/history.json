@@ -1,5 +1,111 @@
 [
   {
+    "timestamp_ist": "2026-12-03 10:53 IST",
+    "mode": "immediate",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "status": "uploaded",
+        "video_id": "mSJQN2mPOvg",
+        "shorts_url": "https://youtube.com/shorts/mSJQN2mPOvg",
+        "title": "AI Hackers Ne Dhund liya Zero-Day Bug! 🚨 #Shorts",
+        "topic": "Amazon AI Zero-Day Exploit",
+        "duration": 42.19,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch1_t4g/ch1_t4g_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch1_t4g/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch1_t4g/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch1_t4g/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch1_t4g/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "immediate",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "status": "uploaded",
+        "video_id": "1ACjJ_w9CNU",
+        "shorts_url": "https://youtube.com/shorts/1ACjJ_w9CNU",
+        "title": "Gemma 4 12B Local Agent on 8GB GPU! 🤯🔥 #Shorts",
+        "topic": "Gemma 4 12B Agent 8GB GPU",
+        "duration": 44.35,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch2_tools4genz/ch2_tools4genz_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch2_tools4genz/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch2_tools4genz/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch2_tools4genz/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch2_tools4genz/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "immediate",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "status": "uploaded",
+        "video_id": "16H0vwGjLfo",
+        "shorts_url": "https://youtube.com/shorts/16H0vwGjLfo",
+        "title": "Why Does Thunder Sound After Lightning? #Shorts",
+        "topic": "Lightning Flash vs Thunder Sound Delay",
+        "duration": 31.59,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch3_edu/ch3_edu_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch3_edu/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch3_edu/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch3_edu/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch3_edu/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "immediate",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "The sheru verse",
+        "status": "uploaded",
+        "video_id": "munP5v-MsPg",
+        "shorts_url": "https://youtube.com/shorts/munP5v-MsPg",
+        "title": "Tara & Rocky's Space Adventure | Hindi Kids Story #Shorts",
+        "topic": "Tara Aur Rocky Robot Ki Chaand Yatra (Space Wonder)",
+        "duration": 31.65,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch4_sheru/ch4_sheru_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch4_sheru/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch4_sheru/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch4_sheru/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch4_sheru/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "immediate",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "status": "uploaded",
+        "video_id": "fkt3XVEeKyA",
+        "shorts_url": "https://youtube.com/shorts/fkt3XVEeKyA",
+        "title": "Day 5: Agni's Visionary Wisdom in Rigveda 1.1.5 | T4G Dharma #Shorts",
+        "topic": "Day 5 Rigveda 1.1.5",
+        "duration": 33.39,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch5_dharma/ch5_dharma_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch5_dharma/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch5_dharma/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch5_dharma/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-03_1038/ch5_dharma/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "immediate",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-03 10:34 IST",
     "mode": "immediate",
     "items": [
