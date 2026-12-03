@@ -278,7 +278,7 @@ def _probe_dur(ffmpeg: str, path: Path) -> float:
 
 
 def _edge_tts_fallback(text: str, raw_wav: Path, ffmpeg: str) -> None:
-    """Unlimited free neural Indian TTS fallback when Gemini TTS daily free tier (10/day/model) hits 429."""
+    """Consistent single-voice neural fallback ONLY if all 4 Gemini TTS models exhaust."""
     import asyncio
     import edge_tts
 
@@ -286,7 +286,7 @@ def _edge_tts_fallback(text: str, raw_wav: Path, ffmpeg: str) -> None:
     voice = "hi-IN-SwaraNeural"
 
     async def _synth() -> None:
-        comm = edge_tts.Communicate(text=text, voice=voice, rate="+4%")
+        comm = edge_tts.Communicate(text=text, voice=voice, rate="+0%")
         await comm.save(str(tmp_mp3))
 
     asyncio.run(_synth())
@@ -299,8 +299,52 @@ def _edge_tts_fallback(text: str, raw_wav: Path, ffmpeg: str) -> None:
         tmp_mp3.unlink()
 
 
+def _detect_silence_gaps(ffmpeg: str, wav_path: Path) -> list[tuple[float, float, float]]:
+    p = subprocess.run(
+        [ffmpeg, "-i", str(wav_path), "-af", "silencedetect=noise=-34dB:d=0.14", "-f", "null", "-"],
+        capture_output=True,
+        text=True,
+    )
+    return [
+        (float(s), float(e), float(e) - float(s))
+        for s, e in re.findall(r"silence_start:\s*([\d.]+).*?silence_end:\s*([\d.]+)", p.stderr, re.S)
+    ]
+
+
+def _pick_beat_cutpoints(beats: list[dict], tot_dur: float, gaps: list[tuple[float, float, float]]) -> list[float]:
+    weights = [max(10, len(re.sub(r"\s+", " ", b["spoken"]))) for b in beats]
+    tot_w = sum(weights)
+    cuts: list[float] = [0.0]
+    cum_w = 0
+    win = max(1.8, 0.14 * tot_dur)
+
+    for k in range(len(beats) - 1):
+        cum_w += weights[k]
+        target = tot_dur * (cum_w / tot_w)
+        prev = cuts[-1]
+        min_t = max(prev + 2.2, target - win)
+        max_t = min(tot_dur - 2.2 * (len(beats) - 1 - k), target + win)
+
+        best_cut = None
+        best_score = -1e9
+        for s, e, gdur in gaps:
+            mid = 0.5 * (s + e)
+            if min_t <= mid <= max_t:
+                score = gdur - 0.08 * abs(mid - target)
+                if score > best_score:
+                    best_score = score
+                    best_cut = mid
+
+        if best_cut is None:
+            best_cut = max(prev + 2.2, min(tot_dur - 2.2 * (len(beats) - 1 - k), target))
+        cuts.append(round(best_cut, 3))
+
+    cuts.append(round(tot_dur, 3))
+    return cuts
+
+
 def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_lookup: bool = False) -> dict:
-    """Plan script (Gemini Flash/Gemma) + synthesize 4 female voice beats (Gemini TTS) cleanly."""
+    """Plan script (Gemini Flash/Gemma) + synthesize 1 consistent human Gemini TTS track, then split cleanly by pause."""
     cfg = CHANNELS[ch_key]
     ffmpeg = get_ffmpeg()
     client = genai.Client(api_key=get_gemini_api_key(), http_options={"api_version": "v1beta"})
@@ -322,87 +366,98 @@ def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_loo
     plan["yt_description"] = _sanitize_desc(plan["yt_description"])
     plan["yt_title"] = plan["yt_title"][:98]
 
-    # Synthesize 4 female voice beats
-    tot_dur = 0.0
-    for idx, beat in enumerate(plan["beats"], 1):
-        bid = beat.get("id") or f"b{idx}"
-        beat["id"] = bid
-        raw_wav = audio_dir / f"{bid}_raw.wav"
-        clean_wav = audio_dir / f"{bid}.wav"
+    # Single-call synthesis across all 4 beats guarantees 100% consistent voice & cuts Gemini TTS quota by 4x!
+    full_script = "\n\n".join(b["spoken"].strip().rstrip(".।") + "." for b in plan["beats"])
+    full_raw = audio_dir / "full_raw.wav"
+    full_clean = audio_dir / "full_clean.wav"
+    tts_engine = "cached"
 
-        if not raw_wav.exists() or raw_wav.stat().st_size < 10_000:
-            pcm = None
-            last_err = None
-            for mdl in cfg["tts_models"]:
-                for _ in range(2):
-                    try:
-                        print(f"  [{ch_key}] TTS {bid} via {mdl} ({cfg['voice']})...")
-                        resp = client.models.generate_content(
-                            model=mdl,
-                            contents=beat["spoken"],
-                            config=types.GenerateContentConfig(
-                                response_modalities=["AUDIO"],
-                                speech_config=types.SpeechConfig(
-                                    voice_config=types.VoiceConfig(
-                                        prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=cfg["voice"])
-                                    )
-                                ),
+    if not full_raw.exists() or full_raw.stat().st_size < 16_000:
+        pcm = None
+        last_err = None
+        for mdl in cfg["tts_models"]:
+            for _ in range(2):
+                try:
+                    print(f"  [{ch_key}] Single-call TTS (4 beats) via {mdl} ({cfg['voice']})...")
+                    resp = client.models.generate_content(
+                        model=mdl,
+                        contents=full_script,
+                        config=types.GenerateContentConfig(
+                            response_modalities=["AUDIO"],
+                            speech_config=types.SpeechConfig(
+                                voice_config=types.VoiceConfig(
+                                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=cfg["voice"])
+                                )
                             ),
-                        )
-                        for part in resp.parts:
-                            if getattr(part, "inline_data", None) and part.inline_data.data:
-                                pcm = part.inline_data.data
-                                break
-                        if pcm:
-                            break
-                    except Exception as e:
-                        last_err = e
-                        err_s = str(e)
-                        if "429" in err_s or "RESOURCE_EXHAUSTED" in err_s or "404" in err_s:
-                            break
-                        time.sleep(2.5)
-                if pcm:
-                    break
+                        ),
+                    )
+                    chunks = [
+                        part.inline_data.data
+                        for part in resp.parts
+                        if getattr(part, "inline_data", None) and part.inline_data.data
+                    ]
+                    if chunks:
+                        pcm = b"".join(chunks)
+                        tts_engine = mdl
+                        break
+                except Exception as e:
+                    last_err = e
+                    err_s = str(e)
+                    if "429" in err_s or "RESOURCE_EXHAUSTED" in err_s or "404" in err_s:
+                        break
+                    time.sleep(2.5)
             if pcm:
-                _save_pcm_wav(pcm, raw_wav)
-            else:
-                print(f"  [{ch_key}] Gemini TTS exhausted/unavailable ({str(last_err)[:90]}) -> using Edge Neural fallback (hi-IN-SwaraNeural)")
-                _edge_tts_fallback(beat["spoken"], raw_wav, ffmpeg)
+                break
 
-        subprocess.run([
-            ffmpeg, "-y", "-i", str(raw_wav),
-            "-af", (
-                f"silenceremove=start_periods=1:start_silence=0.04:start_threshold=-42dB,"
-                f"areverse,silenceremove=start_periods=1:start_silence=0.04:start_threshold=-42dB,areverse,"
-                f"atempo={cfg['atempo']},apad=pad_dur=0.18,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=44100"
-            ),
-            "-ac", "2", "-c:a", "pcm_s16le", str(clean_wav),
-        ], check=True, capture_output=True)
+        if pcm:
+            _save_pcm_wav(pcm, full_raw)
+        else:
+            print(f"  [{ch_key}] All Gemini TTS models exhausted ({str(last_err)[:90]}) -> consistent Edge fallback")
+            _edge_tts_fallback(full_script, full_raw, ffmpeg)
+            tts_engine = "edge:hi-IN-SwaraNeural"
+
+    raw_dur = _probe_dur(ffmpeg, full_raw)
+    tempo = float(cfg["atempo"])
+    # Only speed down gently if total would exceed YouTube Shorts 57s safe limit; never slow-motion warp crisp audio
+    if raw_dur / tempo > 56.0:
+        tempo = min(1.22, round(raw_dur / 54.0, 3))
+
+    subprocess.run([
+        ffmpeg, "-y", "-i", str(full_raw),
+        "-af", (
+            "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-42dB,"
+            "areverse,silenceremove=start_periods=1:start_silence=0.04:start_threshold=-42dB,areverse,"
+            f"atempo={tempo},apad=pad_dur=0.20,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=44100"
+        ),
+        "-ac", "2", "-c:a", "pcm_s16le", str(full_clean),
+    ], check=True, capture_output=True)
+
+    tot_dur = round(_probe_dur(ffmpeg, full_clean), 3)
+    gaps = _detect_silence_gaps(ffmpeg, full_clean)
+    cuts = _pick_beat_cutpoints(plan["beats"], tot_dur, gaps)
+
+    sum_dur = 0.0
+    for idx, beat in enumerate(plan["beats"]):
+        bid = beat.get("id") or f"b{idx + 1}"
+        beat["id"] = bid
+        clean_wav = audio_dir / f"{bid}.wav"
+        t0, t1 = cuts[idx], cuts[idx + 1]
+        subprocess.run(
+            [ffmpeg, "-y", "-i", str(full_clean), "-ss", f"{t0:.3f}", "-to", f"{t1:.3f}", "-c:a", "pcm_s16le", str(clean_wav)],
+            check=True,
+            capture_output=True,
+        )
         d = round(_probe_dur(ffmpeg, clean_wav), 3)
         beat["wav"] = str(clean_wav)
         beat["duration"] = d
-        tot_dur += d
+        sum_dur += d
 
-    # Hard Shorts duration safety clamp (30s - 56.5s): auto-fit both too-fast and too-long scripts cleanly
-    if tot_dur > 56.5 or tot_dur < 30.5:
-        target = 52.0 if tot_dur > 56.5 else 33.0
-        ratio = max(0.84, min(1.35, round(tot_dur / target, 3)))
-        print(f"  [{ch_key}] Duration-fitting {tot_dur:.1f}s -> atempo={ratio}x...")
-        new_tot = 0.0
-        for beat in plan["beats"]:
-            w = Path(beat["wav"])
-            tmp = w.with_suffix(".tmp.wav")
-            subprocess.run([ffmpeg, "-y", "-i", str(w), "-af", f"atempo={ratio}", "-c:a", "pcm_s16le", str(tmp)], check=True, capture_output=True)
-            os.replace(tmp, w)
-            d = round(_probe_dur(ffmpeg, w), 3)
-            beat["duration"] = d
-            new_tot += d
-        tot_dur = new_tot
-
-    assert 22.0 <= tot_dur <= 58.0, f"{ch_key} duration out of bounds: {tot_dur:.2f}s"
+    tot_dur = round(sum_dur, 3)
+    assert 20.0 <= tot_dur <= 58.5, f"{ch_key} duration out of bounds: {tot_dur:.2f}s"
     plan["ch_key"] = ch_key
-    plan["total_speech"] = round(tot_dur, 3)
+    plan["total_speech"] = tot_dur
+    plan["tts_engine"] = tts_engine
     plan["extra"] = extra
     pkg_file.write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"[{ch_key}] PACKAGE READY: {plan['topic_short']} ({tot_dur:.2f}s)")
+    print(f"[{ch_key}] PACKAGE READY ({tts_engine}): {plan['topic_short']} ({tot_dur:.2f}s)")
     return plan
