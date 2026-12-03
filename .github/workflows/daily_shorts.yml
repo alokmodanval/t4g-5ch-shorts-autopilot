@@ -2,8 +2,13 @@ name: Daily 5-Channel Shorts Autopilot
 
 on:
   schedule:
-    # 22:00 UTC == 03:30 AM IST daily -> renders & schedules all 5 channels for 06:00 AM IST
-    - cron: '0 22 * * *'
+    # Three off-peak staggered triggers avoid GitHub's :00 congestion drops; precheck + daily idempotency skips if already done today.
+    # 22:17 UTC = 03:47 AM IST (schedules 06:00 AM IST same morning)
+    # 23:43 UTC = 05:13 AM IST (backup if 22:17 cron was dropped)
+    # 00:05 UTC = 05:35 AM IST (second backup if first two crons dropped; still before 05:45 cutoff for 06:00 AM IST)
+    - cron: '17 22 * * *'
+    - cron: '43 23 * * *'
+    - cron: '5 0 * * *'
   workflow_dispatch:
     inputs:
       publish_mode:
@@ -14,12 +19,56 @@ on:
         description: 'Render only without uploading'
         type: boolean
         default: false
+      force_today:
+        description: 'Upload even if already succeeded today'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
+  precheck:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.chk.outputs.should_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: chk
+        run: |
+          python3 - << 'PY'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          event = os.environ.get("GITHUB_EVENT_NAME", "")
+          force = os.environ.get("FORCE_TODAY", "") == "true"
+          dry = os.environ.get("DRY_RUN", "") == "true"
+          if force or dry or event != "schedule":
+              print("should_run=true")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  f.write("should_run=true\n")
+              raise SystemExit(0)
+
+          IST = timezone(timedelta(hours=5, minutes=30))
+          today = datetime.now(IST).strftime("%Y-%m-%d")
+          st_file = Path("state/series_state.json")
+          state = json.loads(st_file.read_text(encoding="utf-8")) if st_file.exists() else {}
+          done = state.get("last_success_date_ist", {})
+          required = ["ch1_t4g", "ch2_tools4genz", "ch3_edu", "ch4_sheru", "ch5_dharma"]
+          all_done = all(done.get(k) == today for k in required)
+          val = "false" if all_done else "true"
+          print(f"today={today}, all_done={all_done}, should_run={val}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"should_run={val}\n")
+          PY
+        env:
+          FORCE_TODAY: ${{ github.event.inputs.force_today }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+
   produce-and-schedule:
+    needs: precheck
+    if: needs.precheck.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -67,7 +116,47 @@ jobs:
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             FLAGS="$FLAGS --dry-run"
           fi
+          if [ "${{ github.event.inputs.force_today }}" = "true" ]; then
+            FLAGS="$FLAGS --force-today"
+          fi
           python run_autopilot.py $FLAGS
+
+      - name: Publish Run Summary & Sync Cloudflare Dashboard
+        if: always()
+        env:
+          CF_INGEST_SECRET: ${{ secrets.CF_INGEST_SECRET }}
+        run: |
+          python3 - << 'PY'
+          import json, os, urllib.request
+          from pathlib import Path
+
+          hist_file = Path("state/history.json")
+          if not hist_file.exists():
+              raise SystemExit(0)
+          runs = json.loads(hist_file.read_text(encoding="utf-8"))
+          if runs:
+              latest = runs[0]
+              lines = [f"### Run: {latest.get('timestamp_ist')} (`{latest.get('mode')}`)", "", "| Channel | Status | Title | Link |", "|---|---|---|---|"]
+              for it in latest.get("items", []):
+                  lines.append(f"| {it.get('channel','')} | {it.get('status','')} | {it.get('title','') or '-'} | {it.get('shorts_url','') or it.get('error','') or '-'} |")
+              summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary_path:
+                  Path(summary_path).write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+          secret = os.environ.get("CF_INGEST_SECRET", "").strip()
+          if secret:
+              req = urllib.request.Request(
+                  "https://t4g-command-center.alokmodanwal940.workers.dev/api/ingest-runs",
+                  data=json.dumps({"runs": runs}).encode("utf-8"),
+                  headers={"Content-Type": "application/json", "X-Ingest-Secret": secret, "User-Agent": "T4G-Autopilot/1.0"},
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      print("Cloudflare sync:", r.status, r.read().decode())
+              except Exception as e:
+                  print("Cloudflare sync warning:", e)
+          PY
 
       - name: Upload QC Previews & Dashboard Artifact
         if: always()
@@ -87,4 +176,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/series_state.json state/history.json dashboard.html
           git diff --staged --quiet || git commit -m "Update daily shorts state & dashboard [skip ci]"
+          git pull --rebase
           git push

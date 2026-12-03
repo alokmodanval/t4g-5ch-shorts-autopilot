@@ -65,6 +65,7 @@ def main():
     parser.add_argument("--channels", nargs="*", default=list(CHANNELS.keys()), help="Subset of channels to process")
     parser.add_argument("--publish-mode", choices=["schedule_6am", "immediate"], default="schedule_6am")
     parser.add_argument("--wait-net-mins", type=int, default=0, help="Wait up to N minutes for internet before queueing offline")
+    parser.add_argument("--force-today", action="store_true", help="Run even if channel already succeeded today (IST)")
     args = parser.parse_args()
 
     online = wait_for_internet(args.wait_net_mins)
@@ -81,14 +82,25 @@ def main():
         send_notifications(summary)
         return
 
-    run_tag = datetime.now(IST).strftime("%Y-%m-%d_%H%M")
+    now_ist = datetime.now(IST)
+    today_ist = now_ist.strftime("%Y-%m-%d")
+    run_tag = now_ist.strftime("%Y-%m-%d_%H%M")
     state = load_state()
+    done_today = state.setdefault("last_success_date_ist", {})
     target_pub = compute_next_6am_ist_utc()
     items = list(catchup_results)
 
     for ch_key in args.channels:
         if ch_key not in CHANNELS:
             print(f"Unknown channel key: {ch_key}")
+            continue
+        if not args.dry_run and not args.force_today and done_today.get(ch_key) == today_ist:
+            print(f"\n=== Skipping {ch_key} ({CHANNELS[ch_key]['name']}) — already uploaded today ({today_ist}) ===")
+            items.append({
+                "ch_key": ch_key,
+                "channel": CHANNELS[ch_key]["name"],
+                "status": "skipped_already_done_today",
+            })
             continue
         print(f"\n=== Processing {ch_key} ({CHANNELS[ch_key]['name']}) ===")
         try:
@@ -108,6 +120,7 @@ def main():
                 items.append(res)
                 if not args.dry_run:
                     # Advance sequential counters & deduplication log after live success
+                    done_today[ch_key] = today_ist
                     rec = state.setdefault("recent_topics", {}).setdefault(ch_key, [])
                     rec.insert(0, plan.get("topic_short", ""))
                     state["recent_topics"][ch_key] = rec[:60]
