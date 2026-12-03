@@ -3,6 +3,7 @@
 import json
 import os
 import random
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -70,12 +71,15 @@ SHERU_MORAL_THEMES = [
 ]
 
 
-def check_internet(timeout: float = 5.0) -> bool:
-    for url in ("https://www.googleapis.com", "https://hacker-news.firebaseio.com"):
+def check_internet(timeout: float = 6.0) -> bool:
+    for url in ("https://www.google.com/generate_204", "https://api.github.com/zen", "https://www.googleapis.com/discovery/v1/apis"):
         try:
-            req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "T4G-Autopilot/1.0"})
+            req = urllib.request.Request(url, method="GET", headers={"User-Agent": "T4G-Autopilot/1.0"})
             with urllib.request.urlopen(req, timeout=timeout):
                 return True
+        except urllib.error.HTTPError:
+            # Any HTTP status from remote server proves network connectivity works
+            return True
         except Exception:
             continue
     return False

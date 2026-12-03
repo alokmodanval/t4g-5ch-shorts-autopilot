@@ -277,6 +277,28 @@ def _probe_dur(ffmpeg: str, path: Path) -> float:
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
 
 
+def _edge_tts_fallback(text: str, raw_wav: Path, ffmpeg: str) -> None:
+    """Unlimited free neural Indian TTS fallback when Gemini TTS daily free tier (10/day/model) hits 429."""
+    import asyncio
+    import edge_tts
+
+    tmp_mp3 = raw_wav.with_suffix(".edge.mp3")
+    voice = "hi-IN-SwaraNeural"
+
+    async def _synth() -> None:
+        comm = edge_tts.Communicate(text=text, voice=voice, rate="+4%")
+        await comm.save(str(tmp_mp3))
+
+    asyncio.run(_synth())
+    subprocess.run(
+        [ffmpeg, "-y", "-i", str(tmp_mp3), "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", str(raw_wav)],
+        check=True,
+        capture_output=True,
+    )
+    if tmp_mp3.exists():
+        tmp_mp3.unlink()
+
+
 def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_lookup: bool = False) -> dict:
     """Plan script (Gemini Flash/Gemma) + synthesize 4 female voice beats (Gemini TTS) cleanly."""
     cfg = CHANNELS[ch_key]
@@ -335,12 +357,17 @@ def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_loo
                             break
                     except Exception as e:
                         last_err = e
+                        err_s = str(e)
+                        if "429" in err_s or "RESOURCE_EXHAUSTED" in err_s or "404" in err_s:
+                            break
                         time.sleep(2.5)
                 if pcm:
                     break
-            if not pcm:
-                raise RuntimeError(f"TTS failed for {ch_key}/{bid}: {last_err}")
-            _save_pcm_wav(pcm, raw_wav)
+            if pcm:
+                _save_pcm_wav(pcm, raw_wav)
+            else:
+                print(f"  [{ch_key}] Gemini TTS exhausted/unavailable ({str(last_err)[:90]}) -> using Edge Neural fallback (hi-IN-SwaraNeural)")
+                _edge_tts_fallback(beat["spoken"], raw_wav, ffmpeg)
 
         subprocess.run([
             ffmpeg, "-y", "-i", str(raw_wav),
