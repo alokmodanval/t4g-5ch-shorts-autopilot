@@ -1,5 +1,111 @@
 [
   {
+    "timestamp_ist": "2026-12-04 10:24 IST",
+    "mode": "immediate",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "status": "uploaded",
+        "video_id": "UjNo91onS8M",
+        "shorts_url": "https://youtube.com/shorts/UjNo91onS8M",
+        "title": "21 Saal Purana Linux Bug! Hackers Bypass Firewall 🚨 #Shorts",
+        "topic": "21 Year Old Linux Kernel Flaw",
+        "duration": 32.97,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch1_t4g/ch1_t4g_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch1_t4g/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch1_t4g/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch1_t4g/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch1_t4g/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "immediate",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "status": "uploaded",
+        "video_id": "36XJ1XGSV6U",
+        "shorts_url": "https://youtube.com/shorts/36XJ1XGSV6U",
+        "title": "Code Se Architectural Floor Plans! Show HN ArchLang #Shorts",
+        "topic": "ArchLang Floor Plans As Code",
+        "duration": 31.23,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch2_tools4genz/ch2_tools4genz_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch2_tools4genz/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch2_tools4genz/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch2_tools4genz/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch2_tools4genz/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "immediate",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "status": "uploaded",
+        "video_id": "RENPULahTPE",
+        "shorts_url": "https://youtube.com/shorts/RENPULahTPE",
+        "title": "Why Does Ice Float On Water? JEE Physics #Shorts",
+        "topic": "Why Ice Floats on Water (Anomalous Expansion)",
+        "duration": 35.23,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch3_edu/ch3_edu_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch3_edu/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch3_edu/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch3_edu/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch3_edu/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "immediate",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "The sheru verse",
+        "status": "uploaded",
+        "video_id": "BRhv2jYUZfw",
+        "shorts_url": "https://youtube.com/shorts/BRhv2jYUZfw",
+        "title": "Chhote Sheru Aur Guddu Bandar Ka Sabr! 🥭🦁 Jungle Moral Kids Story #Shorts",
+        "topic": "Chhote Sheru Aur Guddu Bandar Ka Sabr (Jungle Adventure)",
+        "duration": 31.61,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch4_sheru/ch4_sheru_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch4_sheru/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch4_sheru/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch4_sheru/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch4_sheru/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "immediate",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "status": "uploaded",
+        "video_id": "MUwTKcMcovY",
+        "shorts_url": "https://youtube.com/shorts/MUwTKcMcovY",
+        "title": "Day 6: Rigveda 1.1.6 Genuine Goodness Mantra | T4G Dharma #Shorts",
+        "topic": "Day 6 Rigveda 1.1.6",
+        "duration": 37.53,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch5_dharma/ch5_dharma_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch5_dharma/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch5_dharma/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch5_dharma/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_1013/ch5_dharma/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "immediate",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-03 10:53 IST",
     "mode": "immediate",
     "items": [

@@ -1,26 +1,30 @@
 {
-  "next_dharma_day": 6,
+  "next_dharma_day": 7,
   "completed_days": [
     1,
     2,
     3,
     4,
-    5
+    5,
+    6
   ],
-  "edu_topic_index": 1,
-  "sheru_topic_index": 1,
+  "edu_topic_index": 2,
+  "sheru_topic_index": 2,
   "recent_topics": {
     "ch1_t4g": [
+      "21 Year Old Linux Kernel Flaw",
       "Amazon AI Zero-Day Exploit",
       "OpenAI vs Apple 12 Counterclaims Hardware Trade Secrets",
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "ArchLang Floor Plans As Code",
       "Gemma 4 12B Agent 8GB GPU",
       "Cursor Grok Build Rebrand and Amazon Ergo 1.1T Open-Weight Model",
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Why Ice Floats on Water (Anomalous Expansion)",
       "Lightning Flash vs Thunder Sound Delay",
       "Why Sky is Blue and Sunset is Red Rayleigh Scattering",
       "ISS 89 Percent Gravity Continuous Free Fall",
@@ -29,6 +33,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Chhote Sheru Aur Guddu Bandar Ka Sabr (Jungle Adventure)",
       "Tara Aur Rocky Robot Ki Chaand Yatra (Space Wonder)",
       "Chhote Sheru and Chintu Gilahari Teamwork Broken Swing",
       "Chhote Sheru and Cheeku Tota Honesty Story",
@@ -36,6 +41,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 6 Rigveda 1.1.6",
       "Day 5 Rigveda 1.1.5",
       "Rigveda 1.1.1",
       "Rigveda 1.1.2",
@@ -44,10 +50,10 @@
     ]
   },
   "last_success_date_ist": {
-    "ch1_t4g": "2026-12-03",
-    "ch2_tools4genz": "2026-12-03",
-    "ch3_edu": "2026-12-03",
-    "ch4_sheru": "2026-12-03",
-    "ch5_dharma": "2026-12-03"
+    "ch1_t4g": "2026-12-04",
+    "ch2_tools4genz": "2026-12-04",
+    "ch3_edu": "2026-12-04",
+    "ch4_sheru": "2026-12-04",
+    "ch5_dharma": "2026-12-04"
   }
 }
