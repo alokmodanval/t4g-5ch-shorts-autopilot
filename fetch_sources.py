@@ -120,13 +120,13 @@ def fetch_tech_news_candidates() -> list[dict]:
     ]
     for url in feeds:
         try:
-            out.extend(_fetch_rss(url, limit=5))
+            out.extend(_fetch_rss(url, limit=8))
         except Exception as e:
             print(f"  RSS skip ({url}): {e}")
     # Also fetch top Hacker News stories
     try:
-        ids = _fetch_json("https://hacker-news.firebaseio.com/v0/topstories.json")[:10]
-        for sid in ids[:6]:
+        ids = _fetch_json("https://hacker-news.firebaseio.com/v0/topstories.json")[:18]
+        for sid in ids[:12]:
             st = _fetch_json(f"https://hacker-news.firebaseio.com/v0/item/{sid}.json")
             if st and st.get("title"):
                 out.append({"title": st["title"], "summary": f"HN score {st.get('score', 0)}", "url": st.get("url", "")})
@@ -139,14 +139,14 @@ def fetch_dev_tools_candidates() -> list[dict]:
     """Fetch live developer tools, CLI, LLM harnesses, and GitHub/Dev.to releases."""
     out = []
     try:
-        articles = _fetch_json("https://dev.to/api/articles?tag=ai&top=3&per_page=8")
+        articles = _fetch_json("https://dev.to/api/articles?tag=ai&top=3&per_page=15")
         for a in articles:
             out.append({"title": a.get("title", ""), "summary": a.get("description", "")[:280], "url": a.get("url", "")})
     except Exception as e:
         print(f"  Dev.to skip: {e}")
     try:
-        ids = _fetch_json("https://hacker-news.firebaseio.com/v0/showstories.json")[:8]
-        for sid in ids[:6]:
+        ids = _fetch_json("https://hacker-news.firebaseio.com/v0/showstories.json")[:16]
+        for sid in ids[:12]:
             st = _fetch_json(f"https://hacker-news.firebaseio.com/v0/item/{sid}.json")
             if st and st.get("title"):
                 out.append({"title": st["title"], "summary": f"Show HN ({st.get('score', 0)} pts)", "url": st.get("url", "")})
@@ -169,7 +169,7 @@ def fetch_recent_yt_titles(ch_key: str) -> list[str]:
         yt = build("youtube", "v3", credentials=creds)
         ch = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
         pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-        items = yt.playlistItems().list(part="snippet", playlistId=pl, maxResults=25).execute().get("items", [])
+        items = yt.playlistItems().list(part="snippet", playlistId=pl, maxResults=45).execute().get("items", [])
         return [it["snippet"]["title"] for it in items]
     except Exception as e:
         print(f"  YT history skip ({ch_key}): {e}")
@@ -192,8 +192,18 @@ def get_next_dharma_verse(state: dict) -> dict:
     for entry in bank:
         if entry["day"] == day:
             return entry
-    # Wrap safely if beyond pre-seeded bank, still strictly returning verified entry
-    return bank[(day - 5) % len(bank)]
+    # Day 19+: automatically step sequentially into Rigveda Mandala 1 Sukta 3+ without ever repeating past verses
+    offset = max(1, day - 18)
+    sukta = 3 + ((offset - 1) // 9)
+    mantra = ((offset - 1) % 9) + 1
+    return {
+        "day": day,
+        "ref": f"Rigveda 1.{sukta}.{mantra}",
+        "rishi": "Madhucchandas Vaishvamitra",
+        "devata": "Aśvins / Indra / Viśvedevas (Vedic Tradition)",
+        "chhandas": "Gayatri / Vedic Meter",
+        "dynamic": True,
+    }
 
 
 def fetch_wikimedia_image(query: str, dest_path: Path) -> Path | None:

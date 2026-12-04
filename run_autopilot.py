@@ -11,7 +11,7 @@ from generate_content import generate_channel_package
 from render_video import render_channel_video
 from upload_and_notify import (
     append_history,
-    compute_next_6am_ist_utc,
+    compute_slot_publish_utc,
     enqueue_pending,
     load_pending,
     save_pending,
@@ -19,6 +19,15 @@ from upload_and_notify import (
     upload_one_job,
     write_dashboard,
 )
+
+SLOT_INDEX_MAP = {
+    "morning_7am": 0,
+    "schedule_6am": 0,
+    "noon_12pm": 1,
+    "evening_7pm": 2,
+    "tonight_10pm": 3,
+    "immediate": 1,
+}
 
 sys.stdout.reconfigure(line_buffering=True)
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -63,9 +72,13 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Plan, synthesize voice, and render MP4s + QC frames without uploading to YouTube or advancing state")
     parser.add_argument("--catch-up-only", action="store_true", help="Only process previously queued pending uploads")
     parser.add_argument("--channels", nargs="*", default=list(CHANNELS.keys()), help="Subset of channels to process")
-    parser.add_argument("--publish-mode", choices=["schedule_6am", "immediate"], default="schedule_6am")
+    parser.add_argument(
+        "--publish-mode",
+        choices=["morning_7am", "noon_12pm", "evening_7pm", "tonight_10pm", "schedule_6am", "immediate"],
+        default="morning_7am",
+    )
     parser.add_argument("--wait-net-mins", type=int, default=0, help="Wait up to N minutes for internet before queueing offline")
-    parser.add_argument("--force-today", action="store_true", help="Run even if channel already succeeded today (IST)")
+    parser.add_argument("--force-today", action="store_true", help="Run even if channel already succeeded in this slot today (IST)")
     args = parser.parse_args()
 
     online = wait_for_internet(args.wait_net_mins)
@@ -84,27 +97,31 @@ def main():
 
     now_ist = datetime.now(IST)
     today_ist = now_ist.strftime("%Y-%m-%d")
+    slot_key = f"{today_ist}:{args.publish_mode}"
+    slot_idx = SLOT_INDEX_MAP.get(args.publish_mode, 0)
     run_tag = now_ist.strftime("%Y-%m-%d_%H%M")
     state = load_state()
+    slots_map = state.setdefault("last_success_slot_ist", {})
+    slot_done = slots_map.setdefault(slot_key, {})
     done_today = state.setdefault("last_success_date_ist", {})
-    target_pub = compute_next_6am_ist_utc()
+    target_pub = compute_slot_publish_utc(args.publish_mode)
     items = list(catchup_results)
 
     for ch_key in args.channels:
         if ch_key not in CHANNELS:
             print(f"Unknown channel key: {ch_key}")
             continue
-        if not args.dry_run and not args.force_today and done_today.get(ch_key) == today_ist:
-            print(f"\n=== Skipping {ch_key} ({CHANNELS[ch_key]['name']}) — already uploaded today ({today_ist}) ===")
+        if not args.dry_run and not args.force_today and slot_done.get(ch_key):
+            print(f"\n=== Skipping {ch_key} ({CHANNELS[ch_key]['name']}) — already uploaded for {slot_key} ===")
             items.append({
                 "ch_key": ch_key,
                 "channel": CHANNELS[ch_key]["name"],
-                "status": "skipped_already_done_today",
+                "status": "skipped_already_done_slot",
             })
             continue
-        print(f"\n=== Processing {ch_key} ({CHANNELS[ch_key]['name']}) ===")
+        print(f"\n=== Processing {ch_key} ({CHANNELS[ch_key]['name']}) [slot={args.publish_mode}] ===")
         try:
-            plan = generate_channel_package(ch_key, state, run_tag, skip_yt_lookup=(not online))
+            plan = generate_channel_package(ch_key, state, run_tag, skip_yt_lookup=(not online), slot_idx=slot_idx)
             rendered = render_channel_video(plan, run_tag)
             job = {
                 "ch_key": ch_key,
@@ -119,7 +136,11 @@ def main():
                 res = upload_one_job(job, dry_run=args.dry_run)
                 items.append(res)
                 if not args.dry_run:
-                    # Advance sequential counters & deduplication log after live success
+                    # Advance sequential counters & slot deduplication log after live success
+                    slot_done[ch_key] = datetime.now(IST).strftime("%H:%M IST")
+                    # Keep only last 10 days of slot records so state file stays compact
+                    cutoff = (now_ist - timedelta(days=10)).strftime("%Y-%m-%d")
+                    state["last_success_slot_ist"] = {k: v for k, v in slots_map.items() if k[:10] >= cutoff}
                     done_today[ch_key] = today_ist
                     rec = state.setdefault("recent_topics", {}).setdefault(ch_key, [])
                     rec.insert(0, plan.get("topic_short", ""))

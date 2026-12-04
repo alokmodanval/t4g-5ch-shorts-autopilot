@@ -231,13 +231,19 @@ Return ONLY valid JSON (~95-115 words total across 4 beats, 22-30 words per beat
     if ch_key == "ch5_dharma":
         verse = get_next_dharma_verse(state)
         extra["verse"] = verse
-        prompt = f"""Create a respectful, GenZ-relatable Hinglish explanation script strictly grounded ONLY in this verified Vedic verse and scholarly commentaries (DO NOT invent anything outside these references):
-DAY NUMBER: {verse['day']}
+        if verse.get("dynamic"):
+            verse_block = f"""DAY NUMBER: {verse['day']}
+TARGET MANDALA VERSE: {verse['ref']} (or if that exact reference is unavailable in your verified memory, pick the next un-covered authentic Rigveda Mandala 1 / Isha Upanishad verse NOT in ALREADY COVERED)
+ALREADY COVERED (DO NOT REPEAT): {avoid}"""
+        else:
+            verse_block = f"""DAY NUMBER: {verse['day']}
 REFERENCE: {verse['ref']} (Rishi {verse['rishi']}, Devata {verse['devata']}, Chhandas {verse['chhandas']})
 DEVANAGARI: {verse['devanagari']}
 IAST: {verse['iast']}
 PADAPATHA: {json.dumps(verse['padapatha_focus'], ensure_ascii=False)}
-BHASHYAS: {json.dumps(verse['bhashyas'], ensure_ascii=False)}
+BHASHYAS: {json.dumps(verse['bhashyas'], ensure_ascii=False)}"""
+        prompt = f"""Create a respectful, GenZ-relatable Hinglish explanation script strictly grounded ONLY in this verified Vedic verse and scholarly commentaries (DO NOT invent anything outside established Vedic scholarship):
+{verse_block}
 
 Return ONLY valid JSON (~95-115 words total across 4 beats):
 {{
@@ -277,16 +283,36 @@ def _probe_dur(ffmpeg: str, path: Path) -> float:
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
 
 
-def _edge_tts_fallback(text: str, raw_wav: Path, ffmpeg: str) -> None:
-    """Consistent single-voice neural fallback ONLY if all 4 Gemini TTS models exhaust."""
+def _to_devanagari_for_tts(client: genai.Client, text: str) -> str:
+    """Convert Roman Hinglish to clean Devanagari Hindi so Indian neural TTS pronounces every word crisply."""
+    prompt = (
+        "Convert the Hindi words in this Hinglish narration into clear natural Devanagari Hindi script for crisp voice reading. "
+        "Keep genuinely English technical acronyms/terms (AI, GPU, CPU, API, LLM, JEE, NEET, Linux, Python, Gemini) as-is or cleanly readable, "
+        "preserve paragraph breaks and punctuation, and return ONLY the converted narration text with zero commentary:\n\n"
+        + text
+    )
+    for mdl in TEXT_MODELS[:3]:
+        try:
+            resp = client.models.generate_content(model=mdl, contents=prompt)
+            out = (resp.text or "").strip()
+            if len(out) > 40:
+                return out
+        except Exception:
+            continue
+    return text
+
+
+def _edge_tts_fallback(client: genai.Client, text: str, raw_wav: Path, ffmpeg: str) -> None:
+    """High-clarity Devanagari neural fallback ONLY if all 4 Gemini TTS models exhaust daily quota."""
     import asyncio
     import edge_tts
 
+    clean_text = _to_devanagari_for_tts(client, text)
     tmp_mp3 = raw_wav.with_suffix(".edge.mp3")
     voice = "hi-IN-SwaraNeural"
 
     async def _synth() -> None:
-        comm = edge_tts.Communicate(text=text, voice=voice, rate="+0%")
+        comm = edge_tts.Communicate(text=clean_text, voice=voice, rate="+0%")
         await comm.save(str(tmp_mp3))
 
     asyncio.run(_synth())
@@ -343,7 +369,7 @@ def _pick_beat_cutpoints(beats: list[dict], tot_dur: float, gaps: list[tuple[flo
     return cuts
 
 
-def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_lookup: bool = False) -> dict:
+def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_lookup: bool = False, slot_idx: int = 0) -> dict:
     """Plan script (Gemini Flash/Gemma) + synthesize 1 consistent human Gemini TTS track, then split cleanly by pause."""
     cfg = CHANNELS[ch_key]
     ffmpeg = get_ffmpeg()
@@ -372,11 +398,16 @@ def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_loo
     full_clean = audio_dir / "full_clean.wav"
     tts_engine = "cached"
 
+    # Rotate model order across daily slots so 15 videos/day balance evenly (~3-4 calls/model/day out of 10/day!)
+    models = list(cfg["tts_models"])
+    rot = slot_idx % len(models)
+    rotated_models = models[rot:] + models[:rot]
+
     if not full_raw.exists() or full_raw.stat().st_size < 16_000:
         pcm = None
         last_err = None
-        for mdl in cfg["tts_models"]:
-            for _ in range(2):
+        for mdl in rotated_models:
+            for attempt in range(2):
                 try:
                     print(f"  [{ch_key}] Single-call TTS (4 beats) via {mdl} ({cfg['voice']})...")
                     resp = client.models.generate_content(
@@ -403,8 +434,16 @@ def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_loo
                 except Exception as e:
                     last_err = e
                     err_s = str(e)
-                    if "429" in err_s or "RESOURCE_EXHAUSTED" in err_s or "404" in err_s:
+                    m_delay = re.search(r"retryDelay.*?'(\d+)s'", err_s) or re.search(r"retry in (\d+(?:\.\d+)?)s", err_s, re.I)
+                    delay_s = float(m_delay.group(1)) if m_delay else 9999.0
+                    is_daily = "PerDay" in err_s or delay_s > 90.0
+                    if "404" in err_s or (("429" in err_s or "RESOURCE_EXHAUSTED" in err_s) and is_daily):
                         break
+                    if ("429" in err_s or "RESOURCE_EXHAUSTED" in err_s) and delay_s <= 65.0 and attempt == 0:
+                        wait_s = min(65.0, delay_s + 2.0)
+                        print(f"  [{ch_key}] RPM cooldown ({wait_s:.0f}s) on {mdl}, waiting cleanly...")
+                        time.sleep(wait_s)
+                        continue
                     time.sleep(2.5)
             if pcm:
                 break
@@ -412,13 +451,13 @@ def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_loo
         if pcm:
             _save_pcm_wav(pcm, full_raw)
         else:
-            print(f"  [{ch_key}] All Gemini TTS models exhausted ({str(last_err)[:90]}) -> consistent Edge fallback")
-            _edge_tts_fallback(full_script, full_raw, ffmpeg)
-            tts_engine = "edge:hi-IN-SwaraNeural"
+            print(f"  [{ch_key}] All Gemini TTS models exhausted ({str(last_err)[:90]}) -> Devanagari Edge neural fallback")
+            _edge_tts_fallback(client, full_script, full_raw, ffmpeg)
+            tts_engine = "edge:hi-IN-SwaraNeural-devanagari"
 
     raw_dur = _probe_dur(ffmpeg, full_raw)
-    tempo = float(cfg["atempo"])
-    # Only speed down gently if total would exceed YouTube Shorts 57s safe limit; never slow-motion warp crisp audio
+    tempo = 1.0 if tts_engine.startswith("edge:") else float(cfg["atempo"])
+    # Only speed down gently if total would exceed YouTube Shorts 57s safe limit; never distort clean fallback voice
     if raw_dur / tempo > 56.0:
         tempo = min(1.22, round(raw_dur / 54.0, 3))
 

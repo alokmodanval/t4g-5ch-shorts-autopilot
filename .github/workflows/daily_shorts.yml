@@ -1,26 +1,18 @@
 name: Daily 5-Channel Shorts Autopilot
 
 on:
-  schedule:
-    # Three off-peak staggered triggers avoid GitHub's :00 congestion drops; precheck + daily idempotency skips if already done today.
-    # 22:17 UTC = 03:47 AM IST (schedules 06:00 AM IST same morning)
-    # 23:43 UTC = 05:13 AM IST (backup if 22:17 cron was dropped)
-    # 00:05 UTC = 05:35 AM IST (second backup if first two crons dropped; still before 05:45 cutoff for 06:00 AM IST)
-    - cron: '17 22 * * *'
-    - cron: '43 23 * * *'
-    - cron: '5 0 * * *'
   workflow_dispatch:
     inputs:
       publish_mode:
-        description: 'schedule_6am or immediate'
+        description: 'Slot: morning_7am, noon_12pm, evening_7pm, tonight_10pm, or immediate'
         required: false
-        default: 'schedule_6am'
+        default: 'morning_7am'
       dry_run:
         description: 'Render only without uploading'
         type: boolean
         default: false
       force_today:
-        description: 'Upload even if already succeeded today'
+        description: 'Upload even if already succeeded in this slot today'
         type: boolean
         default: false
 
@@ -41,10 +33,10 @@ jobs:
           from datetime import datetime, timedelta, timezone
           from pathlib import Path
 
-          event = os.environ.get("GITHUB_EVENT_NAME", "")
+          mode = os.environ.get("PUBLISH_MODE", "morning_7am") or "morning_7am"
           force = os.environ.get("FORCE_TODAY", "") == "true"
           dry = os.environ.get("DRY_RUN", "") == "true"
-          if force or dry or event != "schedule":
+          if force or dry:
               print("should_run=true")
               with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                   f.write("should_run=true\n")
@@ -52,17 +44,19 @@ jobs:
 
           IST = timezone(timedelta(hours=5, minutes=30))
           today = datetime.now(IST).strftime("%Y-%m-%d")
+          slot_key = f"{today}:{mode}"
           st_file = Path("state/series_state.json")
           state = json.loads(st_file.read_text(encoding="utf-8")) if st_file.exists() else {}
-          done = state.get("last_success_date_ist", {})
+          slot_done = state.get("last_success_slot_ist", {}).get(slot_key, {})
           required = ["ch1_t4g", "ch2_tools4genz", "ch3_edu", "ch4_sheru", "ch5_dharma"]
-          all_done = all(done.get(k) == today for k in required)
+          all_done = all(bool(slot_done.get(k)) for k in required)
           val = "false" if all_done else "true"
-          print(f"today={today}, all_done={all_done}, should_run={val}")
+          print(f"slot={slot_key}, all_done={all_done}, should_run={val}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"should_run={val}\n")
           PY
         env:
+          PUBLISH_MODE: ${{ github.event.inputs.publish_mode }}
           FORCE_TODAY: ${{ github.event.inputs.force_today }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
 
@@ -79,6 +73,14 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: 'pip'
+
+      - name: Cache Playwright Chromium browser
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-ubuntu-${{ hashFiles('requirements.txt') }}
 
       - name: Install system deps (FFmpeg + Noto Devanagari fonts)
         run: |
@@ -112,7 +114,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          FLAGS="--publish-mode ${{ github.event.inputs.publish_mode || 'schedule_6am' }}"
+          FLAGS="--publish-mode ${{ github.event.inputs.publish_mode || 'morning_7am' }}"
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             FLAGS="$FLAGS --dry-run"
           fi

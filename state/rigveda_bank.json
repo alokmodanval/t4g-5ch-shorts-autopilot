@@ -93,5 +93,176 @@
       {"tradition": "Swami Dayananda Saraswati", "point": "God acts with parental love, granting wisdom, safety, and bliss (svasti) to sincere seekers."},
       {"tradition": "Vedic Closing (Mandala 1 Sukta 1)", "point": "Completes the Rigveda's opening hymn with warmth, fearlessness, and personal trust."}
     ]
+  },
+  {
+    "day": 10,
+    "ref": "Rigveda 1.2.1",
+    "rishi": "Madhucchandas Vaishvamitra",
+    "devata": "Vāyu",
+    "chhandas": "Gayatri",
+    "devanagari": "वायवा याहि दर्शतेमे सोमा अरंकृताः ।\nतेषां पाहि श्रुधी हवम् ॥ १.२.१ ॥",
+    "iast": "vāyav ā yāhi darśateme somā araṁkṛtāḥ |\nteṣāṁ pāhi śrudhī havam ||",
+    "padapatha_focus": [
+      "दर्शतः (Darśataḥ): Radiant & worthy to be perceived by inner vision",
+      "अरंकृताः (Araṁkṛtāḥ): Meticulously prepared and purified",
+      "श्रुधी हवम् (Śrudhī Havam): Listen attentively to our sincere call"
+    ],
+    "bhashyas": [
+      {"tradition": "Sāyaṇāchārya (14th CE)", "point": "O beautiful Vāyu, arrive swiftly; accept these pure prepared offerings and hear our invocation."},
+      {"tradition": "Swami Dayananda Saraswati", "point": "Vāyu symbolizes vital Prāṇa and cosmic energy — unseen yet experienced everywhere through pure discipline."},
+      {"tradition": "Vedic Scholarship", "point": "Opens Mandala 1 Sukta 2 by pairing inner breath discipline (Prāṇa) with clarity of intention."}
+    ]
+  },
+  {
+    "day": 11,
+    "ref": "Rigveda 1.2.2",
+    "rishi": "Madhucchandas Vaishvamitra",
+    "devata": "Vāyu",
+    "chhandas": "Gayatri",
+    "devanagari": "वाय उक्थेभिर्जरन्ते त्वामच्छा जरितारः ।\nसुतसोमा अहर्विदः ॥ १.२.२ ॥",
+    "iast": "vāya ukthebhir jarante tvām acchā jaritāraḥ |\nsutasomā aharvidaḥ ||",
+    "padapatha_focus": [
+      "उक्थेभिः (Ukthebhiḥ): With thoughtful spoken hymns & mantras",
+      "जरितारः (Jaritāraḥ): Sincere praises / mindful seekers",
+      "अहर्विदः (Aharvidaḥ): Those who understand the right timing and rhythm of each day"
+    ],
+    "bhashyas": [
+      {"tradition": "Sāyaṇāchārya (14th CE)", "point": "Wise seekers knowing sacred daily timings praise Vāyu with well-crafted hymns and pure Soma offerings."},
+      {"tradition": "Swami Dayananda Saraswati", "point": "Aharvidaḥ praises disciplined minds who respect time, daily routine, and truthful speech."},
+      {"tradition": "Vedic Tradition (RV 1.2.2)", "point": "Connects mindful timing and speech mastery directly with spiritual clarity."}
+    ]
+  },
+  {
+    "day": 12,
+    "ref": "Rigveda 1.2.3",
+    "rishi": "Madhucchandas Vaishvamitra",
+    "devata": "Vāyu",
+    "chhandas": "Gayatri",
+    "devanagari": "वायो तव प्रपृञ्चती धेना जिगाति दाशुषे ।\nउरूची सोमपीतये ॥ १.२.३ ॥",
+    "iast": "vāyo tava prapṛñcatī dhenā jigāti dāśuṣe |\nurūcī somapītaye ||",
+    "padapatha_focus": [
+      "प्रपृञ्चती (Prapṛñcatī): Flowing abundantly and nourishing deeply",
+      "धेना (Dhenā): Inspiring voice / stream of inner clarity",
+      "उरूची (Urūcī): Far-reaching and expansive"
+    ],
+    "bhashyas": [
+      {"tradition": "Sāyaṇāchārya (14th CE)", "point": "O Vāyu, your wide, nourishing stream of grace flows directly toward the generous giver."},
+      {"tradition": "Swami Dayananda Saraswati", "point": "Noble wisdom and truthful speech (Dhenā) expand naturally toward those who serve selflessly."},
+      {"tradition": "Vedic Scholarship", "point": "Depicts speech and breath working harmoniously to sustain generous action."}
+    ]
+  },
+  {
+    "day": 13,
+    "ref": "Rigveda 1.2.4",
+    "rishi": "Madhucchandas Vaishvamitra",
+    "devata": "Indra-Vāyu",
+    "chhandas": "Gayatri",
+    "devanagari": "इन्द्रवायू इमे सुता उप प्रयोभिरा गतम् ।\nइन्दवो वामुशन्ति हि ॥ १.२.४ ॥",
+    "iast": "indravāyū ime sutā upa prayobhir ā gatam |\nindavo vām uśanti hi ||",
+    "padapatha_focus": [
+      "इन्द्रवायू (Indravāyū): Dual unity of Power/Mind (Indra) & Vital Force (Vāyu)",
+      "प्रयोभिः (Prayobhiḥ): With sustaining nourishment & strength",
+      "उशन्ति (Uśanti): Yearn earnestly with pure readiness"
+    ],
+    "bhashyas": [
+      {"tradition": "Sāyaṇāchārya (14th CE)", "point": "O Indra and Vāyu, come toward these prepared Soma drops with abundant nourishment, for the pure drops earnestly await you."},
+      {"tradition": "Swami Dayananda Saraswati", "point": "Combines vital breath (Vāyu) with resolute intellect (Indra) as twin pillars of purposeful human life."},
+      {"tradition": "Vedic Scholarship", "point": "Introduces the Vedic dual-deity motif pairing strength with vitality."}
+    ]
+  },
+  {
+    "day": 14,
+    "ref": "Rigveda 1.2.5",
+    "rishi": "Madhucchandas Vaishvamitra",
+    "devata": "Indra-Vāyu",
+    "chhandas": "Gayatri",
+    "devanagari": "वायविन्द्रश्च चेतथः सुतानां वाजिनीवसू ।\nतावा यातमुप द्रवत् ॥ १.२.५ ॥",
+    "iast": "vāyav indraś ca cetathaḥ sutānāṁ vājinīvasū |\ntāv ā yātam upa dravat ||",
+    "padapatha_focus": [
+      "चेतथः (Cetathaḥ): Notice & awaken to sincere effort",
+      "वाजिनीवसू (Vājinīvasū): Rich in energy, stamina, and noble wealth",
+      "उप द्रवत् (Upa Dravat): Move swiftly toward action"
+    ],
+    "bhashyas": [
+      {"tradition": "Sāyaṇāchārya (14th CE)", "point": "O Vāyu and Indra, lords of rich sustenance, discern our sincere offerings and come swiftly."},
+      {"tradition": "Swami Dayananda Saraswati", "point": "Focused awareness (Cetathaḥ) paired with stamina (Vāja) brings swift positive transformation."},
+      {"tradition": "Vedic Tradition (RV 1.2.5)", "point": "Emphasizes alertness and prompt execution without laziness."}
+    ]
+  },
+  {
+    "day": 15,
+    "ref": "Rigveda 1.2.6",
+    "rishi": "Madhucchandas Vaishvamitra",
+    "devata": "Indra-Vāyu",
+    "chhandas": "Gayatri",
+    "devanagari": "वायविन्द्रश्च सुन्वत आ यातमुप निष्कृतम् ।\nमक्ष्वित्था धिया नरा ॥ १.२.६ ॥",
+    "iast": "vāyav indraś ca sunvata ā yātam upa niṣkṛtam |\nmakṣv itthā dhiyā narā ||",
+    "padapatha_focus": [
+      "निष्कृतम् (Niṣkṛtam): Carefully perfected, clean, and ready",
+      "मक्षु (Makṣu): Swiftly without delay",
+      "धिया नरा (Dhiyā Narā): O leaders guided by clear wisdom"
+    ],
+    "bhashyas": [
+      {"tradition": "Sāyaṇāchārya (14th CE)", "point": "O heroic Vāyu and Indra, come swiftly through our thoughtful prayer to the well-perfected offering."},
+      {"tradition": "Swami Dayananda Saraswati", "point": "Perfected preparation (Niṣkṛtam) combined with clear intellect (Dhiyā) draws divine support rapidly."},
+      {"tradition": "Vedic Scholarship", "point": "Shows excellence in craft and clarity of mind go hand in hand."}
+    ]
+  },
+  {
+    "day": 16,
+    "ref": "Rigveda 1.2.7",
+    "rishi": "Madhucchandas Vaishvamitra",
+    "devata": "Mitra-Varuṇa",
+    "chhandas": "Gayatri",
+    "devanagari": "मित्रं हुवे पूतदक्षं वरुणं च रिशादसम् ।\nधियं घृताचीं साधन्ता ॥ १.२.७ ॥",
+    "iast": "mitraṁ huve pūtadakṣaṁ varuṇaṁ ca riśādasam |\ndhiyaṁ ghṛtācīṁ sādhantā ||",
+    "padapatha_focus": [
+      "पूतदक्षम् (Pūtadakṣam): Of pure, uncorrupted capability & goodwill",
+      "रिशादसम् (Riśādasam): Remover of harm and destructive ego",
+      "धियं घृताचीम् (Dhiyaṁ Ghṛtācīm): Bright, nourishing, fruitful wisdom"
+    ],
+    "bhashyas": [
+      {"tradition": "Sāyaṇāchārya (14th CE)", "point": "I invoke Mitra of pure strength and Varuṇa destroyer of foes, who jointly fulfill our luminous prayer."},
+      {"tradition": "Swami Dayananda Saraswati", "point": "Friendship/Harmony (Mitra) with pure competence and Justice/Discipline (Varuṇa) perfect human wisdom."},
+      {"tradition": "Vedic Scholarship", "point": "Introduces Mitra and Varuṇa as ethical guardians balancing compassion and law."}
+    ]
+  },
+  {
+    "day": 17,
+    "ref": "Rigveda 1.2.8",
+    "rishi": "Madhucchandas Vaishvamitra",
+    "devata": "Mitra-Varuṇa",
+    "chhandas": "Gayatri",
+    "devanagari": "ऋतेन मित्रावरुणावृतावृधावृतस्पृशा ।\nक्रतुं बृहन्तमाशाथे ॥ १.२.८ ॥",
+    "iast": "ṛtena mitrāvaruṇāv ṛtāvṛdhāv ṛtaspṛśā |\nkratuṁ bṛhantam āśāthe ||",
+    "padapatha_focus": [
+      "ऋतेन (Ṛtena): Anchored in Cosmic Order & Integrity",
+      "ऋतस्पृशा (Ṛtaspṛśā): Directly aligned with living truth",
+      "क्रतुं बृहन्तम् (Kratuṁ Bṛhantam): Vast creative vision & resolute action"
+    ],
+    "bhashyas": [
+      {"tradition": "Sāyaṇāchārya (14th CE)", "point": "Through Cosmic Order (Ṛta), Mitra and Varuṇa — who foster and touch truth — attain mighty purposeful action."},
+      {"tradition": "Swami Dayananda Saraswati", "point": "Greatness of resolve (Bṛhat Kratu) comes strictly from living in alignment with eternal natural truth (Ṛta)."},
+      {"tradition": "Vedic Tradition (RV 1.2.8)", "point": "One of the signature Rigvedic declarations of Ṛta as the source of real strength."}
+    ]
+  },
+  {
+    "day": 18,
+    "ref": "Rigveda 1.2.9",
+    "rishi": "Madhucchandas Vaishvamitra",
+    "devata": "Mitra-Varuṇa",
+    "chhandas": "Gayatri",
+    "devanagari": "कवी नो मित्रावरुणा तुविजाता उरुक्षया ।\nदक्षं दधाते अपसम् ॥ १.२.९ ॥",
+    "iast": "kavī no mitrāvaruṇā tuvijātā urukṣayā |\ndakṣaṁ dadhāte apasam ||",
+    "padapatha_focus": [
+      "कवी (Kavī): Far-sighted wise seers",
+      "उरुक्षया (Urukṣayā): Broad-minded dwellers in vast horizons",
+      "दक्षम् अपसम् (Dakṣam Apasam): Skillful capability paired with active work"
+    ],
+    "bhashyas": [
+      {"tradition": "Sāyaṇāchārya (14th CE)", "point": "Wise Mitra and Varuṇa, of vast realm and noble birth, bestow capable energy for our sacred deeds."},
+      {"tradition": "Swami Dayananda Saraswati", "point": "True wisdom gives Dakṣa (competence) and Apas (purposeful Karma) rather than passive daydreaming."},
+      {"tradition": "Vedic Closing (Mandala 1 Sukta 2)", "point": "Completes Sukta 2 by uniting insight, cosmic law, and skillful daily work."}
+    ]
   }
 ]

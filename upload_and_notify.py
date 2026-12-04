@@ -23,12 +23,28 @@ HISTORY_FILE = STATE_DIR / "history.json"
 DASHBOARD_FILE = BASE_DIR / "dashboard.html"
 
 
-def compute_next_6am_ist_utc() -> str:
+SLOT_TIMES_IST = {
+    "morning_7am": (7, 0),
+    "noon_12pm": (12, 0),
+    "evening_7pm": (19, 0),
+    "tonight_10pm": (22, 0),
+    "schedule_6am": (6, 0),
+}
+
+
+def compute_slot_publish_utc(publish_mode: str = "morning_7am") -> str:
+    if publish_mode == "immediate":
+        return "immediate"
+    hh, mm = SLOT_TIMES_IST.get(publish_mode, (7, 0))
     now_ist = datetime.now(IST)
-    target = now_ist.replace(hour=6, minute=0, second=0, microsecond=0)
+    target = now_ist.replace(hour=hh, minute=mm, second=0, microsecond=0)
     if now_ist >= target - timedelta(minutes=15):
         target += timedelta(days=1)
     return target.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def compute_next_6am_ist_utc() -> str:
+    return compute_slot_publish_utc("schedule_6am")
 
 
 def _ensure_future_publish_at(publish_at_iso: str) -> str:
