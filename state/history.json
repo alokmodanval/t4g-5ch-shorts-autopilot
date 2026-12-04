@@ -1,5 +1,111 @@
 [
   {
+    "timestamp_ist": "2026-12-05 03:57 IST",
+    "mode": "morning_7am",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "status": "uploaded",
+        "video_id": "KeMOzWeYw3c",
+        "shorts_url": "https://youtube.com/shorts/KeMOzWeYw3c",
+        "title": "TSMC Ka Bada दांव! Arizona Factory Me Lagenge $100 Billion! 🏭🔥 #Shorts",
+        "topic": "TSMC Arizona Factory Expansion",
+        "duration": 46.1,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch1_t4g/ch1_t4g_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch1_t4g/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch1_t4g/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch1_t4g/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch1_t4g/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-05T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "status": "uploaded",
+        "video_id": "AwfamhjTPrw",
+        "shorts_url": "https://youtube.com/shorts/AwfamhjTPrw",
+        "title": "Turn Gemini Neon Into a Full Video Production Pipeline! 🚀 #Shorts",
+        "topic": "Gemini Neon Video Pipeline",
+        "duration": 36.76,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch2_tools4genz/ch2_tools4genz_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch2_tools4genz/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch2_tools4genz/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch2_tools4genz/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch2_tools4genz/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-05T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "status": "uploaded",
+        "video_id": "6YGsIE5DFYg",
+        "shorts_url": "https://youtube.com/shorts/6YGsIE5DFYg",
+        "title": "Why Do Stars Twinkle But Planets Don't? Physics Explained #Shorts",
+        "topic": "Why Stars Twinkle But Planets Do Not",
+        "duration": 24.79,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch3_edu/ch3_edu_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch3_edu/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch3_edu/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch3_edu/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch3_edu/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-05T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "The sheru verse",
+        "status": "uploaded",
+        "video_id": "YNQFOY4ZYA4",
+        "shorts_url": "https://youtube.com/shorts/YNQFOY4ZYA4",
+        "title": "Golu Haathi Aur Jadoo Beej Ki Kahani! 🐘🌱 #Shorts",
+        "topic": "Golu Haathi Ka Jadoo Beej Aur Baarish (Eco Mystery)",
+        "duration": 27.43,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch4_sheru/ch4_sheru_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch4_sheru/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch4_sheru/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch4_sheru/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch4_sheru/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-05T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "status": "uploaded",
+        "video_id": "PJYXUsqtRew",
+        "shorts_url": "https://youtube.com/shorts/PJYXUsqtRew",
+        "title": "Day 9: Agni Is Approachable As A Father In Rigveda 1.1.9 | T4G Dharma #Shorts",
+        "topic": "Day 9 Rigveda 1.1.9",
+        "duration": 32.99,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch5_dharma/ch5_dharma_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch5_dharma/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch5_dharma/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch5_dharma/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch5_dharma/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-05T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-04 23:43 IST",
     "mode": "immediate",
     "items": [

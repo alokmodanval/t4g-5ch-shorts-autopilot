@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 9,
+  "next_dharma_day": 10,
   "completed_days": [
     1,
     2,
@@ -8,12 +8,14 @@
     5,
     6,
     7,
-    8
+    8,
+    9
   ],
-  "edu_topic_index": 4,
-  "sheru_topic_index": 4,
+  "edu_topic_index": 5,
+  "sheru_topic_index": 5,
   "recent_topics": {
     "ch1_t4g": [
+      "TSMC Arizona Factory Expansion",
       "Jensen Huang Senate Prosecution Threat",
       "NSA Quantum Safe Crypto Warning",
       "21 Year Old Linux Kernel Flaw",
@@ -22,6 +24,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "Gemini Neon Video Pipeline",
       "Free VS Code AI Agent Hack",
       "Read-Only AI Root Cause Analysis",
       "ArchLang Floor Plans As Code",
@@ -30,6 +33,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Why Stars Twinkle But Planets Do Not",
       "Why Pressure Cooker Cooks Faster at High Altitude",
       "Total Internal Reflection in Optical Fiber & Diamonds",
       "Why Ice Floats on Water (Anomalous Expansion)",
@@ -41,6 +45,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Golu Haathi Ka Jadoo Beej Aur Baarish (Eco Mystery)",
       "Cheeku Tota Aur Jugnuon Ka Khoya Raasta (Bedtime Magic)",
       "Tinku Kachhua Aur Chalak Lomdi Ki Paheli (Clever Fable)",
       "Chhote Sheru Aur Guddu Bandar Ka Sabr (Jungle Adventure)",
@@ -51,6 +56,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 9 Rigveda 1.1.9",
       "Day 8 Rigveda 1.1.8",
       "Day 7 Rigveda 1.1.7",
       "Day 6 Rigveda 1.1.6",
@@ -62,11 +68,11 @@
     ]
   },
   "last_success_date_ist": {
-    "ch1_t4g": "2026-12-04",
-    "ch2_tools4genz": "2026-12-04",
-    "ch3_edu": "2026-12-04",
-    "ch4_sheru": "2026-12-04",
-    "ch5_dharma": "2026-12-04"
+    "ch1_t4g": "2026-12-05",
+    "ch2_tools4genz": "2026-12-05",
+    "ch3_edu": "2026-12-05",
+    "ch4_sheru": "2026-12-05",
+    "ch5_dharma": "2026-12-05"
   },
   "last_success_slot_ist": {
     "2026-12-04:tonight_10pm": {
@@ -82,6 +88,13 @@
       "ch3_edu": "23:34 IST",
       "ch4_sheru": "23:40 IST",
       "ch5_dharma": "23:43 IST"
+    },
+    "2026-12-05:morning_7am": {
+      "ch1_t4g": "03:49 IST",
+      "ch2_tools4genz": "03:51 IST",
+      "ch3_edu": "03:53 IST",
+      "ch4_sheru": "03:55 IST",
+      "ch5_dharma": "03:57 IST"
     }
   }
 }
