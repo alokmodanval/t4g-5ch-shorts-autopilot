@@ -1,5 +1,111 @@
 [
   {
+    "timestamp_ist": "2026-12-06 03:58 IST",
+    "mode": "morning_7am",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "status": "uploaded",
+        "video_id": "3Tf-50EQaeU",
+        "shorts_url": "https://youtube.com/shorts/3Tf-50EQaeU",
+        "title": "YouTube Ka Bada Action! Fully AI Songs Ki Payouts Band! 🚨🎵 #Shorts",
+        "topic": "YouTube blocks AI tracks payouts",
+        "duration": 30.11,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch1_t4g/ch1_t4g_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch1_t4g/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch1_t4g/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch1_t4g/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch1_t4g/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-06T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "status": "uploaded",
+        "video_id": "0LPw71dm6Rs",
+        "shorts_url": "https://youtube.com/shorts/0LPw71dm6Rs",
+        "title": "Do Better WebMCP Descriptions Improve AI Tool Selection? #Shorts",
+        "topic": "WebMCP Descriptions Tool Evaluation",
+        "duration": 35.7,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch2_tools4genz/ch2_tools4genz_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch2_tools4genz/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch2_tools4genz/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch2_tools4genz/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch2_tools4genz/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-06T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "status": "uploaded",
+        "video_id": "r6Rs1QUFrBo",
+        "shorts_url": "https://youtube.com/shorts/r6Rs1QUFrBo",
+        "title": "Pahad Par Jaldi Kyu Ubalta Hai Paani? 🏔️ Clausius-Clapeyron Physics! #Shorts",
+        "topic": "Why Boiling Point Drops On Mountains",
+        "duration": 27.1,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch3_edu/ch3_edu_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch3_edu/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch3_edu/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch3_edu/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch3_edu/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-06T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "status": "uploaded",
+        "video_id": "1nG6gkVNMfY",
+        "shorts_url": "https://youtube.com/shorts/1nG6gkVNMfY",
+        "title": "Chhote Sheru Aur Sangeetmay Gufa! 🦁🎶 Kids Hindi Jungle Story #Shorts",
+        "topic": "Chhote Sheru Aur Sangeetmay Gufa",
+        "duration": 25.21,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch4_sheru/ch4_sheru_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch4_sheru/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch4_sheru/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch4_sheru/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch4_sheru/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-06T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "status": "uploaded",
+        "video_id": "WAjirJrvRwU",
+        "shorts_url": "https://youtube.com/shorts/WAjirJrvRwU",
+        "title": "Day 12: Vayu's Flow of Grace in Rigveda 1.2.3 | T4G Dharma #Shorts",
+        "topic": "Day 12 Rigveda 1.2.3",
+        "duration": 48.78,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch5_dharma/ch5_dharma_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch5_dharma/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch5_dharma/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch5_dharma/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-06_0346/ch5_dharma/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-06T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-05 17:01 IST",
     "mode": "evening_7pm",
     "items": [
