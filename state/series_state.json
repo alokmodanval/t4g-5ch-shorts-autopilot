@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 10,
+  "next_dharma_day": 11,
   "completed_days": [
     1,
     2,
@@ -9,12 +9,14 @@
     6,
     7,
     8,
-    9
+    9,
+    10
   ],
-  "edu_topic_index": 5,
-  "sheru_topic_index": 5,
+  "edu_topic_index": 6,
+  "sheru_topic_index": 6,
   "recent_topics": {
     "ch1_t4g": [
+      "OpenAI revenue hits $50B annualized",
       "TSMC Arizona Factory Expansion",
       "Jensen Huang Senate Prosecution Threat",
       "NSA Quantum Safe Crypto Warning",
@@ -24,6 +26,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "Catbots Job Hunting Tool",
       "Gemini Neon Video Pipeline",
       "Free VS Code AI Agent Hack",
       "Read-Only AI Root Cause Analysis",
@@ -33,6 +36,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Mirage Formation Total Internal Reflection",
       "Why Stars Twinkle But Planets Do Not",
       "Why Pressure Cooker Cooks Faster at High Altitude",
       "Total Internal Reflection in Optical Fiber & Diamonds",
@@ -45,6 +49,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Meenu Billi Aur Ghumte Taaron Ka Sawaal (Science Mystery)",
       "Golu Haathi Ka Jadoo Beej Aur Baarish (Eco Mystery)",
       "Cheeku Tota Aur Jugnuon Ka Khoya Raasta (Bedtime Magic)",
       "Tinku Kachhua Aur Chalak Lomdi Ki Paheli (Clever Fable)",
@@ -56,6 +61,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 10 Rigveda 1.2.1",
       "Day 9 Rigveda 1.1.9",
       "Day 8 Rigveda 1.1.8",
       "Day 7 Rigveda 1.1.7",
@@ -95,6 +101,13 @@
       "ch3_edu": "03:53 IST",
       "ch4_sheru": "03:55 IST",
       "ch5_dharma": "03:57 IST"
+    },
+    "2026-12-05:noon_12pm": {
+      "ch1_t4g": "09:49 IST",
+      "ch2_tools4genz": "09:52 IST",
+      "ch3_edu": "09:55 IST",
+      "ch4_sheru": "09:57 IST",
+      "ch5_dharma": "10:01 IST"
     }
   }
 }

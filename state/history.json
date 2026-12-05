@@ -1,5 +1,111 @@
 [
   {
+    "timestamp_ist": "2026-12-05 10:01 IST",
+    "mode": "noon_12pm",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "status": "uploaded",
+        "video_id": "k9sGti3QrjE",
+        "shorts_url": "https://youtube.com/shorts/k9sGti3QrjE",
+        "title": "OpenAI Ka Bada Dhamaka! Annual Revenue Pahuncha $50 Billion! 💸📈 #Shorts",
+        "topic": "OpenAI revenue hits $50B annualized",
+        "duration": 30.27,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch1_t4g/ch1_t4g_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch1_t4g/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch1_t4g/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch1_t4g/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch1_t4g/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-05T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "status": "uploaded",
+        "video_id": "ZthvDn2T44s",
+        "shorts_url": "https://youtube.com/shorts/ZthvDn2T44s",
+        "title": "Catbot's AI Job Hunting Tool Automates Applications! 🚀 #Shorts",
+        "topic": "Catbots Job Hunting Tool",
+        "duration": 31.41,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch2_tools4genz/ch2_tools4genz_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch2_tools4genz/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch2_tools4genz/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch2_tools4genz/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch2_tools4genz/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-05T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "status": "uploaded",
+        "video_id": "xxw6xJldlmA",
+        "shorts_url": "https://youtube.com/shorts/xxw6xJldlmA",
+        "title": "Registaan Me Paani Kyun Dikhta Hai? Mirage Physics Explained #Shorts",
+        "topic": "Mirage Formation Total Internal Reflection",
+        "duration": 35.35,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch3_edu/ch3_edu_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch3_edu/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch3_edu/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch3_edu/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch3_edu/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-05T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "The sheru verse",
+        "status": "uploaded",
+        "video_id": "wOaeh_Lu2sY",
+        "shorts_url": "https://youtube.com/shorts/wOaeh_Lu2sY",
+        "title": "Meenu Billi Aur Chhote Padhai Ki Paheli! 🐱✨ #Shorts",
+        "topic": "Meenu Billi Aur Ghumte Taaron Ka Sawaal (Science Mystery)",
+        "duration": 26.56,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch4_sheru/ch4_sheru_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch4_sheru/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch4_sheru/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch4_sheru/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch4_sheru/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-05T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "status": "uploaded",
+        "video_id": "iq3CTt6F1nM",
+        "shorts_url": "https://youtube.com/shorts/iq3CTt6F1nM",
+        "title": "Day 10: Vāyu & Prāṇa in Rigveda 1.2.1 Explained! | T4G Dharma #Shorts",
+        "topic": "Day 10 Rigveda 1.2.1",
+        "duration": 44.4,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch5_dharma/ch5_dharma_short.mp4",
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch5_dharma/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch5_dharma/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch5_dharma/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0946/ch5_dharma/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-05T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-05 03:57 IST",
     "mode": "morning_7am",
     "items": [
