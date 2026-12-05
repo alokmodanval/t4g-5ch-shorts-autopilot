@@ -6,11 +6,15 @@ import html as htmllib
 import json
 import os
 import random
+import re
 import subprocess
+import time
+import urllib.parse
+import urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-from config import ASS_FONT, CHANNELS, CUSTOM_DROPS_DIR, OUTPUT_DIR, get_chrome_exe, get_ffmpeg
+from config import ASS_FONT, CHANNELS, CUSTOM_DROPS_DIR, OUTPUT_DIR, get_chrome_exe, get_ffmpeg, get_gemini_api_key
 from fetch_sources import fetch_wikimedia_image
 
 FPS = 24
@@ -61,6 +65,75 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     ass_path.write_text("".join(lines), encoding="utf-8")
 
 
+CHANNEL_ART_STYLE = {
+    "ch1_t4g": "sleek futuristic tech newsroom editorial 3D art, dramatic blue and red lighting, no text, no watermark",
+    "ch2_tools4genz": "modern AI software engineering cyberpunk neon illustration, emerald and cyan glow, no text, no watermark",
+    "ch3_edu": "vivid colorful science and physics concept illustration, clean cinematic lighting, no text, no words",
+    "ch4_sheru": "cute vibrant 3D Pixar-style kids storybook animation, warm golden lighting, expressive animals, no text",
+    "ch5_dharma": "sacred ancient Vedic golden temple and cosmic dawn painting, spiritual warm glow, no text, no letters",
+}
+
+
+def _gen_one_scene_image(ch_key: str, scene_prompt: str, idx: int, out_path: Path, gemini_disabled: list[bool]) -> Path | None:
+    if out_path.exists() and out_path.stat().st_size > 20_000:
+        return out_path
+
+    styled = f"Vertical 9:16 portrait, {CHANNEL_ART_STYLE.get(ch_key, 'cinematic 3D digital art, no text')}: {scene_prompt}"
+
+    # 1. Try Gemini Image Generation first (when Gemini image quota is active on account)
+    if not gemini_disabled[0]:
+        try:
+            from google import genai
+            from google.genai import types
+
+            client = genai.Client(api_key=get_gemini_api_key(), http_options={"api_version": "v1beta"})
+            for mdl in ("gemini-2.5-flash-image", "gemini-3.1-flash-image-preview", "gemini-3.1-flash-lite-image"):
+                try:
+                    resp = client.models.generate_content(
+                        model=mdl,
+                        contents=styled,
+                        config=types.GenerateContentConfig(response_modalities=["IMAGE"]),
+                    )
+                    for part in resp.parts:
+                        if getattr(part, "inline_data", None) and part.inline_data.data:
+                            out_path.write_bytes(part.inline_data.data)
+                            if out_path.stat().st_size > 20_000:
+                                print(f"  [{ch_key}] Scene {idx+1} AI image via {mdl}")
+                                return out_path
+                except Exception as ge:
+                    if "429" in str(ge) or "RESOURCE_EXHAUSTED" in str(ge):
+                        gemini_disabled[0] = True
+                        break
+        except Exception:
+            gemini_disabled[0] = True
+
+    # 2. Unlimited free Flux AI image generator (Pollinations) -> unique picture every scene!
+    seed = abs(hash(f"{scene_prompt}:{idx}:{time.time_ns()}")) % 999999 + 1
+    pollinations_url = (
+        f"https://image.pollinations.ai/prompt/{urllib.parse.quote(styled)}"
+        f"?width=720&height=1280&nologo=true&seed={seed}"
+    )
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(pollinations_url, headers={"User-Agent": "T4G-Autopilot/1.0"})
+            with urllib.request.urlopen(req, timeout=35) as resp:
+                data = resp.read()
+            if len(data) > 20_000 and data[:3] in (b"\xff\xd8\xff", b"\x89PN"):
+                out_path.write_bytes(data)
+                print(f"  [{ch_key}] Scene {idx+1} unique AI image generated ({len(data)//1024}KB)")
+                return out_path
+        except Exception as pe:
+            print(f"  [{ch_key}] Scene {idx+1} AI gen retry {attempt+1}: {str(pe)[:70]}")
+            time.sleep(1.5)
+
+    # 3. Wikimedia Commons topic image fallback
+    wiki_q = " ".join(re.findall(r"[A-Za-z0-9]+", scene_prompt)[:4]) or ch_key
+    wiki = fetch_wikimedia_image(wiki_q, out_path)
+    if wiki and wiki.exists() and wiki.stat().st_size > 20_000:
+        return wiki
+    return None
+
+
 def _pick_visuals(ch_key: str, plan: dict, ch_out: Path) -> list[Path]:
     cfg = CHANNELS[ch_key]
     drops = sorted(list((CUSTOM_DROPS_DIR / ch_key).glob("*.jpg")) + list((CUSTOM_DROPS_DIR / ch_key).glob("*.png")))
@@ -68,24 +141,39 @@ def _pick_visuals(ch_key: str, plan: dict, ch_out: Path) -> list[Path]:
         return [drops[i % len(drops)] for i in range(4)]
 
     vdir = cfg["visual_dir"]
-    if ch_key == "ch5_dharma":
-        dome = next(vdir.glob("vedic_agni*"), next(vdir.glob("havan*")))
-        ms = next(vdir.glob("rigveda_devanagari*"), dome)
-        palm = next(vdir.glob("rigveda_palmleaf*"), dome)
-        return [dome, ms, palm, dome]
-
     pool = sorted([p for p in vdir.glob("*.jpg") if "avatar" not in p.name.lower()] + list(vdir.glob("*.png")))
-    if ch_key in ("ch1_t4g", "ch2_tools4genz", "ch3_edu"):
-        q = ((plan.get("extra") or {}).get("edu_item") or {}).get("img_query") or plan.get("img_query") or plan.get("topic_short", "")
-        wiki_img = fetch_wikimedia_image(q, ch_out / "wiki_topic.jpg")
-        if wiki_img and wiki_img.exists() and wiki_img.stat().st_size > 40_000:
-            pool = [wiki_img] + pool
-
     assert pool, f"No visual assets in {vdir}"
-    # Rotate deterministically by hash so successive days vary order
     shift = abs(hash(plan.get("topic_short", ch_key))) % len(pool)
     rotated = pool[shift:] + pool[:shift]
-    return [rotated[i % len(rotated)] for i in range(4)]
+
+    scenes_dir = ch_out / "scenes"
+    scenes_dir.mkdir(parents=True, exist_ok=True)
+    scene_prompts = plan.get("scene_prompts") or [
+        f"{b.get('title_top','')} {b.get('title_accent','')}, {plan.get('topic_short','')}" for b in plan["beats"]
+    ]
+
+    gemini_disabled = [False]
+    results: list[Path | None] = [None, None, None, None]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        futs = {
+            ex.submit(
+                _gen_one_scene_image,
+                ch_key,
+                scene_prompts[i % len(scene_prompts)],
+                i,
+                scenes_dir / f"scene_{i+1}.jpg",
+                gemini_disabled,
+            ): i
+            for i in range(4)
+        }
+        for fut in concurrent.futures.as_completed(futs):
+            idx = futs[fut]
+            try:
+                results[idx] = fut.result()
+            except Exception:
+                results[idx] = None
+
+    return [results[i] if results[i] else rotated[i % len(rotated)] for i in range(4)]
 
 
 def _esc(val: str, maxlen: int = 80) -> str:

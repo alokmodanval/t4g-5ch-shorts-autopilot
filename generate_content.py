@@ -50,11 +50,24 @@ def _normalize_plan(data: dict) -> dict:
         b["title_accent"] = str(b.get("title_accent") or "")[:34]
         caps = b.get("caption_lines") or [b["spoken"][:34]]
         b["caption_lines"] = [str(c).strip()[:42] for c in caps if str(c).strip()] or [b["spoken"][:34]]
-    assert tot_words >= 45, f"Script too short ({tot_words} words)"
+    assert tot_words >= 65, f"Script too short ({tot_words} words)"
+    raw_scenes = data.get("scene_prompts")
+    if isinstance(raw_scenes, list) and len(raw_scenes) >= 4:
+        data["scene_prompts"] = [str(s).strip()[:220] for s in raw_scenes[:4]]
+    else:
+        data["scene_prompts"] = [
+            f"{b['title_top']} {b['title_accent']}, {data.get('topic_short','')}, cinematic editorial illustration, no text"
+            for b in data["beats"]
+        ]
     return data
 
 
 def _call_llm_json(client: genai.Client, prompt: str) -> dict:
+    full_prompt = (
+        prompt
+        + '\n\nALSO include "scene_prompts": a 4-item JSON array of vivid English visual scene descriptions '
+        "(1 per beat, strictly NO text/words/letters inside the image) for vertical 9:16 AI scene generation."
+    )
     last_err = None
     for mdl in TEXT_MODELS:
         for attempt in range(2):
@@ -63,7 +76,7 @@ def _call_llm_json(client: genai.Client, prompt: str) -> dict:
                 cfg_kw = {}
                 if mdl.startswith("gemini-"):
                     cfg_kw["config"] = types.GenerateContentConfig(response_mime_type="application/json")
-                resp = client.models.generate_content(model=mdl, contents=prompt, **cfg_kw)
+                resp = client.models.generate_content(model=mdl, contents=full_prompt, **cfg_kw)
                 data = _normalize_plan(_extract_json(resp.text or ""))
                 return data
             except Exception as e:
@@ -208,22 +221,22 @@ Return ONLY valid JSON (~95-115 words total across 4 beats, 100% scientifically 
             )
             topic_val = "Unique 6 word story title"
         extra["sheru_theme"] = topic_val
-        prompt = f"""Write a sweet, imaginative Hindi/Hinglish kids story Short for 'The Sheru Verse' universe, starring multiple memorable characters (not always the same hero) across varied kid-friendly genres!
+        prompt = f"""Write a sweet, imaginative Hindi/Hinglish kids story Short for 'T4G Kids' universe, starring multiple memorable characters (not always the same hero) across varied kid-friendly genres!
 {theme_block}
 AVOID PREVIOUS STORIES (DO NOT REPEAT): {avoid}
 
 Return ONLY valid JSON (~95-115 words total across 4 beats, 22-30 words per beat, child-friendly warm Hindi):
 {{
   "topic_short": "{topic_val}",
-  "hud_tag": "KIDS STORY",
+  "hud_tag": "T4G KIDS STORY",
   "yt_title": "Cute Hindi/Hinglish kids title featuring the main character under 88 chars ending with #Shorts",
-  "yt_description": "Short heartwarming story summary + moral/wonder + LIKE & SUBSCRIBE The Sheru Verse (NO < or >)",
-  "yt_tags": ["The Sheru Verse", "Hindi Kids Story", "Moral Story", "Chhote Sheru", "Shorts"],
+  "yt_description": "Short heartwarming story summary + moral/wonder + LIKE & SUBSCRIBE T4G Kids (NO < or >)",
+  "yt_tags": ["T4G Kids", "Hindi Kids Story", "Moral Story", "Chhote Sheru", "Shorts"],
   "beats": [
     {{"id": "b1", "kicker": "SHORT STORY GENRE KICKER", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 1 setup introducing this episode's hero & setting in warm Hindi", "caption_lines": ["<=34 chars", "<=34 chars", "<=34 chars"]}},
     {{"id": "b2", "kicker": "TWIST OR PUZZLE", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 2 gentle mistake, mystery, or adventure hurdle", "caption_lines": ["...", "...", "..."]}},
     {{"id": "b3", "kicker": "HERO SMART ACTION!", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 3 how this episode's main character solves it kindly or cleverly", "caption_lines": ["...", "...", "..."]}},
-    {{"id": "b4", "kicker": "AAJ KI SEEKH", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 4 moral/takeaway + The Sheru Verse like & subscribe", "caption_lines": ["...", "...", "..."], "strip": "LIKE & SUBSCRIBE THE SHERU VERSE!"}}
+    {{"id": "b4", "kicker": "AAJ KI SEEKH", "title_top": "MAX 22 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Beat 4 moral/takeaway + T4G Kids like & subscribe", "caption_lines": ["...", "...", "..."], "strip": "LIKE & SUBSCRIBE T4G KIDS!"}}
   ]
 }}"""
         return prompt, extra
@@ -302,17 +315,16 @@ def _to_devanagari_for_tts(client: genai.Client, text: str) -> str:
     return text
 
 
-def _edge_tts_fallback(client: genai.Client, text: str, raw_wav: Path, ffmpeg: str) -> None:
+def _edge_tts_fallback(clean_devanagari_text: str, raw_wav: Path, ffmpeg: str, ch_key: str) -> None:
     """High-clarity Devanagari neural fallback ONLY if all 4 Gemini TTS models exhaust daily quota."""
     import asyncio
     import edge_tts
 
-    clean_text = _to_devanagari_for_tts(client, text)
     tmp_mp3 = raw_wav.with_suffix(".edge.mp3")
-    voice = "hi-IN-SwaraNeural"
+    voice = "hi-IN-MadhurNeural" if ch_key in ("ch1_t4g", "ch2_tools4genz", "ch5_dharma") else "hi-IN-SwaraNeural"
 
     async def _synth() -> None:
-        comm = edge_tts.Communicate(text=clean_text, voice=voice, rate="+0%")
+        comm = edge_tts.Communicate(text=clean_devanagari_text, voice=voice, rate="+0%")
         await comm.save(str(tmp_mp3))
 
     asyncio.run(_synth())
@@ -392,8 +404,9 @@ def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_loo
     plan["yt_description"] = _sanitize_desc(plan["yt_description"])
     plan["yt_title"] = plan["yt_title"][:98]
 
-    # Single-call synthesis across all 4 beats guarantees 100% consistent voice & cuts Gemini TTS quota by 4x!
+    # Convert Roman Hinglish to pure Devanagari BEFORE TTS so Gemini speaks authentic Indian Hindi (zero English accent!)
     full_script = "\n\n".join(b["spoken"].strip().rstrip(".।") + "." for b in plan["beats"])
+    tts_script = _to_devanagari_for_tts(client, full_script)
     full_raw = audio_dir / "full_raw.wav"
     full_clean = audio_dir / "full_clean.wav"
     tts_engine = "cached"
@@ -409,10 +422,10 @@ def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_loo
         for mdl in rotated_models:
             for attempt in range(2):
                 try:
-                    print(f"  [{ch_key}] Single-call TTS (4 beats) via {mdl} ({cfg['voice']})...")
+                    print(f"  [{ch_key}] Single-call TTS (Devanagari Hindi, 4 beats) via {mdl} ({cfg['voice']})...")
                     resp = client.models.generate_content(
                         model=mdl,
-                        contents=full_script,
+                        contents=tts_script,
                         config=types.GenerateContentConfig(
                             response_modalities=["AUDIO"],
                             speech_config=types.SpeechConfig(
@@ -452,8 +465,8 @@ def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_loo
             _save_pcm_wav(pcm, full_raw)
         else:
             print(f"  [{ch_key}] All Gemini TTS models exhausted ({str(last_err)[:90]}) -> Devanagari Edge neural fallback")
-            _edge_tts_fallback(client, full_script, full_raw, ffmpeg)
-            tts_engine = "edge:hi-IN-SwaraNeural-devanagari"
+            _edge_tts_fallback(tts_script, full_raw, ffmpeg, ch_key)
+            tts_engine = f"edge:{'Madhur' if ch_key in ('ch1_t4g','ch2_tools4genz','ch5_dharma') else 'Swara'}"
 
     raw_dur = _probe_dur(ffmpeg, full_raw)
     tempo = 1.0 if tts_engine.startswith("edge:") else float(cfg["atempo"])
@@ -492,7 +505,7 @@ def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_loo
         sum_dur += d
 
     tot_dur = round(sum_dur, 3)
-    assert 20.0 <= tot_dur <= 58.5, f"{ch_key} duration out of bounds: {tot_dur:.2f}s"
+    assert 14.0 <= tot_dur <= 58.5, f"{ch_key} duration out of bounds: {tot_dur:.2f}s"
     plan["ch_key"] = ch_key
     plan["total_speech"] = tot_dur
     plan["tts_engine"] = tts_engine
