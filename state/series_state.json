@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 11,
+  "next_dharma_day": 12,
   "completed_days": [
     1,
     2,
@@ -10,12 +10,14 @@
     7,
     8,
     9,
-    10
+    10,
+    11
   ],
   "edu_topic_index": 6,
-  "sheru_topic_index": 6,
+  "sheru_topic_index": 7,
   "recent_topics": {
     "ch1_t4g": [
+      "OpenAI restricts independent safety evaluators",
       "OpenAI revenue hits $50B annualized",
       "TSMC Arizona Factory Expansion",
       "Jensen Huang Senate Prosecution Threat",
@@ -26,6 +28,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "Gemma 4 E2B Low RAM",
       "Catbots Job Hunting Tool",
       "Gemini Neon Video Pipeline",
       "Free VS Code AI Agent Hack",
@@ -49,6 +52,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Rocky Robot Aur Paani Bachao Mission (Teamwork & Kindness)",
       "Meenu Billi Aur Ghumte Taaron Ka Sawaal (Science Mystery)",
       "Golu Haathi Ka Jadoo Beej Aur Baarish (Eco Mystery)",
       "Cheeku Tota Aur Jugnuon Ka Khoya Raasta (Bedtime Magic)",
@@ -61,6 +65,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 11 Rigveda 1.2.2",
       "Day 10 Rigveda 1.2.1",
       "Day 9 Rigveda 1.1.9",
       "Day 8 Rigveda 1.1.8",
@@ -108,6 +113,12 @@
       "ch3_edu": "09:55 IST",
       "ch4_sheru": "09:57 IST",
       "ch5_dharma": "10:01 IST"
+    },
+    "2026-12-05:evening_7pm": {
+      "ch1_t4g": "16:49 IST",
+      "ch2_tools4genz": "16:52 IST",
+      "ch4_sheru": "16:57 IST",
+      "ch5_dharma": "17:01 IST"
     }
   }
 }
