@@ -107,27 +107,29 @@ def _gen_one_scene_image(ch_key: str, scene_prompt: str, idx: int, out_path: Pat
         except Exception:
             gemini_disabled[0] = True
 
-    # 2. Unlimited free Flux AI image generator (Pollinations) -> unique picture every scene!
-    seed = abs(hash(f"{scene_prompt}:{idx}:{time.time_ns()}")) % 999999 + 1
-    pollinations_url = (
-        f"https://image.pollinations.ai/prompt/{urllib.parse.quote(styled)}"
-        f"?width=720&height=1280&nologo=true&seed={seed}"
-    )
-    for attempt in range(2):
-        try:
-            req = urllib.request.Request(pollinations_url, headers={"User-Agent": "T4G-Autopilot/1.0"})
-            with urllib.request.urlopen(req, timeout=35) as resp:
-                data = resp.read()
-            if len(data) > 20_000 and data[:3] in (b"\xff\xd8\xff", b"\x89PN"):
-                out_path.write_bytes(data)
-                print(f"  [{ch_key}] Scene {idx+1} unique AI image generated ({len(data)//1024}KB)")
-                return out_path
-        except Exception as pe:
-            print(f"  [{ch_key}] Scene {idx+1} AI gen retry {attempt+1}: {str(pe)[:70]}")
-            time.sleep(1.5)
+    # 2. Unlimited free Flux AI image generator (Pollinations) -> 1 unique AI hero image per video (avoids multi-burst 402), Wikimedia fills scenes 2-4!
+    if idx == 0:
+        seed = abs(hash(f"{scene_prompt}:{idx}:{time.time_ns()}")) % 999999 + 1
+        pollinations_url = (
+            f"https://image.pollinations.ai/prompt/{urllib.parse.quote(styled)}"
+            f"?width=720&height=1280&nologo=true&seed={seed}"
+        )
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(pollinations_url, headers={"User-Agent": "T4G-Autopilot/1.0"})
+                with urllib.request.urlopen(req, timeout=35) as resp:
+                    data = resp.read()
+                if len(data) > 20_000 and data[:3] in (b"\xff\xd8\xff", b"\x89PN"):
+                    out_path.write_bytes(data)
+                    print(f"  [{ch_key}] Scene {idx+1} unique AI image generated ({len(data)//1024}KB)")
+                    return out_path
+            except Exception as pe:
+                print(f"  [{ch_key}] Scene {idx+1} AI gen retry {attempt+1}: {str(pe)[:70]}")
+                time.sleep(2.0)
 
-    # 3. Wikimedia Commons topic image fallback
-    wiki_q = " ".join(re.findall(r"[A-Za-z0-9]+", scene_prompt)[:4]) or ch_key
+    # 3. Distinct Wikimedia Commons topic image per scene (different keyword slice per beat)
+    words = re.findall(r"[A-Za-z0-9]+", scene_prompt)
+    wiki_q = " ".join(words[idx % max(1, len(words) - 2):][:4]) or ch_key
     wiki = fetch_wikimedia_image(wiki_q, out_path)
     if wiki and wiki.exists() and wiki.stat().st_size > 20_000:
         return wiki

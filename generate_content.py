@@ -296,19 +296,38 @@ def _probe_dur(ffmpeg: str, path: Path) -> float:
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
 
 
-def _to_devanagari_for_tts(client: genai.Client, text: str) -> str:
-    """Convert Roman Hinglish to clean Devanagari Hindi so Indian neural TTS pronounces every word crisply."""
-    prompt = (
-        "Convert the Hindi words in this Hinglish narration into clear natural Devanagari Hindi script for crisp voice reading. "
-        "Keep genuinely English technical acronyms/terms (AI, GPU, CPU, API, LLM, JEE, NEET, Linux, Python, Gemini) as-is or cleanly readable, "
-        "preserve paragraph breaks and punctuation, and return ONLY the converted narration text with zero commentary:\n\n"
-        + text
-    )
-    for mdl in TEXT_MODELS[:3]:
+def _to_devanagari_for_tts(client: genai.Client, text: str, strict_zero_latin: bool = False) -> str:
+    """Convert Roman Hinglish to Devanagari Hindi so Gemini/Edge TTS speaks authentic Indian Hindi (zero English accent)."""
+    if strict_zero_latin:
+        rule = (
+            "Rewrite this entire narration into 100% PURE Devanagari Hindi script (देवनागरी) for Hindi voice synthesis. "
+            "CRITICAL: Output ZERO English/Latin letters (A-Z, a-z) and ZERO digits (0-9). "
+            "Transliterate every name, brand, number, and English word phonetically into Devanagari: "
+            "e.g. 'T4G Dharma' -> 'टी फोर जी धर्म', 'Rigveda 1.2.3' -> 'ऋग्वेद एक दो तीन', 'Day 12' -> 'बारहवाँ दिन', "
+            "'GenZ' -> 'जेन ज़ी', 'Sayana' -> 'सायण', 'Dayananda' -> 'दयानंद', 'AI' -> 'ए आई'. "
+            "Keep paragraph breaks and punctuation; return ONLY the Devanagari text:\n\n"
+        )
+    else:
+        rule = (
+            "Convert all Hindi/Hinglish words in this narration into natural Devanagari Hindi script (देवनागरी) for crisp Indian voice reading. "
+            "Even for common English words, prefer readable Devanagari phonetics (like ए आई, गूगल, टेक, कोड, साइंस) so the narrator NEVER slips into an American accent. "
+            "Preserve paragraph breaks and punctuation; return ONLY the converted narration text:\n\n"
+        )
+    prompt = rule + text
+    for mdl in TEXT_MODELS[:4]:
         try:
             resp = client.models.generate_content(model=mdl, contents=prompt)
             out = (resp.text or "").strip()
             if len(out) > 40:
+                if strict_zero_latin and re.search(r"[A-Za-z]", out):
+                    # Second pass cleanup if any stray Latin word remained
+                    fix_resp = client.models.generate_content(
+                        model=mdl,
+                        contents="Replace every remaining English letter or word with Hindi Devanagari phonetics, keep everything else identical, output ONLY text:\n\n" + out,
+                    )
+                    out2 = (fix_resp.text or "").strip()
+                    if len(out2) > 40:
+                        out = out2
                 return out
         except Exception:
             continue
@@ -406,7 +425,8 @@ def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_loo
 
     # Convert Roman Hinglish to pure Devanagari BEFORE TTS so Gemini speaks authentic Indian Hindi (zero English accent!)
     full_script = "\n\n".join(b["spoken"].strip().rstrip(".।") + "." for b in plan["beats"])
-    tts_script = _to_devanagari_for_tts(client, full_script)
+    strict_hindi = ch_key in ("ch4_sheru", "ch5_dharma")
+    tts_script = _to_devanagari_for_tts(client, full_script, strict_zero_latin=strict_hindi)
     full_raw = audio_dir / "full_raw.wav"
     full_clean = audio_dir / "full_clean.wav"
     tts_engine = "cached"
