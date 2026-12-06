@@ -20,7 +20,54 @@ from fetch_sources import (
     get_next_dharma_verse,
 )
 
-TEXT_MODELS = ["gemini-3.5-flash-lite", "gemini-3.7-flash", "gemini-3.6-flash", "gemma-4-31b-it", "gemini-3.8-flash", "gemma-4-26b-a4b-it"]
+TEXT_MODELS = ["gemini-4-neon", "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemma-4-31b-it"]
+
+# Ported from darkzOGx/youtube-automation-agent: spoken-only pronunciation lexicon applied before TTS
+# so English tech/Sanskrit terms never trigger weird accents while screen captions remain untouched.
+PRONUNCIATION_LEXICON = {
+    "Tools4genz": "टूल्स फॉर जेन ज़ी",
+    "T4G Education": "टी फोर जी एजुकेशन",
+    "T4G Dharma": "टी फोर जी धर्म",
+    "T4G Kids": "टी फोर जी किड्स",
+    "Padapatha": "पदपाठ",
+    "Sāyaṇāchārya": "सायणाचार्य",
+    "Dayananda": "दयानंद",
+    "Sayana": "सायण",
+    "Rigveda": "ऋग्वेद",
+    "Mitra-Varuṇa": "मित्र वरुण",
+    "Indra-Vāyu": "इंद्र वायु",
+    "OpenAI": "ओपन ए आई",
+    "ChatGPT": "चैट जी पी टी",
+    "SQLite": "सीक्वल लाइट",
+    "GitHub": "गिटहब",
+    "Python": "पायथन",
+    "Linux": "लिनक्स",
+    "Nvidia": "एनवीडिया",
+    "Claude": "क्लॉड",
+    "Gemini": "जेमिनाई",
+    "NCERT": "एन सी ई आर टी",
+    "NEET": "नीट",
+    "JEE": "जे ई ई",
+    "Shorts": "शॉर्ट्स",
+    "GenZ": "जेन ज़ी",
+    "T4G": "टी फोर जी",
+    "AWS": "ए डब्ल्यू एस",
+    "NSA": "एन एस ए",
+    "API": "ए पी आई",
+    "CLI": "सी एल आई",
+    "GPU": "जी पी यू",
+    "CPU": "सी पी यू",
+    "LLM": "एल एल एम",
+    "AI": "ए आई",
+}
+
+
+def apply_pronunciation_lexicon(text: str) -> str:
+    out = str(text or "")
+    for term in sorted(PRONUNCIATION_LEXICON.keys(), key=len, reverse=True):
+        spoken = PRONUNCIATION_LEXICON[term]
+        out = re.sub(rf"(?<![A-Za-z0-9_]){re.escape(term)}(?![A-Za-z0-9_])", spoken, out, flags=re.IGNORECASE)
+    return out
 
 
 def _extract_json(text: str) -> dict:
@@ -423,10 +470,11 @@ def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_loo
     plan["yt_description"] = _sanitize_desc(plan["yt_description"])
     plan["yt_title"] = plan["yt_title"][:98]
 
-    # Convert Roman Hinglish to pure Devanagari BEFORE TTS so Gemini speaks authentic Indian Hindi (zero English accent!)
+    # Apply spoken-only lexicon FIRST, then convert Roman Hinglish to Devanagari BEFORE TTS!
     full_script = "\n\n".join(b["spoken"].strip().rstrip(".।") + "." for b in plan["beats"])
+    lex_script = apply_pronunciation_lexicon(full_script)
     strict_hindi = ch_key in ("ch4_sheru", "ch5_dharma")
-    tts_script = _to_devanagari_for_tts(client, full_script, strict_zero_latin=strict_hindi)
+    tts_script = _to_devanagari_for_tts(client, lex_script, strict_zero_latin=strict_hindi)
     full_raw = audio_dir / "full_raw.wav"
     full_clean = audio_dir / "full_clean.wav"
     tts_engine = "cached"

@@ -121,8 +121,13 @@ def main():
             continue
         print(f"\n=== Processing {ch_key} ({CHANNELS[ch_key]['name']}) [slot={args.publish_mode}] ===")
         try:
+            used_urls = set(state.get("used_visual_urls", []))
             plan = generate_channel_package(ch_key, state, run_tag, skip_yt_lookup=(not online), slot_idx=slot_idx)
-            rendered = render_channel_video(plan, run_tag)
+            rendered = render_channel_video(plan, run_tag, used_urls=used_urls)
+            if rendered.get("new_visual_urls"):
+                hist_urls = state.get("used_visual_urls", []) + rendered["new_visual_urls"]
+                state["used_visual_urls"] = hist_urls[-250:]
+                save_state(state)
             job = {
                 "ch_key": ch_key,
                 "mp4": rendered["mp4"],

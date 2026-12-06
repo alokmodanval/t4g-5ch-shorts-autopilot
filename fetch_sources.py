@@ -206,11 +206,25 @@ def get_next_dharma_verse(state: dict) -> dict:
     }
 
 
-def fetch_wikimedia_image(query: str, dest_path: Path) -> Path | None:
-    """Optionally download a clean high-res CC image from Wikimedia Commons API (no key required)."""
+def _download_valid_image(url: str, dest_path: Path, timeout: float = 14.0) -> Path | None:
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "T4G-Autopilot/1.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = r.read()
+        if len(data) >= 22_000 and data[:3] in (b"\xff\xd8\xff", b"\x89PN"):
+            dest_path.write_bytes(data)
+            return dest_path
+    except Exception:
+        pass
+    return None
+
+
+def fetch_wikimedia_image(query: str, dest_path: Path, used_urls: set[str] | None = None) -> tuple[Path | None, str | None]:
+    """Download an unused high-res CC image from Wikimedia Commons API (no key required)."""
+    used = used_urls if used_urls is not None else set()
     try:
         q = urllib.parse.quote(query)
-        url = f"https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch={q}&gsrlimit=5&prop=imageinfo&iiprop=url|mime|size&format=json"
+        url = f"https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch={q}&gsrlimit=20&prop=imageinfo&iiprop=url|mime|size&format=json"
         data = _fetch_json(url, timeout=8.0)
         pages = list((data.get("query") or {}).get("pages", {}).values())
         for p in pages:
@@ -218,11 +232,76 @@ def fetch_wikimedia_image(query: str, dest_path: Path) -> Path | None:
             mime = info.get("mime", "")
             w, h = info.get("width", 0), info.get("height", 0)
             img_url = info.get("url", "")
-            if mime in ("image/jpeg", "image/png") and w >= 720 and h >= 500 and img_url:
-                req = urllib.request.Request(img_url, headers={"User-Agent": "T4G-Autopilot/1.0"})
-                with urllib.request.urlopen(req, timeout=12.0) as r:
-                    dest_path.write_bytes(r.read())
-                return dest_path
+            if mime in ("image/jpeg", "image/png") and w >= 640 and h >= 480 and img_url and img_url not in used:
+                saved = _download_valid_image(img_url, dest_path)
+                if saved:
+                    used.add(img_url)
+                    return saved, img_url
     except Exception:
         pass
-    return None
+    return None, None
+
+
+def fetch_openverse_image(query: str, dest_path: Path, used_urls: set[str] | None = None) -> tuple[Path | None, str | None]:
+    """Download an unused high-res CC image from Openverse public API (no key required)."""
+    used = used_urls if used_urls is not None else set()
+    try:
+        q = urllib.parse.quote(query)
+        url = f"https://api.openverse.org/v1/images/?q={q}&page_size=20"
+        data = _fetch_json(url, timeout=10.0)
+        for item in data.get("results") or []:
+            img_url = item.get("url") or ""
+            w, h = int(item.get("width") or 0), int(item.get("height") or 0)
+            if not img_url or img_url in used:
+                continue
+            if w and h and (w < 500 or h < 500):
+                continue
+            saved = _download_valid_image(img_url, dest_path)
+            if saved:
+                used.add(img_url)
+                return saved, img_url
+    except Exception:
+        pass
+    return None, None
+
+
+def fetch_stock_photo(query: str, dest_path: Path, used_urls: set[str] | None = None) -> tuple[Path | None, str | None]:
+    """Optional free portrait stock B-roll photo via Pexels / Pixabay when API keys are configured."""
+    used = used_urls if used_urls is not None else set()
+    pexels_key = os.environ.get("PEXELS_API_KEY", "").strip()
+    if pexels_key:
+        try:
+            q = urllib.parse.quote(query)
+            req = urllib.request.Request(
+                f"https://api.pexels.com/v1/search?query={q}&orientation=portrait&per_page=8",
+                headers={"Authorization": pexels_key, "User-Agent": "T4G-Autopilot/1.0"},
+            )
+            with urllib.request.urlopen(req, timeout=10.0) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            for ph in data.get("photos") or []:
+                img_url = (ph.get("src") or {}).get("large2x") or (ph.get("src") or {}).get("large") or ""
+                if img_url and img_url not in used:
+                    saved = _download_valid_image(img_url, dest_path)
+                    if saved:
+                        used.add(img_url)
+                        return saved, img_url
+        except Exception:
+            pass
+    pixabay_key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    if pixabay_key:
+        try:
+            q = urllib.parse.quote(query)
+            data = _fetch_json(
+                f"https://pixabay.com/api/?key={urllib.parse.quote(pixabay_key)}&q={q}&image_type=photo&orientation=vertical&safesearch=true&per_page=8",
+                timeout=10.0,
+            )
+            for hit in data.get("hits") or []:
+                img_url = hit.get("largeImageURL") or hit.get("webformatURL") or ""
+                if img_url and img_url not in used:
+                    saved = _download_valid_image(img_url, dest_path)
+                    if saved:
+                        used.add(img_url)
+                        return saved, img_url
+        except Exception:
+            pass
+    return None, None

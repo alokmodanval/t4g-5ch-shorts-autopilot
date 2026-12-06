@@ -15,7 +15,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 from config import ASS_FONT, CHANNELS, CUSTOM_DROPS_DIR, OUTPUT_DIR, get_chrome_exe, get_ffmpeg, get_gemini_api_key
-from fetch_sources import fetch_wikimedia_image
+from fetch_sources import fetch_openverse_image, fetch_stock_photo, fetch_wikimedia_image
 
 FPS = 24
 
@@ -34,16 +34,19 @@ def _fmt_ass(sec: float) -> str:
 
 
 def _write_ass(plan: dict, ass_path: Path, is_dharma: bool = False) -> None:
+    """Kinetic active-word gold-pop ASS captions (inspired by darkzOGx kinetic-pop)."""
     prim = "&H00FEF9C3" if is_dharma else "&H00FFFFFF"
+    hi_col = "&H004DE1FF"  # BGR #FFE14D warm bright gold highlight
     hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
 WrapStyle: 2
+ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{ASS_FONT},52,{prim},&H0000FFFF,&H00090D18,&HC0090D18,-1,0,0,0,100,100,0,0,1,5.0,2.0,2,54,54,188,1
+Style: Cap,{ASS_FONT},64,{prim},{hi_col},&H00090D18,&H88090D18,-1,0,0,0,100,100,0,0,1,5.5,2.5,2,60,60,190,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -52,15 +55,36 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     cur = 0.0
     for beat in plan["beats"]:
         dur = float(beat["duration"])
-        caps = beat.get("caption_lines") or [beat["spoken"][:34]]
-        weights = [max(1, len(c)) for c in caps]
+        raw_text = str(beat.get("spoken") or " ".join(beat.get("caption_lines") or [])).strip()
+        words = [w for w in raw_text.replace("\n", " ").split() if w]
+        if not words:
+            cur += dur
+            continue
+
+        weights = [max(2, len(re.sub(r"[^A-Za-z0-9\u0900-\u097F]", "", w)) + 1) for w in words]
         tot_w = sum(weights)
-        b_cur = cur
-        for c, w in zip(caps, weights):
-            dt = dur * (w / tot_w)
-            clean = str(c).replace("{", "").replace("}", "")[:42]
-            lines.append(f"Dialogue: 0,{_fmt_ass(b_cur)},{_fmt_ass(b_cur + dt)},Cap,,0,0,0,,{clean}\n")
-            b_cur += dt
+        timed = []
+        w_cur = cur
+        for w, wt in zip(words, weights):
+            dt = dur * (wt / tot_w)
+            timed.append((w, w_cur, max(w_cur + 0.08, w_cur + dt)))
+            w_cur += dt
+
+        # Render 3-word chunks with active-word gold pop animation
+        for idx in range(0, len(timed), 3):
+            chunk = timed[idx : idx + 3]
+            for active_i, (_, ev_start, ev_end) in enumerate(chunk):
+                if active_i == len(chunk) - 1:
+                    ev_end = chunk[-1][2]
+                pop = "{\\fscx96\\fscy96\\t(0,80,\\fscx104\\fscy104)\\t(80,145,\\fscx100\\fscy100)}" if active_i == 0 else ""
+                rendered = []
+                for wi, (wtok, _, _) in enumerate(chunk):
+                    clean_w = wtok.replace("\\", "").replace("{", "").replace("}", "")
+                    if wi == active_i:
+                        rendered.append(f"{{\\c{hi_col}\\fscx113\\fscy113}}{clean_w}{{\\r}}")
+                    else:
+                        rendered.append(clean_w)
+                lines.append(f"Dialogue: 0,{_fmt_ass(ev_start)},{_fmt_ass(ev_end)},Cap,,0,0,0,,{pop}{' '.join(rendered)}\n")
         cur += dur
     ass_path.write_text("".join(lines), encoding="utf-8")
 
@@ -74,9 +98,17 @@ CHANNEL_ART_STYLE = {
 }
 
 
-def _gen_one_scene_image(ch_key: str, scene_prompt: str, idx: int, out_path: Path, gemini_disabled: list[bool]) -> Path | None:
+def _gen_one_scene_image(
+    ch_key: str,
+    scene_prompt: str,
+    topic_short: str,
+    idx: int,
+    out_path: Path,
+    gemini_disabled: list[bool],
+    used_urls: set[str],
+) -> tuple[Path | None, str | None]:
     if out_path.exists() and out_path.stat().st_size > 20_000:
-        return out_path
+        return out_path, None
 
     styled = f"Vertical 9:16 portrait, {CHANNEL_ART_STYLE.get(ch_key, 'cinematic 3D digital art, no text')}: {scene_prompt}"
 
@@ -99,7 +131,7 @@ def _gen_one_scene_image(ch_key: str, scene_prompt: str, idx: int, out_path: Pat
                             out_path.write_bytes(part.inline_data.data)
                             if out_path.stat().st_size > 20_000:
                                 print(f"  [{ch_key}] Scene {idx+1} AI image via {mdl}")
-                                return out_path
+                                return out_path, None
                 except Exception as ge:
                     if "429" in str(ge) or "RESOURCE_EXHAUSTED" in str(ge):
                         gemini_disabled[0] = True
@@ -107,7 +139,7 @@ def _gen_one_scene_image(ch_key: str, scene_prompt: str, idx: int, out_path: Pat
         except Exception:
             gemini_disabled[0] = True
 
-    # 2. Unlimited free Flux AI image generator (Pollinations) -> 1 unique AI hero image per video (avoids multi-burst 402), Wikimedia fills scenes 2-4!
+    # 2. Pollinations Flux AI hero art (Scene 1) — guarantees unique AI artwork every video
     if idx == 0:
         seed = abs(hash(f"{scene_prompt}:{idx}:{time.time_ns()}")) % 999999 + 1
         pollinations_url = (
@@ -122,30 +154,53 @@ def _gen_one_scene_image(ch_key: str, scene_prompt: str, idx: int, out_path: Pat
                 if len(data) > 20_000 and data[:3] in (b"\xff\xd8\xff", b"\x89PN"):
                     out_path.write_bytes(data)
                     print(f"  [{ch_key}] Scene {idx+1} unique AI image generated ({len(data)//1024}KB)")
-                    return out_path
+                    return out_path, None
             except Exception as pe:
                 print(f"  [{ch_key}] Scene {idx+1} AI gen retry {attempt+1}: {str(pe)[:70]}")
                 time.sleep(2.0)
 
-    # 3. Distinct Wikimedia Commons topic image per scene (different keyword slice per beat)
-    words = re.findall(r"[A-Za-z0-9]+", scene_prompt)
-    wiki_q = " ".join(words[idx % max(1, len(words) - 2):][:4]) or ch_key
-    wiki = fetch_wikimedia_image(wiki_q, out_path)
-    if wiki and wiki.exists() and wiki.stat().st_size > 20_000:
-        return wiki
-    return None
+    # 3. Build distinct scene-tailored search queries & fetch unused images across Pexels/Pixabay, Openverse & Wikimedia
+    raw_words = [w for w in re.findall(r"[A-Za-z0-9]+", scene_prompt) if len(w) >= 3]
+    topic_words = [w for w in re.findall(r"[A-Za-z0-9]+", topic_short) if len(w) >= 3]
+    niche_hint = {
+        "ch1_t4g": ["futuristic", "technology"],
+        "ch2_tools4genz": ["software", "developer"],
+        "ch3_edu": ["science", "physics"],
+        "ch4_sheru": ["illustration", "storybook"],
+        "ch5_dharma": ["india", "temple"],
+    }.get(ch_key, [])
+
+    q_primary = " ".join((raw_words[idx % max(1, len(raw_words)):][:2] + niche_hint[:1]))
+    q_secondary = " ".join((topic_words[:2] + niche_hint[:1])) or ch_key
+    q_broad = " ".join(niche_hint)
+
+    for q in dict.fromkeys([q_primary, q_secondary, q_broad]):
+        saved, used_u = fetch_stock_photo(q, out_path, used_urls=used_urls)
+        if saved:
+            print(f"  [{ch_key}] Scene {idx+1} Pexels/Pixabay B-roll ({q})")
+            return saved, used_u
+        saved, used_u = fetch_openverse_image(q, out_path, used_urls=used_urls)
+        if saved:
+            print(f"  [{ch_key}] Scene {idx+1} Openverse unique photo ({q})")
+            return saved, used_u
+        saved, used_u = fetch_wikimedia_image(q, out_path, used_urls=used_urls)
+        if saved:
+            print(f"  [{ch_key}] Scene {idx+1} Wikimedia unique photo ({q})")
+            return saved, used_u
+
+    return None, None
 
 
-def _pick_visuals(ch_key: str, plan: dict, ch_out: Path) -> list[Path]:
+def _pick_visuals(ch_key: str, plan: dict, ch_out: Path, used_urls: set[str] | None = None) -> tuple[list[Path], list[str]]:
     cfg = CHANNELS[ch_key]
     drops = sorted(list((CUSTOM_DROPS_DIR / ch_key).glob("*.jpg")) + list((CUSTOM_DROPS_DIR / ch_key).glob("*.png")))
     if drops:
-        return [drops[i % len(drops)] for i in range(4)]
+        return [drops[i % len(drops)] for i in range(4)], []
 
     vdir = cfg["visual_dir"]
     pool = sorted([p for p in vdir.glob("*.jpg") if "avatar" not in p.name.lower()] + list(vdir.glob("*.png")))
     assert pool, f"No visual assets in {vdir}"
-    shift = abs(hash(plan.get("topic_short", ch_key))) % len(pool)
+    shift = abs(hash(f"{plan.get('topic_short', ch_key)}:{time.time_ns()}")) % len(pool)
     rotated = pool[shift:] + pool[:shift]
 
     scenes_dir = ch_out / "scenes"
@@ -153,29 +208,31 @@ def _pick_visuals(ch_key: str, plan: dict, ch_out: Path) -> list[Path]:
     scene_prompts = plan.get("scene_prompts") or [
         f"{b.get('title_top','')} {b.get('title_accent','')}, {plan.get('topic_short','')}" for b in plan["beats"]
     ]
-
+    shared_used = set(used_urls or set())
+    new_urls: list[str] = []
     gemini_disabled = [False]
     results: list[Path | None] = [None, None, None, None]
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-        futs = {
-            ex.submit(
-                _gen_one_scene_image,
+
+    # Sequential per-scene dedup ensures shared_used prevents selecting the exact same URL twice in one video
+    for i in range(4):
+        try:
+            pth, used_u = _gen_one_scene_image(
                 ch_key,
                 scene_prompts[i % len(scene_prompts)],
+                plan.get("topic_short", ""),
                 i,
                 scenes_dir / f"scene_{i+1}.jpg",
                 gemini_disabled,
-            ): i
-            for i in range(4)
-        }
-        for fut in concurrent.futures.as_completed(futs):
-            idx = futs[fut]
-            try:
-                results[idx] = fut.result()
-            except Exception:
-                results[idx] = None
+                shared_used,
+            )
+            results[i] = pth
+            if used_u:
+                new_urls.append(used_u)
+        except Exception as e:
+            print(f"  [{ch_key}] Scene {i+1} visual warn: {e}")
 
-    return [results[i] if results[i] else rotated[i % len(rotated)] for i in range(4)]
+    final_paths = [results[i] if results[i] else rotated[i % len(rotated)] for i in range(4)]
+    return final_paths, new_urls
 
 
 def _esc(val: str, maxlen: int = 80) -> str:
@@ -198,7 +255,7 @@ def _build_html(plan: dict, bg_paths: list[Path]) -> tuple[str, list[dict], floa
     if ch_key == "ch4_sheru" and sheru_av.exists():
         pill_html = f'<img src="{_uri(sheru_av)}" style="width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;"/>{cfg["brand_pill"]}'
 
-    zooms = [[1.00, 1.08, -8, -8], [1.08, 1.01, 8, -6], [1.01, 1.09, -10, 6], [1.07, 1.00, 6, 8]]
+    zooms = [[1.00, 1.12, -14, -12], [1.12, 1.01, 14, -10], [1.01, 1.13, -12, 10], [1.11, 1.00, 10, 12]]
     js_beats = []
     verse = (plan.get("extra") or {}).get("verse")
 
@@ -364,23 +421,38 @@ function drawMeter(b, lt){{
 }}
 
 window.__activeBeat = null;
+window.__prevImg = null;
 window.seekTo = function(gt, totalDur){{
   document.getElementById('pfill').style.width = clamp(gt/totalDur)*100 + '%';
   const ld = document.getElementById('ldot');
   if(ld) ld.style.opacity = (0.45 + 0.55*Math.abs(Math.sin(gt*5))).toFixed(2);
-  const b = BEATS.find(x => gt >= x.start && gt < x.end) || BEATS[BEATS.length-1];
+  const bIdx = BEATS.findIndex(x => gt >= x.start && gt < x.end);
+  const b = BEATS[bIdx >= 0 ? bIdx : BEATS.length-1];
+  const prevB = bIdx > 0 ? BEATS[bIdx - 1] : null;
   if(window.__activeBeat !== b.id){{
     document.getElementById('top-card').innerHTML = b.top || '';
     document.getElementById('mid-stage').innerHTML = b.mid || '';
     document.getElementById('bottom-strip').innerHTML = b.bottom || '';
-    ['img-b1','img-b2','img-b3','img-b4'].forEach(id => {{
-      const el = document.getElementById(id);
-      if(el) el.style.opacity = (id === b.img) ? b.op : 0;
-    }});
+    window.__prevImg = prevB ? prevB.img : null;
     window.__activeBeat = b.id;
   }}
   const lt = Math.max(0, gt - b.start);
   const p = clamp(lt / Math.max(1, b.dur));
+  // Smooth 0.45s scene crossfade + card entrance pop
+  const fade = prevB ? easeOut(clamp(lt / 0.45)) : 1;
+  ['img-b1','img-b2','img-b3','img-b4'].forEach(id => {{
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(id === b.img) el.style.opacity = (b.op * fade).toFixed(3);
+    else if(prevB && id === prevB.img && fade < 1) el.style.opacity = (prevB.op * (1 - fade)).toFixed(3);
+    else el.style.opacity = 0;
+  }});
+  const cardIn = easeOut(clamp(lt / 0.30));
+  const tc = document.getElementById('top-card');
+  if(tc){{
+    tc.style.opacity = cardIn.toFixed(3);
+    tc.style.transform = `translateY(${{((1 - cardIn) * -18).toFixed(1)}}px)`;
+  }}
   const el = document.getElementById(b.img);
   if(el){{
     const sc = b.zoom[0] + (b.zoom[1] - b.zoom[0]) * p;
@@ -425,7 +497,7 @@ def _render_worker(html_path: Path, seg_dir: Path, job: tuple, ffmpeg: str, chro
         b.close()
 
 
-def render_channel_video(plan: dict, run_tag: str) -> dict:
+def render_channel_video(plan: dict, run_tag: str, used_urls: set[str] | None = None) -> dict:
     ch_key = plan["ch_key"]
     cfg = CHANNELS[ch_key]
     ffmpeg = get_ffmpeg()
@@ -436,7 +508,7 @@ def render_channel_video(plan: dict, run_tag: str) -> dict:
     qc_dir = ch_out / "qc_frames"
     qc_dir.mkdir(parents=True, exist_ok=True)
 
-    bg_paths = _pick_visuals(ch_key, plan, ch_out)
+    bg_paths, new_used_urls = _pick_visuals(ch_key, plan, ch_out, used_urls=used_urls)
     html, bounds, tot_speech = _build_html(plan, bg_paths)
     tot_video = round(tot_speech + 0.5, 3)
 
@@ -446,7 +518,7 @@ def render_channel_video(plan: dict, run_tag: str) -> dict:
     _write_ass(plan, ass_path, is_dharma=(ch_key == "ch5_dharma"))
 
     if not final_mp4.exists() or final_mp4.stat().st_size < 200_000:
-        # Mix voice + BGM
+        # Mix voice + auto-ducked BGM mastered to -14 LUFS broadcast standard
         vlist = ch_out / "voice_list.txt"
         with open(vlist, "w", encoding="utf-8") as f:
             for b in plan["beats"]:
@@ -456,12 +528,14 @@ def render_channel_video(plan: dict, run_tag: str) -> dict:
         subprocess.run([ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(vlist), "-c:a", "pcm_s16le", str(voice_wav)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
         mix_m4a = ch_out / "master_mix.m4a"
+        bgm_boost = round(float(cfg["bgm_vol"]) * 1.45, 3)
         subprocess.run([
             ffmpeg, "-y", "-i", str(voice_wav), "-stream_loop", "-1", "-i", str(cfg["bgm"]),
             "-filter_complex", (
-                f"[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.12,apad=whole_dur={tot_video:.3f},atrim=0:{tot_video:.3f}[v];"
-                f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume={cfg['bgm_vol']},atrim=0:{tot_video:.3f},afade=t=out:st={tot_video-0.9:.3f}:d=0.9[b];"
-                f"[v][b]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[m]"
+                f"[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.12,apad=whole_dur={tot_video:.3f},atrim=0:{tot_video:.3f},asplit=2[vsc][vmix];"
+                f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume={bgm_boost},atrim=0:{tot_video:.3f},afade=t=in:st=0:d=0.5,afade=t=out:st={tot_video-0.9:.3f}:d=0.9[braw];"
+                f"[braw][vsc]sidechaincompress=threshold=0.025:ratio=5:attack=25:release=320[bduck];"
+                f"[vmix][bduck]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.95[m]"
             ),
             "-map", "[m]", "-c:a", "aac", "-b:a", "192k", str(mix_m4a),
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -489,7 +563,7 @@ def render_channel_video(plan: dict, run_tag: str) -> dict:
 
         subprocess.run([
             ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(ctxt), "-i", str(mix_m4a),
-            "-vf", f"ass={ass_path.name}", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+            "-vf", f"ass={ass_path.name}", "-c:v", "libx264", "-preset", "faster", "-crf", "19",
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(final_mp4),
         ], cwd=str(ch_out), check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -502,4 +576,4 @@ def render_channel_video(plan: dict, run_tag: str) -> dict:
         qc_files.append(str(qpath))
 
     print(f"[{ch_key}] RENDERED -> {final_mp4.name} ({final_mp4.stat().st_size/(1024*1024):.1f} MB, {tot_video:.2f}s)")
-    return {"mp4": str(final_mp4), "duration": tot_video, "qc_frames": qc_files}
+    return {"mp4": str(final_mp4), "duration": tot_video, "qc_frames": qc_files, "new_visual_urls": new_used_urls}
