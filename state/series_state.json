@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 16,
+  "next_dharma_day": 17,
   "completed_days": [
     1,
     2,
@@ -15,12 +15,14 @@
     12,
     13,
     14,
-    15
+    15,
+    16
   ],
-  "edu_topic_index": 10,
-  "sheru_topic_index": 11,
+  "edu_topic_index": 11,
+  "sheru_topic_index": 12,
   "recent_topics": {
     "ch1_t4g": [
+      "Anything AI Startup Shutdown",
       "Amazon AI Agent Office Suite",
       "Nvidia SEC Filing Bosses Probe",
       "Nvidia boss congressional testimony mess",
@@ -36,6 +38,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "AI and Post-Quantum Cryptography",
       "Autonomous Coding Agent Decision Audit",
       "AGENTS.md Context Rot Prevention",
       "NestJS AsyncLocalStorage AI Requests",
@@ -51,6 +54,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "De Broglie Matter Wave Secret",
       "Thermal Conductivity Metal vs Wood",
       "Cloud Formation Latent Heat",
       "Microwave Oven Water Heating Physics",
@@ -68,6 +72,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Golu Haathi Aur Gayab Naksha",
       "Cheeku Tota Aur Mitti Ke Kisan",
       "Rocky Robot Aur Sapno Ki Ghadi",
       "Tara Aur Meethe Taaron Ka Raaz",
@@ -85,6 +90,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 16 Rigveda 1.2.7",
       "Day 15 Rigveda 1.2.6",
       "Day 14 Rigveda 1.2.5",
       "Day 13 Rigveda 1.2.4",
@@ -103,11 +109,11 @@
     ]
   },
   "last_success_date_ist": {
-    "ch1_t4g": "2026-12-06",
-    "ch2_tools4genz": "2026-12-06",
-    "ch3_edu": "2026-12-06",
-    "ch4_sheru": "2026-12-06",
-    "ch5_dharma": "2026-12-06"
+    "ch1_t4g": "2026-12-07",
+    "ch2_tools4genz": "2026-12-07",
+    "ch3_edu": "2026-12-07",
+    "ch4_sheru": "2026-12-07",
+    "ch5_dharma": "2026-12-07"
   },
   "last_success_slot_ist": {
     "2026-12-04:tonight_10pm": {
@@ -171,6 +177,13 @@
       "ch3_edu": "23:06 IST",
       "ch4_sheru": "23:10 IST",
       "ch5_dharma": "23:30 IST"
+    },
+    "2026-12-07:morning_7am": {
+      "ch1_t4g": "03:49 IST",
+      "ch2_tools4genz": "03:54 IST",
+      "ch3_edu": "03:59 IST",
+      "ch4_sheru": "04:02 IST",
+      "ch5_dharma": "04:05 IST"
     }
   },
   "used_visual_urls": [
@@ -188,6 +201,38 @@
     "https://live.staticflickr.com/5135/5493553614_606f454638_b.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/c/c9/Closeup_Capture_Of_Jumping_Spider.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "https://live.staticflickr.com/7393/11457399354_1f31b1673e_b.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/7/7b/Sharda_Peeth_3.jpg"
-  ]
+    "https://upload.wikimedia.org/wikipedia/commons/7/7b/Sharda_Peeth_3.jpg",
+    "https://live.staticflickr.com/5004/5242742037_eeea0048c7_b.jpg",
+    "https://live.staticflickr.com/7020/6495437857_84ba27baae_b.jpg",
+    "https://live.staticflickr.com/65535/53173776832_d7758f71f4_b.jpg",
+    "https://live.staticflickr.com/6072/6060230693_47e70db7fa_b.jpg",
+    "https://live.staticflickr.com/4302/35654181090_e8136f8374_b.jpg",
+    "https://live.staticflickr.com/2240/2354758874_5b2345d238_b.jpg",
+    "https://live.staticflickr.com/8259/8643905083_b930c713d1_b.jpg",
+    "https://live.staticflickr.com/65535/7531334490_ed52444b23_b.jpg",
+    "https://live.staticflickr.com/6234/7030601605_73a36cae27_b.jpg",
+    "https://live.staticflickr.com/3945/15552925325_d51a6fc338_b.jpg",
+    "https://live.staticflickr.com/7594/28799579322_f9e3ce8511_b.jpg",
+    "https://live.staticflickr.com/2748/4053393372_9dc3fc7316_b.jpg",
+    "https://live.staticflickr.com/3439/3888152186_c4c3f98ed6_b.jpg",
+    "https://live.staticflickr.com/5639/21299284913_d9fe9f7eeb_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/4/41/Anatase_%28titania%2C_TiO2%29_photocatalyst_producing_hydrogen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://live.staticflickr.com/1604/25469742944_1a3a61a94e_b.jpg",
+    "https://live.staticflickr.com/6234/6321756847_e7af42588d_b.jpg",
+    "https://live.staticflickr.com/7340/12934096334_bdc56c1aea_b.jpg",
+    "https://live.staticflickr.com/7269/8170123490_3c4c18c679_b.jpg",
+    "https://live.staticflickr.com/7327/11125348744_2a75b75427_b.jpg",
+    "https://live.staticflickr.com/65535/50251820828_75731a52bf_b.jpg",
+    "https://live.staticflickr.com/876/40161058085_7c4f7e44d6_b.jpg",
+    "https://live.staticflickr.com/4132/5031230729_d9217fe7c0_b.jpg",
+    "https://live.staticflickr.com/8326/8365176552_8b2d81abc9_b.jpg",
+    "https://live.staticflickr.com/8116/8712466273_301b03f204_b.jpg",
+    "https://live.staticflickr.com/65535/49360598238_8270081423_b.jpg",
+    "https://live.staticflickr.com/2215/2528673234_56bfd64d0d_b.jpg",
+    "https://live.staticflickr.com/3357/3492673512_58c5a667d8_b.jpg"
+  ],
+  "last_long_date_ist": {
+    "ch2_tools4genz": "2026-12-07",
+    "ch3_edu": "2026-12-07"
+  }
 }
