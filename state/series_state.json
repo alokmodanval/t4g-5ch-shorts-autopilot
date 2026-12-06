@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 14,
+  "next_dharma_day": 15,
   "completed_days": [
     1,
     2,
@@ -13,12 +13,14 @@
     10,
     11,
     12,
-    13
+    13,
+    14
   ],
-  "edu_topic_index": 8,
-  "sheru_topic_index": 9,
+  "edu_topic_index": 9,
+  "sheru_topic_index": 10,
   "recent_topics": {
     "ch1_t4g": [
+      "Nvidia SEC Filing Bosses Probe",
       "Nvidia boss congressional testimony mess",
       "YouTube blocks AI tracks payouts",
       "OpenAI restricts independent safety evaluators",
@@ -32,6 +34,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "AGENTS.md Context Rot Prevention",
       "NestJS AsyncLocalStorage AI Requests",
       "WebMCP Descriptions Tool Evaluation",
       "Gemma 4 E2B Low RAM",
@@ -45,6 +48,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Cloud Formation Latent Heat",
       "Microwave Oven Water Heating Physics",
       "Why Boiling Point Drops On Mountains",
       "Mirage Formation Total Internal Reflection",
@@ -60,6 +64,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Rocky Robot Aur Sapno Ki Ghadi",
       "Tara Aur Meethe Taaron Ka Raaz",
       "Chhote Sheru Aur Sangeetmay Gufa",
       "Rocky Robot Aur Paani Bachao Mission (Teamwork & Kindness)",
@@ -75,6 +80,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 14 Rigveda 1.2.5",
       "Day 13 Rigveda 1.2.4",
       "Day 12 Rigveda 1.2.3",
       "Day 11 Rigveda 1.2.2",
@@ -145,6 +151,13 @@
       "ch3_edu": "09:55 IST",
       "ch4_sheru": "09:57 IST",
       "ch5_dharma": "10:00 IST"
+    },
+    "2026-12-06:evening_7pm": {
+      "ch1_t4g": "16:49 IST",
+      "ch2_tools4genz": "16:51 IST",
+      "ch3_edu": "16:53 IST",
+      "ch4_sheru": "16:55 IST",
+      "ch5_dharma": "16:57 IST"
     }
   }
 }
