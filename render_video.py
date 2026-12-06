@@ -33,27 +33,32 @@ def _fmt_ass(sec: float) -> str:
     return f"{int(sec)//3600}:{(int(sec)//60)%60:02d}:{int(sec)%60:02d}.{cs:02d}"
 
 
-def _write_ass(plan: dict, ass_path: Path, is_dharma: bool = False) -> None:
-    """Kinetic active-word gold-pop ASS captions (inspired by darkzOGx kinetic-pop)."""
+def _write_ass(plan: dict, ass_path: Path, is_dharma: bool = False, landscape: bool = False) -> None:
+    """Kinetic active-word gold-pop ASS captions shared cleanly across 9:16 Shorts and 16:9 Long videos."""
     prim = "&H00FEF9C3" if is_dharma else "&H00FFFFFF"
     hi_col = "&H004DE1FF"  # BGR #FFE14D warm bright gold highlight
+    px, py = (1920, 1080) if landscape else (1080, 1920)
+    fsize = 44 if landscape else 64
+    margin_v = 52 if landscape else 190
+    chunk_sz = 5 if landscape else 3
     hdr = f"""[Script Info]
 ScriptType: v4.00+
-PlayResX: 1080
-PlayResY: 1920
+PlayResX: {px}
+PlayResY: {py}
 WrapStyle: 2
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{ASS_FONT},64,{prim},{hi_col},&H00090D18,&H88090D18,-1,0,0,0,100,100,0,0,1,5.5,2.5,2,60,60,190,1
+Style: Cap,{ASS_FONT},{fsize},{prim},{hi_col},&H00090D18,&H88090D18,-1,0,0,0,100,100,0,0,1,4.8,2.2,2,80,80,{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = [hdr]
     cur = 0.0
-    for beat in plan["beats"]:
+    items = plan.get("slides") if landscape else plan["beats"]
+    for beat in items:
         dur = float(beat["duration"])
         raw_text = str(beat.get("spoken") or " ".join(beat.get("caption_lines") or [])).strip()
         words = [w for w in raw_text.replace("\n", " ").split() if w]
@@ -70,9 +75,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             timed.append((w, w_cur, max(w_cur + 0.08, w_cur + dt)))
             w_cur += dt
 
-        # Render 3-word chunks with active-word gold pop animation
-        for idx in range(0, len(timed), 3):
-            chunk = timed[idx : idx + 3]
+        for idx in range(0, len(timed), chunk_sz):
+            chunk = timed[idx : idx + chunk_sz]
             for active_i, (_, ev_start, ev_end) in enumerate(chunk):
                 if active_i == len(chunk) - 1:
                     ev_end = chunk[-1][2]
@@ -81,7 +85,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 for wi, (wtok, _, _) in enumerate(chunk):
                     clean_w = wtok.replace("\\", "").replace("{", "").replace("}", "")
                     if wi == active_i:
-                        rendered.append(f"{{\\c{hi_col}\\fscx113\\fscy113}}{clean_w}{{\\r}}")
+                        rendered.append(f"{{\\c{hi_col}\\fscx110\\fscy110}}{clean_w}{{\\r}}")
                     else:
                         rendered.append(clean_w)
                 lines.append(f"Dialogue: 0,{_fmt_ass(ev_start)},{_fmt_ass(ev_end)},Cap,,0,0,0,,{pop}{' '.join(rendered)}\n")
@@ -106,11 +110,14 @@ def _gen_one_scene_image(
     out_path: Path,
     gemini_disabled: list[bool],
     used_urls: set[str],
+    landscape: bool = False,
 ) -> tuple[Path | None, str | None]:
     if out_path.exists() and out_path.stat().st_size > 20_000:
         return out_path, None
 
-    styled = f"Vertical 9:16 portrait, {CHANNEL_ART_STYLE.get(ch_key, 'cinematic 3D digital art, no text')}: {scene_prompt}"
+    orient_txt = "Horizontal 16:9 widescreen" if landscape else "Vertical 9:16 portrait"
+    pw, ph = (1280, 720) if landscape else (720, 1280)
+    styled = f"{orient_txt}, {CHANNEL_ART_STYLE.get(ch_key, 'cinematic 3D digital art, no text')}: {scene_prompt}"
 
     # 1. Try Gemini Image Generation first (when Gemini image quota is active on account)
     if not gemini_disabled[0]:
@@ -144,7 +151,7 @@ def _gen_one_scene_image(
         seed = abs(hash(f"{scene_prompt}:{idx}:{time.time_ns()}")) % 999999 + 1
         pollinations_url = (
             f"https://image.pollinations.ai/prompt/{urllib.parse.quote(styled)}"
-            f"?width=720&height=1280&nologo=true&seed={seed}"
+            f"?width={pw}&height={ph}&nologo=true&seed={seed}"
         )
         for attempt in range(2):
             try:
@@ -173,9 +180,10 @@ def _gen_one_scene_image(
     q_primary = " ".join((raw_words[idx % max(1, len(raw_words)):][:2] + niche_hint[:1]))
     q_secondary = " ".join((topic_words[:2] + niche_hint[:1])) or ch_key
     q_broad = " ".join(niche_hint)
+    stock_orient = "landscape" if landscape else "portrait"
 
     for q in dict.fromkeys([q_primary, q_secondary, q_broad]):
-        saved, used_u = fetch_stock_photo(q, out_path, used_urls=used_urls)
+        saved, used_u = fetch_stock_photo(q, out_path, used_urls=used_urls, orientation=stock_orient)
         if saved:
             print(f"  [{ch_key}] Scene {idx+1} Pexels/Pixabay B-roll ({q})")
             return saved, used_u
@@ -191,11 +199,18 @@ def _gen_one_scene_image(
     return None, None
 
 
-def _pick_visuals(ch_key: str, plan: dict, ch_out: Path, used_urls: set[str] | None = None) -> tuple[list[Path], list[str]]:
+def _pick_visuals(
+    ch_key: str,
+    plan: dict,
+    ch_out: Path,
+    used_urls: set[str] | None = None,
+    count: int = 4,
+    landscape: bool = False,
+) -> tuple[list[Path], list[str]]:
     cfg = CHANNELS[ch_key]
     drops = sorted(list((CUSTOM_DROPS_DIR / ch_key).glob("*.jpg")) + list((CUSTOM_DROPS_DIR / ch_key).glob("*.png")))
-    if drops:
-        return [drops[i % len(drops)] for i in range(4)], []
+    if drops and not landscape:
+        return [drops[i % len(drops)] for i in range(count)], []
 
     vdir = cfg["visual_dir"]
     pool = sorted([p for p in vdir.glob("*.jpg") if "avatar" not in p.name.lower()] + list(vdir.glob("*.png")))
@@ -205,25 +220,28 @@ def _pick_visuals(ch_key: str, plan: dict, ch_out: Path, used_urls: set[str] | N
 
     scenes_dir = ch_out / "scenes"
     scenes_dir.mkdir(parents=True, exist_ok=True)
-    scene_prompts = plan.get("scene_prompts") or [
-        f"{b.get('title_top','')} {b.get('title_accent','')}, {plan.get('topic_short','')}" for b in plan["beats"]
-    ]
+    if landscape:
+        scene_prompts = [s.get("scene_prompt") or s.get("title", "") for s in plan.get("slides", [])]
+    else:
+        scene_prompts = plan.get("scene_prompts") or [
+            f"{b.get('title_top','')} {b.get('title_accent','')}, {plan.get('topic_short','')}" for b in plan["beats"]
+        ]
     shared_used = set(used_urls or set())
     new_urls: list[str] = []
     gemini_disabled = [False]
-    results: list[Path | None] = [None, None, None, None]
+    results: list[Path | None] = [None] * count
 
-    # Sequential per-scene dedup ensures shared_used prevents selecting the exact same URL twice in one video
-    for i in range(4):
+    for i in range(count):
         try:
             pth, used_u = _gen_one_scene_image(
                 ch_key,
-                scene_prompts[i % len(scene_prompts)],
+                scene_prompts[i % max(1, len(scene_prompts))],
                 plan.get("topic_short", ""),
                 i,
                 scenes_dir / f"scene_{i+1}.jpg",
                 gemini_disabled,
                 shared_used,
+                landscape=landscape,
             )
             results[i] = pth
             if used_u:
@@ -231,7 +249,7 @@ def _pick_visuals(ch_key: str, plan: dict, ch_out: Path, used_urls: set[str] | N
         except Exception as e:
             print(f"  [{ch_key}] Scene {i+1} visual warn: {e}")
 
-    final_paths = [results[i] if results[i] else rotated[i % len(rotated)] for i in range(4)]
+    final_paths = [results[i] if results[i] else rotated[i % len(rotated)] for i in range(count)]
     return final_paths, new_urls
 
 
@@ -497,6 +515,87 @@ def _render_worker(html_path: Path, seg_dir: Path, job: tuple, ffmpeg: str, chro
         b.close()
 
 
+def _mix_voice_and_bgm(voice_wav: Path, tot_video: float, cfg: dict, mix_m4a: Path, ffmpeg: str) -> None:
+    """Mix voice narration + auto-ducked BGM mastered to -14 LUFS broadcast standard."""
+    bgm_boost = round(float(cfg["bgm_vol"]) * 1.45, 3)
+    subprocess.run([
+        ffmpeg, "-y", "-i", str(voice_wav), "-stream_loop", "-1", "-i", str(cfg["bgm"]),
+        "-filter_complex", (
+            f"[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.12,apad=whole_dur={tot_video:.3f},atrim=0:{tot_video:.3f},asplit=2[vsc][vmix];"
+            f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume={bgm_boost},atrim=0:{tot_video:.3f},afade=t=in:st=0:d=0.5,afade=t=out:st={tot_video-0.9:.3f}:d=0.9[braw];"
+            f"[braw][vsc]sidechaincompress=threshold=0.025:ratio=5:attack=25:release=320[bduck];"
+            f"[vmix][bduck]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.95[m]"
+        ),
+        "-map", "[m]", "-c:a", "aac", "-b:a", "192k", str(mix_m4a),
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def render_custom_thumbnail(
+    ch_key: str,
+    bg_path: Path,
+    out_path: Path,
+    kicker: str,
+    headline: str,
+    aspect: str = "long",
+) -> Path | None:
+    """Render a crisp high-CTR branded YouTube thumbnail (< 2MB JPEG) via Playwright."""
+    if out_path.exists() and out_path.stat().st_size > 15_000:
+        return out_path
+    cfg = CHANNELS[ch_key]
+    chrome_exe = get_chrome_exe()
+    w, h = (1280, 720) if aspect == "long" else (1080, 1920)
+    h_size = "74px" if aspect == "long" else "86px"
+    k_size = "26px" if aspect == "long" else "30px"
+    pad = "56px 68px" if aspect == "long" else "110px 64px"
+    html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"/>
+<style>
+  * {{ box-sizing:border-box; margin:0; padding:0; }}
+  html,body {{ width:{w}px; height:{h}px; overflow:hidden; background:#05070F; font-family:"{ASS_FONT}","Segoe UI",sans-serif; color:#FFF; }}
+  .bg {{ position:fixed; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(0.55) contrast(1.12); transform:scale(1.04); }}
+  .grad {{ position:fixed; inset:0; background:linear-gradient(160deg, rgba(5,7,15,0.86) 0%, rgba(5,7,15,0.42) 48%, rgba(5,7,15,0.92) 100%); }}
+  .frame {{ position:fixed; inset:18px; border-radius:26px; border:4px solid {cfg["accent"]}; box-shadow:inset 0 0 60px rgba(0,0,0,0.65); }}
+  .wrap {{ position:relative; z-index:2; width:100%; height:100%; padding:{pad}; display:flex; flex-direction:column; justify-content:space-between; }}
+  .top {{ display:flex; align-items:center; justify-content:space-between; }}
+  .pill {{ padding:12px 28px; border-radius:999px; font-weight:950; font-size:{k_size}; background:{cfg["pill_bg"]}; letter-spacing:.05em; box-shadow:0 8px 24px rgba(0,0,0,0.5); }}
+  .tag {{ padding:10px 22px; border-radius:14px; font-weight:900; font-size:{k_size}; background:rgba(15,23,42,0.88); border:2px solid {cfg["secondary"]}; color:{cfg["accent"]}; }}
+  .hl {{ font-size:{h_size}; font-weight:950; line-height:1.12; text-shadow:0 6px 26px rgba(0,0,0,0.95); max-width:94%; }}
+  .hl span {{ color:{cfg["accent"]}; }}
+  .bar {{ height:10px; width:240px; border-radius:999px; background:linear-gradient(90deg,{cfg["accent"]},{cfg["secondary"]}); margin-top:20px; }}
+</style></head><body>
+  <img class="bg" src="{_uri(bg_path)}"/>
+  <div class="grad"></div>
+  <div class="frame"></div>
+  <div class="wrap">
+    <div class="top">
+      <span class="pill">{_esc(cfg["brand_pill"], 28)}</span>
+      <span class="tag">{_esc(kicker, 30)}</span>
+    </div>
+    <div>
+      <div class="hl">{_esc(headline, 72)}</div>
+      <div class="bar"></div>
+    </div>
+  </div>
+</body></html>"""
+    html_file = out_path.with_suffix(".html")
+    html_file.write_text(html, encoding="utf-8")
+    try:
+        with sync_playwright() as p:
+            launch_kw = {"headless": True, "args": ["--no-sandbox", "--disable-dev-shm-usage"]}
+            if chrome_exe:
+                launch_kw["executable_path"] = chrome_exe
+            b = p.chromium.launch(**launch_kw)
+            ctx = b.new_context(viewport={"width": w, "height": h})
+            page = ctx.new_page()
+            page.goto(_uri(html_file), wait_until="load")
+            page.evaluate("Promise.all([...document.images].map(i => i.decode().catch(()=>{})))")
+            page.screenshot(path=str(out_path), type="jpeg", quality=90)
+            b.close()
+        return out_path if out_path.exists() else None
+    except Exception as e:
+        print(f"  [{ch_key}] Thumbnail warn: {e}")
+        return None
+
+
 def render_channel_video(plan: dict, run_tag: str, used_urls: set[str] | None = None) -> dict:
     ch_key = plan["ch_key"]
     cfg = CHANNELS[ch_key]
@@ -509,6 +608,14 @@ def render_channel_video(plan: dict, run_tag: str, used_urls: set[str] | None = 
     qc_dir.mkdir(parents=True, exist_ok=True)
 
     bg_paths, new_used_urls = _pick_visuals(ch_key, plan, ch_out, used_urls=used_urls)
+    thumb_path = render_custom_thumbnail(
+        ch_key,
+        bg_paths[0],
+        ch_out / "thumb_short.jpg",
+        plan.get("hud_tag", cfg["name"]),
+        f"{plan['beats'][0].get('title_top','')} {plan['beats'][0].get('title_accent','')}".strip() or plan.get("topic_short", ""),
+        aspect="short",
+    )
     html, bounds, tot_speech = _build_html(plan, bg_paths)
     tot_video = round(tot_speech + 0.5, 3)
 
@@ -518,7 +625,6 @@ def render_channel_video(plan: dict, run_tag: str, used_urls: set[str] | None = 
     _write_ass(plan, ass_path, is_dharma=(ch_key == "ch5_dharma"))
 
     if not final_mp4.exists() or final_mp4.stat().st_size < 200_000:
-        # Mix voice + auto-ducked BGM mastered to -14 LUFS broadcast standard
         vlist = ch_out / "voice_list.txt"
         with open(vlist, "w", encoding="utf-8") as f:
             for b in plan["beats"]:
@@ -528,17 +634,7 @@ def render_channel_video(plan: dict, run_tag: str, used_urls: set[str] | None = 
         subprocess.run([ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(vlist), "-c:a", "pcm_s16le", str(voice_wav)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
         mix_m4a = ch_out / "master_mix.m4a"
-        bgm_boost = round(float(cfg["bgm_vol"]) * 1.45, 3)
-        subprocess.run([
-            ffmpeg, "-y", "-i", str(voice_wav), "-stream_loop", "-1", "-i", str(cfg["bgm"]),
-            "-filter_complex", (
-                f"[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.12,apad=whole_dur={tot_video:.3f},atrim=0:{tot_video:.3f},asplit=2[vsc][vmix];"
-                f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume={bgm_boost},atrim=0:{tot_video:.3f},afade=t=in:st=0:d=0.5,afade=t=out:st={tot_video-0.9:.3f}:d=0.9[braw];"
-                f"[braw][vsc]sidechaincompress=threshold=0.025:ratio=5:attack=25:release=320[bduck];"
-                f"[vmix][bduck]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.95[m]"
-            ),
-            "-map", "[m]", "-c:a", "aac", "-b:a", "192k", str(mix_m4a),
-        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        _mix_voice_and_bgm(voice_wav, tot_video, cfg, mix_m4a, ffmpeg)
 
         seg_dir = ch_out / "segments"
         seg_dir.mkdir(parents=True, exist_ok=True)
@@ -576,4 +672,165 @@ def render_channel_video(plan: dict, run_tag: str, used_urls: set[str] | None = 
         qc_files.append(str(qpath))
 
     print(f"[{ch_key}] RENDERED -> {final_mp4.name} ({final_mp4.stat().st_size/(1024*1024):.1f} MB, {tot_video:.2f}s)")
-    return {"mp4": str(final_mp4), "duration": tot_video, "qc_frames": qc_files, "new_visual_urls": new_used_urls}
+    return {
+        "mp4": str(final_mp4),
+        "duration": tot_video,
+        "qc_frames": qc_files,
+        "thumbnail": str(thumb_path) if thumb_path else "",
+        "new_visual_urls": new_used_urls,
+    }
+
+
+def render_long_video(plan: dict, run_tag: str, used_urls: set[str] | None = None) -> dict:
+    """Render crisp 1920x1080 @ 24fps multi-slide explainer with FFmpeg Ken Burns zoom, captions & ducked BGM."""
+    ch_key = plan["ch_key"]
+    cfg = CHANNELS[ch_key]
+    ffmpeg = get_ffmpeg()
+    chrome_exe = get_chrome_exe()
+
+    ch_out = OUTPUT_DIR / run_tag / ch_key / "long"
+    final_mp4 = ch_out / f"{ch_key}_long.mp4"
+    slides_dir = ch_out / "slides_png"
+    qc_dir = ch_out / "qc_frames"
+    slides_dir.mkdir(parents=True, exist_ok=True)
+    qc_dir.mkdir(parents=True, exist_ok=True)
+
+    slides = plan["slides"]
+    bg_paths, new_used_urls = _pick_visuals(ch_key, plan, ch_out, used_urls=used_urls, count=len(slides), landscape=True)
+    lesson = plan.get("lesson") or {}
+    thumb_path = render_custom_thumbnail(
+        ch_key,
+        bg_paths[0],
+        ch_out / "thumb_long.jpg",
+        plan.get("thumb_kicker") or f"{lesson.get('chapter', 'SERIES')}".strip(),
+        plan.get("thumb_headline") or lesson.get("title") or plan.get("topic_short", ""),
+        aspect="long",
+    )
+
+    ass_path = ch_out / "subs_long.ass"
+    _write_ass(plan, ass_path, is_dharma=False, landscape=True)
+
+    # Render each 1920x1080 slide once via headless Playwright
+    slide_pngs: list[Path] = []
+    with sync_playwright() as p:
+        launch_kw = {"headless": True, "args": ["--no-sandbox", "--disable-dev-shm-usage"]}
+        if chrome_exe:
+            launch_kw["executable_path"] = chrome_exe
+        b = p.chromium.launch(**launch_kw)
+        ctx = b.new_context(viewport={"width": 1920, "height": 1080})
+        page = ctx.new_page()
+
+        for idx, (sl, bg) in enumerate(zip(slides, bg_paths), 1):
+            spng = slides_dir / f"slide_{idx:02d}.png"
+            slide_pngs.append(spng)
+            if spng.exists() and spng.stat().st_size > 20_000:
+                continue
+            bullets_html = "".join(
+                f'<div class="b-item"><span class="b-num">0{bi}</span><span>{_esc(bt, 100)}</span></div>'
+                for bi, bt in enumerate(sl.get("bullets") or [], 1)
+            )
+            formula = sl.get("formula_box") or ""
+            formula_html = f'<div class="f-box">{_esc(formula, 96)}</div>' if formula else ""
+            pct = int(round((idx / len(slides)) * 100))
+            shtml = f"""<!DOCTYPE html><html><head><meta charset="utf-8"/>
+<style>
+  * {{ box-sizing:border-box; margin:0; padding:0; }}
+  html,body {{ width:1920px; height:1080px; overflow:hidden; background:#05070F; font-family:"{ASS_FONT}","Segoe UI",sans-serif; color:#FFF; }}
+  .bg {{ position:fixed; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(0.32) blur(2px); }}
+  .vignette {{ position:fixed; inset:0; background:linear-gradient(125deg, rgba(6,10,22,0.92) 0%, rgba(6,10,22,0.68) 52%, rgba(6,10,22,0.94) 100%); }}
+  .hud {{ position:fixed; top:38px; left:72px; right:72px; display:flex; justify-content:space-between; align-items:center; }}
+  .pill {{ padding:10px 24px; border-radius:999px; font-weight:900; font-size:22px; background:{cfg["pill_bg"]}; }}
+  .ch-meta {{ font-size:22px; font-weight:800; color:{cfg["accent"]}; padding:10px 22px; border-radius:999px; background:rgba(15,23,42,0.85); border:1.6px solid {cfg["accent"]}; }}
+  .card {{ position:fixed; top:130px; left:72px; right:72px; bottom:138px; border-radius:28px; background:rgba(10,16,32,0.82); border:2px solid rgba(56,189,248,0.38); padding:44px 56px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 24px 60px rgba(0,0,0,0.65); }}
+  .kicker {{ font-size:21px; font-weight:900; letter-spacing:.08em; color:{cfg["accent"]}; text-transform:uppercase; margin-bottom:10px; }}
+  .title {{ font-size:48px; font-weight:950; line-height:1.18; color:#FFF; margin-bottom:26px; }}
+  .bullets {{ display:flex; flex-direction:column; gap:18px; }}
+  .b-item {{ display:flex; align-items:flex-start; gap:18px; font-size:30px; line-height:1.38; color:#E2E8F0; background:rgba(15,23,42,0.72); padding:16px 22px; border-radius:16px; border-left:5px solid {cfg["secondary"]}; }}
+  .b-num {{ font-weight:950; color:{cfg["accent"]}; min-width:44px; }}
+  .f-box {{ margin-top:18px; padding:18px 28px; border-radius:16px; background:rgba(2,132,199,0.16); border:2px solid {cfg["accent"]}; font-family:Consolas,monospace; font-size:30px; font-weight:800; color:#FEF08A; text-align:center; }}
+  .prog {{ position:fixed; bottom:38px; left:72px; right:72px; display:flex; align-items:center; gap:20px; }}
+  .ptrack {{ flex:1; height:8px; background:rgba(255,255,255,0.14); border-radius:999px; overflow:hidden; }}
+  .pfill {{ width:{pct}%; height:100%; background:linear-gradient(90deg,{cfg["accent"]},{cfg["secondary"]}); }}
+  .pnum {{ font-size:20px; font-weight:800; color:#94A3B8; }}
+</style></head><body>
+  <img class="bg" src="{_uri(bg)}"/>
+  <div class="vignette"></div>
+  <div class="hud">
+    <span class="pill">{_esc(cfg["brand_pill"], 28)}</span>
+    <span class="ch-meta">{_esc(lesson.get("chapter", "SERIES"), 32)} • {_esc(lesson.get("part", ""), 18)}</span>
+  </div>
+  <div class="card">
+    <div>
+      <div class="kicker">{_esc(sl.get("kicker", ""), 42)}</div>
+      <div class="title">{_esc(sl.get("title", ""), 66)}</div>
+      <div class="bullets">{bullets_html}</div>
+    </div>
+    {formula_html}
+  </div>
+  <div class="prog"><div class="ptrack"><div class="pfill"></div></div><div class="pnum">Slide {idx} / {len(slides)}</div></div>
+</body></html>"""
+            hfile = slides_dir / f"slide_{idx:02d}.html"
+            hfile.write_text(shtml, encoding="utf-8")
+            page.goto(_uri(hfile), wait_until="load")
+            page.evaluate("Promise.all([...document.images].map(i => i.decode().catch(()=>{})))")
+            page.screenshot(path=str(spng), type="png")
+        b.close()
+
+    tot_speech = round(sum(float(s["duration"]) for s in slides), 3)
+    tot_video = round(tot_speech + 0.6, 3)
+
+    if not final_mp4.exists() or final_mp4.stat().st_size < 400_000:
+        vlist = ch_out / "voice_list.txt"
+        with open(vlist, "w", encoding="utf-8") as f:
+            for s in slides:
+                esc_w = s["wav"].replace("\\", "/").replace("'", "'\\''")
+                f.write(f"file '{esc_w}'\n")
+        voice_wav = ch_out / "voice_full.wav"
+        subprocess.run([ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(vlist), "-c:a", "pcm_s16le", str(voice_wav)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        mix_m4a = ch_out / "master_mix.m4a"
+        _mix_voice_and_bgm(voice_wav, tot_video, cfg, mix_m4a, ffmpeg)
+
+        seg_dir = ch_out / "segments"
+        seg_dir.mkdir(parents=True, exist_ok=True)
+        seg_files: list[Path] = []
+        for idx, (sl, spng) in enumerate(zip(slides, slide_pngs), 1):
+            d = float(sl["duration"]) + (0.6 if idx == len(slides) else 0.0)
+            frames = max(24, int(round(d * FPS)))
+            seg = seg_dir / f"seg_{idx:02d}.mp4"
+            seg_files.append(seg)
+            if seg.exists() and seg.stat().st_size > 60_000:
+                continue
+            subprocess.run([
+                ffmpeg, "-y", "-loop", "1", "-i", str(spng),
+                "-vf", f"scale=2040:-1,zoompan=z='min(zoom+0.00035,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1920x1080:fps={FPS},fade=t=in:st=0:d=0.3,fade=t=out:st={max(0.1,d-0.3):.2f}:d=0.3",
+                "-t", f"{d:.3f}", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-pix_fmt", "yuv420p", str(seg),
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        ctxt = ch_out / "segs_concat.txt"
+        with open(ctxt, "w", encoding="utf-8") as f:
+            for sp in seg_files:
+                f.write(f"file '{str(sp).replace(chr(39), chr(39) + chr(92) + chr(39) + chr(39))}'\n")
+
+        subprocess.run([
+            ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", str(ctxt), "-i", str(mix_m4a),
+            "-vf", f"ass={ass_path.name}", "-c:v", "libx264", "-preset", "faster", "-crf", "20",
+            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(final_mp4),
+        ], cwd=str(ch_out), check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    qc_files = []
+    for idx in (1, len(slides)):
+        qpath = qc_dir / f"qc_long_{idx}.jpg"
+        ts = min(tot_video - 1.0, 2.0 if idx == 1 else max(3.0, tot_video * 0.65))
+        if not qpath.exists():
+            subprocess.run([ffmpeg, "-y", "-ss", f"{ts:.2f}", "-i", str(final_mp4), "-frames:v", "1", "-q:v", "2", str(qpath)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        qc_files.append(str(qpath))
+
+    print(f"[{ch_key}:LONG] RENDERED -> {final_mp4.name} ({final_mp4.stat().st_size/(1024*1024):.1f} MB, {tot_video:.2f}s)")
+    return {
+        "mp4": str(final_mp4),
+        "duration": tot_video,
+        "qc_frames": qc_files,
+        "thumbnail": str(thumb_path) if thumb_path else "",
+        "new_visual_urls": new_used_urls,
+    }

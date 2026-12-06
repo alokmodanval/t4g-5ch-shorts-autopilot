@@ -1,0 +1,246 @@
+{
+  "ch2_tools4genz": [
+    {
+      "chapter": "Module 1",
+      "part": "Lesson 1",
+      "title": "AI vs Machine Learning vs Deep Learning vs GenAI (Zero Se Hero)",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "Module 1",
+      "part": "Lesson 2",
+      "title": "LLMs Kaise Kaam Karte Hain — Tokens, Context Window & Embeddings",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "Module 2",
+      "part": "Lesson 3",
+      "title": "Prompt Engineering Pro Guide — System Prompts, Few-Shot & CoT",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "Module 2",
+      "part": "Lesson 4",
+      "title": "RAG (Retrieval-Augmented Generation) & Vector Databases Full Architecture",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "Module 3",
+      "part": "Lesson 5",
+      "title": "AI Agents & Tool Calling — ReAct Loop Kaise Khud Kaam Karta Hai",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "Module 3",
+      "part": "Lesson 6",
+      "title": "MCP (Model Context Protocol) — AI Models Ko Tools Se Kaise Jodein",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "Module 4",
+      "part": "Lesson 7",
+      "title": "Autonomous Coding Agents Under The Hood — Sandboxes, Diffs & Tests",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "Module 4",
+      "part": "Lesson 8",
+      "title": "API System Design — REST vs GraphQL vs WebSockets Real Examples",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "Module 5",
+      "part": "Lesson 9",
+      "title": "Git, GitHub Actions & Zero-Server CI/CD Automation Masterclass",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "Module 5",
+      "part": "Lesson 10",
+      "title": "Docker & Containers — Mere Laptop Pe Chalta Hai Problem Khatam",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "Module 6",
+      "part": "Lesson 11",
+      "title": "Fine-Tuning vs LoRA vs PEFT — Kam Budget Me Custom AI Model",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "Module 6",
+      "part": "Lesson 12",
+      "title": "Multi-Agent Workflows & LangGraph Orchestration Architecture",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "Module 7",
+      "part": "Lesson 13",
+      "title": "Local LLMs (Ollama, llama.cpp & Quantization) Free Apne PC Par",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "Module 7",
+      "part": "Lesson 14",
+      "title": "Serverless Edge Architecture — Cloudflare Workers, KV & Queues",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "Module 8",
+      "part": "Lesson 15",
+      "title": "Developer Security — OAuth 2.0, JWT, Secrets & Prompt Injection Defense",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    }
+  ],
+  "ch3_edu": [
+    {
+      "chapter": "NCERT Physics Ch 1",
+      "part": "Part 1",
+      "title": "Einstein Ke Saare Niyam — E=mc2, Relativity & Photoelectric Effect",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "NCERT Class 9 & 11",
+      "part": "Part 2",
+      "title": "Atoms & Structure of Atom — Proton, Neutron, Electron, Bohr & Orbitals",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "NCERT Class 10 & 11 Maths",
+      "part": "Part 3",
+      "title": "Trigonometric Formulas & Identities Master Guide (sin, cos, tan Shortcuts)",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "NCERT Physics Ch 2",
+      "part": "Part 4",
+      "title": "Newton Ke Teeno Niyam (Inertia, F=ma, Action-Reaction) Complete Guide",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "NCERT Physics Ch 3",
+      "part": "Part 5",
+      "title": "Gravitation, Kepler Laws, Escape Velocity (11.2 km/s) & Black Holes",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "NCERT Physics Ch 4",
+      "part": "Part 6",
+      "title": "Thermodynamics Ke Niyam (0th, 1st, 2nd), Entropy & Carnot Engine",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "NCERT Physics Ch 5",
+      "part": "Part 7",
+      "title": "Light & Optics — Reflection, Refraction, Lenses & Total Internal Reflection",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "NCERT Physics Ch 6",
+      "part": "Part 8",
+      "title": "Electricity & Magnetism — Ohm Law (V=IR), Kirchhoff & Faraday Induction",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "NCERT Chemistry Ch 1",
+      "part": "Part 9",
+      "title": "Modern Periodic Table Trends & Chemical Bonding (Ionic vs Covalent)",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "NCERT Physics Ch 7",
+      "part": "Part 10",
+      "title": "Waves, Sound Frequency, Resonance & Doppler Effect in Real Life",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "NCERT Physics Ch 8",
+      "part": "Part 11",
+      "title": "Nuclear Fission vs Fusion — Atomic Power & Sun Energy Secret",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "NCERT Class 11 & 12 Maths",
+      "part": "Part 12",
+      "title": "Calculus Intuition — Derivatives & Integrals Asaan Physics Examples",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "NCERT Biology Ch 1",
+      "part": "Part 13",
+      "title": "Cell, Mitochondria, DNA Replication & Genetics Complete Chapter",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "NCERT Chemistry Ch 2",
+      "part": "Part 14",
+      "title": "pH Scale, Acids, Bases, Redox Reactions & Daily Life Chemistry",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    },
+    {
+      "chapter": "NCERT Physics Ch 9",
+      "part": "Part 15",
+      "title": "Semiconductors, PN Junction Diode, Transistors & Logic Gates",
+      "status": "pending",
+      "youtube_id": null,
+      "short_id": null
+    }
+  ]
+}

@@ -71,22 +71,38 @@ def enqueue_pending(job: dict) -> None:
     save_pending(items)
 
 
+def sanitize_title(title: str | None, max_length: int = 100) -> str:
+    """Return a YouTube-safe title free of angle brackets, never empty, within 100-char API limit."""
+    clean = str(title or "").replace("&lt;", "").replace("&gt;", "").replace("<", "").replace(">", "")
+    clean = " ".join(clean.split()).strip()
+    if not clean:
+        return "Untitled Video"
+    if len(clean) <= max_length:
+        return clean
+    return clean[: max_length - 3].rstrip() + "..."
+
+
 def upload_one_job(job: dict, dry_run: bool = False) -> dict:
     ch_key = job["ch_key"]
     cfg = CHANNELS[ch_key]
     mp4 = Path(job["mp4"])
     plan = job["plan"]
     publish_mode = job.get("publish_mode", "schedule_6am")
+    is_long = bool(job.get("is_long", False))
+    safe_title = sanitize_title(plan.get("yt_title"), max_length=100)
+    thumb_path = job.get("thumbnail") or ""
 
     if dry_run:
         return {
             "ch_key": ch_key,
             "channel": cfg["name"],
+            "format": "long_16x9" if is_long else "short_9x16",
             "status": "dry_run_ok",
-            "title": plan["yt_title"],
+            "title": safe_title,
             "topic": plan.get("topic_short", ""),
             "duration": job.get("duration"),
             "mp4": str(mp4),
+            "thumbnail": thumb_path,
             "qc_frames": job.get("qc_frames", []),
             "shorts_url": "(dry-run skipped upload)",
             "publishAt": job.get("publish_at", ""),
@@ -119,9 +135,9 @@ def upload_one_job(job: dict, dry_run: bool = False) -> dict:
 
     body = {
         "snippet": {
-            "title": plan["yt_title"][:98],
+            "title": safe_title,
             "description": plan["yt_description"].replace("<", "(").replace(">", ")"),
-            "tags": plan.get("yt_tags", [cfg["name"], "Shorts"])[:15],
+            "tags": plan.get("yt_tags", [cfg["name"], "Shorts" if not is_long else "Education"])[:15],
             "categoryId": cfg["category_id"],
             "defaultLanguage": "hi",
             "defaultAudioLanguage": "hi",
@@ -135,6 +151,16 @@ def upload_one_job(job: dict, dry_run: bool = False) -> dict:
         _, resp = req.next_chunk()
     vid = resp["id"]
 
+    # Attach custom high-CTR thumbnail when available (silently skip if channel is not yet phone-verified for custom thumbnails)
+    thumb_uploaded = False
+    if thumb_path and os.path.exists(thumb_path) and os.path.getsize(thumb_path) <= 2_000_000:
+        try:
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb_path), mimetype="image/jpeg")).execute()
+            thumb_uploaded = True
+            print(f"  [{ch_key}] Custom thumbnail set for {vid}")
+        except Exception as te:
+            print(f"  [{ch_key}] Thumbnail attach skipped ({str(te)[:110]})")
+
     u_st, p_st = "uploaded", "processing"
     for _ in range(10):
         info = yt.videos().list(part="status,processingDetails", id=vid).execute()["items"][0]
@@ -144,16 +170,20 @@ def upload_one_job(job: dict, dry_run: bool = False) -> dict:
             break
         time.sleep(8)
 
+    video_url = f"https://www.youtube.com/watch?v={vid}" if is_long else f"https://youtube.com/shorts/{vid}"
     return {
         "ch_key": ch_key,
         "channel": ch["snippet"]["title"].strip(),
+        "format": "long_16x9" if is_long else "short_9x16",
         "status": "uploaded",
         "video_id": vid,
-        "shorts_url": f"https://youtube.com/shorts/{vid}",
-        "title": plan["yt_title"],
+        "shorts_url": video_url,
+        "title": safe_title,
         "topic": plan.get("topic_short", ""),
         "duration": job.get("duration"),
         "mp4": str(mp4),
+        "thumbnail": thumb_path,
+        "thumbnail_uploaded": thumb_uploaded,
         "qc_frames": job.get("qc_frames", []),
         "publishAt": pub_at,
         "uploadStatus": u_st,

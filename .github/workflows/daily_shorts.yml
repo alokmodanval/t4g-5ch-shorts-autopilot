@@ -15,6 +15,14 @@ on:
         description: 'Upload even if already succeeded in this slot today'
         type: boolean
         default: false
+      include_long:
+        description: '16:9 Long-Form + Short cross-link mode (auto, always, never)'
+        required: false
+        default: 'auto'
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -64,7 +72,7 @@ jobs:
     needs: precheck
     if: needs.precheck.outputs.should_run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 55
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -116,7 +124,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          FLAGS="--publish-mode ${{ github.event.inputs.publish_mode || 'morning_7am' }}"
+          FLAGS="--publish-mode ${{ github.event.inputs.publish_mode || 'morning_7am' }} --include-long ${{ github.event.inputs.include_long || 'auto' }}"
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             FLAGS="$FLAGS --dry-run"
           fi
@@ -147,7 +155,7 @@ jobs:
               if summary_path:
                   Path(summary_path).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-          secret = os.environ.get("CF_INGEST_SECRET", "").strip()
+          secret = os.environ.get("CF_INGEST_SECRET", "").lstrip("\ufeff").strip()
           if secret:
               req = urllib.request.Request(
                   "https://t4g-command-center.alokmodanwal940.workers.dev/api/ingest-runs",
@@ -178,7 +186,35 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/series_state.json state/history.json dashboard.html
-          git diff --staged --quiet || git commit -m "Update daily shorts state & dashboard [skip ci]"
-          git pull --rebase
-          git push
+
+          STAGING=$(mktemp -d)
+          for f in state/series_state.json state/history.json state/curriculum_plans.json dashboard.html; do
+            if [ -f "$f" ]; then
+              mkdir -p "$STAGING/$(dirname "$f")"
+              cp "$f" "$STAGING/$f"
+            fi
+          done
+
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            for f in state/series_state.json state/history.json state/curriculum_plans.json dashboard.html; do
+              if [ -f "$STAGING/$f" ]; then
+                mkdir -p "$(dirname "$f")"
+                cp "$STAGING/$f" "$f"
+              fi
+            done
+            git add state/series_state.json state/history.json state/curriculum_plans.json dashboard.html
+            if git diff --staged --quiet; then
+              echo "Nothing new to commit."
+              exit 0
+            fi
+            git commit -m "Update daily shorts state & dashboard [skip ci]"
+            if git push origin main; then
+              echo "State pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Push conflict on attempt $attempt, retrying..."
+          done
+          echo "Failed to push updated state after 3 attempts."
+          exit 1

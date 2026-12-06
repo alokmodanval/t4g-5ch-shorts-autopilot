@@ -109,7 +109,8 @@ CHANNELS = {
         "secondary": "#06B6D4",
         "brand_pill": "TOOLS4GENZ",
         "pill_bg": "linear-gradient(135deg,#059669,#06B6D4)",
-        "niche": "AI Developer Tools, Open-Source Frameworks & Coding Workflows (Hinglish)",
+        "long_form_enabled": True,
+        "niche": "AI Developer Tools, Tech Education Series & Coding Workflows (Hinglish)",
     },
     "ch3_edu": {
         "name": "T4G Education",
@@ -128,7 +129,8 @@ CHANNELS = {
         "secondary": "#F97316",
         "brand_pill": "T4G EDUCATION",
         "pill_bg": "linear-gradient(135deg,#2563EB,#38BDF8)",
-        "niche": "JEE/NEET/NCERT Physics, Math & Space Mysteries (Hinglish)",
+        "long_form_enabled": True,
+        "niche": "NCERT Chapters, Einstein Laws, Atoms, Trigonometry, Physics & Math Series (Hinglish)",
     },
     "ch4_sheru": {
         "name": "T4G Kids",

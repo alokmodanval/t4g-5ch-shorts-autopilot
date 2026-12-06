@@ -20,7 +20,7 @@ from fetch_sources import (
     get_next_dharma_verse,
 )
 
-TEXT_MODELS = ["gemini-4-neon", "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemma-4-31b-it"]
+TEXT_MODELS = ["gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash", "gemma-4-31b-it"]
 
 # Ported from darkzOGx/youtube-automation-agent: spoken-only pronunciation lexicon applied before TTS
 # so English tech/Sanskrit terms never trigger weird accents while screen captions remain untouched.
@@ -107,6 +107,25 @@ def _normalize_plan(data: dict) -> dict:
             for b in data["beats"]
         ]
     return data
+
+
+def _call_raw_llm_json(client: genai.Client, full_prompt: str) -> dict:
+    """Call Gemini/Gemma TEXT_MODELS and parse raw JSON dict without 4-beat Shorts constraints."""
+    last_err = None
+    for mdl in TEXT_MODELS:
+        for attempt in range(2):
+            try:
+                print(f"  Planning JSON via {mdl} (try {attempt+1})...")
+                cfg_kw = {}
+                if mdl.startswith("gemini-"):
+                    cfg_kw["config"] = types.GenerateContentConfig(response_mime_type="application/json")
+                resp = client.models.generate_content(model=mdl, contents=full_prompt, **cfg_kw)
+                return _extract_json(resp.text or "")
+            except Exception as e:
+                last_err = e
+                print(f"    {mdl} retry: {str(e)[:140]}")
+                time.sleep(2.0)
+    raise RuntimeError(f"All text planning models failed: {last_err}")
 
 
 def _call_llm_json(client: genai.Client, prompt: str) -> dict:
@@ -215,7 +234,7 @@ Return ONLY valid JSON (~95-115 words total across 4 beats):
   ]
 }}"""
         else:
-            prompt = f"""Pick ONE brand-new everyday Physics, Chemistry, Math, or Space Science mystery (NCERT Class 9-12 / JEE / NEET) that is COMPLETELY DIFFERENT from all already-covered topics.
+            prompt = f"""Pick ONE brand-new NCERT Class 9-12 / JEE / NEET high-interest Science or Maths topic — prioritize Einstein's laws (Relativity, E=mc2, Photoelectric effect), Atomic Structure, Key Physics Laws, Important Scientific Phenomena, or Trigonometric Formulas & Identities — that is COMPLETELY DIFFERENT from all already-covered topics.
 ALREADY COVERED (DO NOT REPEAT): {avoid}
 
 Return ONLY valid JSON (~95-115 words total across 4 beats, 100% scientifically accurate real constants & formula):
@@ -447,11 +466,89 @@ def _pick_beat_cutpoints(beats: list[dict], tot_dur: float, gaps: list[tuple[flo
     return cuts
 
 
-def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_lookup: bool = False, slot_idx: int = 0) -> dict:
+def _synthesize_tts_track(
+    client: genai.Client,
+    cfg: dict,
+    ch_key: str,
+    tts_script: str,
+    full_raw: Path,
+    ffmpeg: str,
+    slot_idx: int = 0,
+    label: str = "4 beats",
+) -> str:
+    """Synthesize a clean Devanagari Hindi speech track with Gemini TTS rotation + Edge fallback."""
+    if full_raw.exists() and full_raw.stat().st_size >= 16_000:
+        return "cached"
+    models = list(cfg["tts_models"])
+    rot = slot_idx % len(models)
+    rotated_models = models[rot:] + models[:rot]
+
+    pcm = None
+    last_err = None
+    tts_engine = "cached"
+    for mdl in rotated_models:
+        for attempt in range(2):
+            try:
+                print(f"  [{ch_key}] Single-call TTS (Devanagari Hindi, {label}) via {mdl} ({cfg['voice']})...")
+                resp = client.models.generate_content(
+                    model=mdl,
+                    contents=tts_script,
+                    config=types.GenerateContentConfig(
+                        response_modalities=["AUDIO"],
+                        speech_config=types.SpeechConfig(
+                            voice_config=types.VoiceConfig(
+                                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=cfg["voice"])
+                            )
+                        ),
+                    ),
+                )
+                chunks = [
+                    part.inline_data.data
+                    for part in resp.parts
+                    if getattr(part, "inline_data", None) and part.inline_data.data
+                ]
+                if chunks:
+                    pcm = b"".join(chunks)
+                    tts_engine = mdl
+                    break
+            except Exception as e:
+                last_err = e
+                err_s = str(e)
+                m_delay = re.search(r"retryDelay.*?'(\d+)s'", err_s) or re.search(r"retry in (\d+(?:\.\d+)?)s", err_s, re.I)
+                delay_s = float(m_delay.group(1)) if m_delay else 9999.0
+                is_daily = "PerDay" in err_s or delay_s > 90.0
+                if "404" in err_s or (("429" in err_s or "RESOURCE_EXHAUSTED" in err_s) and is_daily):
+                    break
+                if ("429" in err_s or "RESOURCE_EXHAUSTED" in err_s) and delay_s <= 65.0 and attempt == 0:
+                    wait_s = min(65.0, delay_s + 2.0)
+                    print(f"  [{ch_key}] RPM cooldown ({wait_s:.0f}s) on {mdl}, waiting cleanly...")
+                    time.sleep(wait_s)
+                    continue
+                time.sleep(2.5)
+        if pcm:
+            break
+
+    if pcm:
+        _save_pcm_wav(pcm, full_raw)
+        return tts_engine
+
+    print(f"  [{ch_key}] All Gemini TTS models exhausted ({str(last_err)[:90]}) -> Devanagari Edge neural fallback")
+    _edge_tts_fallback(tts_script, full_raw, ffmpeg, ch_key)
+    return f"edge:{'Madhur' if ch_key in ('ch1_t4g','ch2_tools4genz','ch5_dharma') else 'Swara'}"
+
+
+def generate_channel_package(
+    ch_key: str,
+    state: dict,
+    run_tag: str,
+    skip_yt_lookup: bool = False,
+    slot_idx: int = 0,
+    linked_long: dict | None = None,
+) -> dict:
     """Plan script (Gemini Flash/Gemma) + synthesize 1 consistent human Gemini TTS track, then split cleanly by pause."""
     cfg = CHANNELS[ch_key]
     ffmpeg = get_ffmpeg()
-    client = genai.Client(api_key=get_gemini_api_key(), http_options={"api_version": "v1beta"})
+    client = genai.Client(api_key=get_gemini_api_key(), http_options={"api_version": "v1beta", "timeout": 60000})
 
     ch_out = OUTPUT_DIR / run_tag / ch_key
     audio_dir = ch_out / "audio"
@@ -466,7 +563,17 @@ def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_loo
 
     recent = [] if skip_yt_lookup else fetch_recent_yt_titles(ch_key)
     prompt, extra = _build_prompt(ch_key, state, recent)
+    if linked_long and linked_long.get("title"):
+        prompt += (
+            f"\n\nCOMPANION SHORT MODE: Tie this punchy Short directly as a viral teaser/key insight from our just-published full deep-dive lesson: "
+            f"'{linked_long['title']}'. End the final beat by telling viewers the full chapter link is in the description!"
+        )
     plan = _call_llm_json(client, prompt)
+    if linked_long and linked_long.get("video_id"):
+        vid = linked_long["video_id"]
+        watch_line = f"Watch Full Deep-Dive Lesson: https://youtube.com/watch?v={vid}\n\n"
+        plan["yt_description"] = watch_line + plan["yt_description"]
+        plan["linked_long_video_id"] = vid
     plan["yt_description"] = _sanitize_desc(plan["yt_description"])
     plan["yt_title"] = plan["yt_title"][:98]
 
@@ -477,64 +584,7 @@ def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_loo
     tts_script = _to_devanagari_for_tts(client, lex_script, strict_zero_latin=strict_hindi)
     full_raw = audio_dir / "full_raw.wav"
     full_clean = audio_dir / "full_clean.wav"
-    tts_engine = "cached"
-
-    # Rotate model order across daily slots so 15 videos/day balance evenly (~3-4 calls/model/day out of 10/day!)
-    models = list(cfg["tts_models"])
-    rot = slot_idx % len(models)
-    rotated_models = models[rot:] + models[:rot]
-
-    if not full_raw.exists() or full_raw.stat().st_size < 16_000:
-        pcm = None
-        last_err = None
-        for mdl in rotated_models:
-            for attempt in range(2):
-                try:
-                    print(f"  [{ch_key}] Single-call TTS (Devanagari Hindi, 4 beats) via {mdl} ({cfg['voice']})...")
-                    resp = client.models.generate_content(
-                        model=mdl,
-                        contents=tts_script,
-                        config=types.GenerateContentConfig(
-                            response_modalities=["AUDIO"],
-                            speech_config=types.SpeechConfig(
-                                voice_config=types.VoiceConfig(
-                                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=cfg["voice"])
-                                )
-                            ),
-                        ),
-                    )
-                    chunks = [
-                        part.inline_data.data
-                        for part in resp.parts
-                        if getattr(part, "inline_data", None) and part.inline_data.data
-                    ]
-                    if chunks:
-                        pcm = b"".join(chunks)
-                        tts_engine = mdl
-                        break
-                except Exception as e:
-                    last_err = e
-                    err_s = str(e)
-                    m_delay = re.search(r"retryDelay.*?'(\d+)s'", err_s) or re.search(r"retry in (\d+(?:\.\d+)?)s", err_s, re.I)
-                    delay_s = float(m_delay.group(1)) if m_delay else 9999.0
-                    is_daily = "PerDay" in err_s or delay_s > 90.0
-                    if "404" in err_s or (("429" in err_s or "RESOURCE_EXHAUSTED" in err_s) and is_daily):
-                        break
-                    if ("429" in err_s or "RESOURCE_EXHAUSTED" in err_s) and delay_s <= 65.0 and attempt == 0:
-                        wait_s = min(65.0, delay_s + 2.0)
-                        print(f"  [{ch_key}] RPM cooldown ({wait_s:.0f}s) on {mdl}, waiting cleanly...")
-                        time.sleep(wait_s)
-                        continue
-                    time.sleep(2.5)
-            if pcm:
-                break
-
-        if pcm:
-            _save_pcm_wav(pcm, full_raw)
-        else:
-            print(f"  [{ch_key}] All Gemini TTS models exhausted ({str(last_err)[:90]}) -> Devanagari Edge neural fallback")
-            _edge_tts_fallback(tts_script, full_raw, ffmpeg, ch_key)
-            tts_engine = f"edge:{'Madhur' if ch_key in ('ch1_t4g','ch2_tools4genz','ch5_dharma') else 'Swara'}"
+    tts_engine = _synthesize_tts_track(client, cfg, ch_key, tts_script, full_raw, ffmpeg, slot_idx=slot_idx, label="4 beats")
 
     raw_dur = _probe_dur(ffmpeg, full_raw)
     tempo = 1.0 if tts_engine.startswith("edge:") else float(cfg["atempo"])
@@ -581,3 +631,164 @@ def generate_channel_package(ch_key: str, state: dict, run_tag: str, skip_yt_loo
     pkg_file.write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"[{ch_key}] PACKAGE READY ({tts_engine}): {plan['topic_short']} ({tot_dur:.2f}s)")
     return plan
+
+
+def extend_channel_curriculum(ch_key: str, previous_titles: list[str]) -> list[dict]:
+    """Generate 15 fresh progressive curriculum lessons via Gemini when previous batch finishes."""
+    client = genai.Client(api_key=get_gemini_api_key(), http_options={"api_version": "v1beta", "timeout": 60000})
+    prev_txt = "\n".join(f"- {t}" for t in previous_titles[-60:])
+    if ch_key == "ch3_edu":
+        domain = (
+            "NCERT Class 9-12 Complete Chapter-by-Chapter Science & Mathematics mastery series "
+            "(Einstein's Laws, Atomic Structure, Physics Important Laws, Optics, Mechanics, Electromagnetism, "
+            "Trigonometry Formulas & Identities, Calculus, Chemistry & Biology NCERT chapters) for Indian students in Hinglish"
+        )
+    else:
+        domain = (
+            "Modern Tech Education & AI Developer Engineering mastery series "
+            "(LLMs, AI Agents, MCP, Coding Tools, System Design, Cloud, DevOps, Databases, Security) in Hinglish"
+        )
+
+    prompt = f"""Design the NEXT 15 progressive curriculum lessons for: {domain}.
+PREVIOUSLY COVERED LESSONS (DO NOT REPEAT OR OVERLAP):
+{prev_txt}
+
+Return ONLY valid JSON:
+{{
+  "lessons": [
+    {{"chapter": "Module / NCERT Chapter", "part": "Lesson/Part N", "title": "Clear engaging lesson title"}}
+  ]
+}}"""
+    data = _call_raw_llm_json(client, prompt)
+    out = []
+    for item in (data.get("lessons") or [])[:15]:
+        if item.get("title"):
+            out.append({
+                "chapter": str(item.get("chapter") or "Series")[:42],
+                "part": str(item.get("part") or "Part")[:24],
+                "title": str(item["title"]).strip()[:110],
+                "status": "pending",
+                "youtube_id": None,
+                "short_id": None,
+            })
+    return out
+
+
+def generate_long_form_package(ch_key: str, lesson: dict, run_tag: str, slot_idx: int = 0) -> dict:
+    """Plan & synthesize a 7-slide 16:9 Hinglish deep-dive explainer lesson + Devanagari TTS track."""
+    cfg = CHANNELS[ch_key]
+    ffmpeg = get_ffmpeg()
+    client = genai.Client(api_key=get_gemini_api_key(), http_options={"api_version": "v1beta", "timeout": 60000})
+
+    ch_out = OUTPUT_DIR / run_tag / ch_key / "long"
+    audio_dir = ch_out / "audio"
+    audio_dir.mkdir(parents=True, exist_ok=True)
+    pkg_file = ch_out / "long_package.json"
+
+    if pkg_file.exists():
+        existing = json.loads(pkg_file.read_text(encoding="utf-8"))
+        if all(Path(s["wav"]).exists() for s in existing.get("slides", [])):
+            print(f"[{ch_key}:LONG] CACHED lesson -> {existing['total_speech']}s")
+            return existing
+
+    style_note = (
+        "NCERT Class 9-12 / JEE / NEET complete clear explanation with exact Physics/Math formulas, real numerical examples, & student exam intuition."
+        if ch_key == "ch3_edu"
+        else "Practical Modern Tech & AI Developer deep-dive with real system architecture, developer workflows, & code/CLI concepts."
+    )
+    prompt = f"""Create a structured 7-slide YouTube 16:9 Long-Form Hinglish lesson on:
+CHAPTER: {lesson.get('chapter', '')} | {lesson.get('part', '')}
+TOPIC: {lesson['title']}
+STYLE: {style_note}
+
+Return ONLY valid JSON:
+{{
+  "topic_short": "5 word lesson summary",
+  "yt_title": "High-CTR descriptive Hinglish YouTube lesson title (under 90 chars, NO #Shorts tag)",
+  "yt_description": "Structured Hinglish lesson summary with timestamps overview + core formulas/takeaways + subscribe {cfg['handle']} CTA (NO < or >)",
+  "yt_tags": ["{cfg['name']}", "Education", "Hindi", "FullCourse"],
+  "thumb_kicker": "MAX 24 CHARS BADGE",
+  "thumb_headline": "PUNCHY 4-6 WORD THUMBNAIL TITLE",
+  "slides": [
+    {{
+      "id": "s1",
+      "kicker": "INTRO & HOOK",
+      "title": "Slide headline <= 48 chars",
+      "bullets": ["Point 1 <= 72 chars", "Point 2 <= 72 chars", "Point 3 <= 72 chars"],
+      "formula_box": "Optional key formula using plain Unicode symbols like ν, θ, π, Δ, √, ² (NO raw LaTeX backslashes) or CLI snippet",
+      "spoken": "42-55 words clear energetic Hinglish narration explaining this slide naturally",
+      "scene_prompt": "Vivid English horizontal 16:9 background artwork prompt (NO text/letters)"
+    }}
+  ]
+}}
+CRITICAL: Output EXACTLY 7 slides (s1 Intro -> s2..s6 Deep Concept Breakdown with formulas & examples -> s7 Recap & Subscribe CTA). Total spoken words across 7 slides ~300-360 words (~2.2 to 3.0 minutes)."""
+
+    data = _call_raw_llm_json(client, prompt)
+    slides = data.get("slides") or []
+    assert len(slides) >= 5, f"Long lesson needs at least 5 slides, got {len(slides)}"
+    slides = slides[:7]
+    for idx, sl in enumerate(slides, 1):
+        sl["id"] = sl.get("id") or f"s{idx}"
+        sl["kicker"] = str(sl.get("kicker") or f"SLIDE {idx}")[:38]
+        sl["title"] = str(sl.get("title") or lesson["title"])[:64]
+        sl["bullets"] = [str(b).strip()[:95] for b in (sl.get("bullets") or [])[:4] if str(b).strip()]
+        fb = str(sl.get("formula_box") or "")
+        for _tex, _uni in (("\\nu", "ν"), ("\\theta", "θ"), ("\\pi", "π"), ("\\lambda", "λ"), ("\\Delta", "Δ"), ("\\alpha", "α"), ("\\beta", "β"), ("\\omega", "ω"), ("\\sigma", "σ"), ("\\times", "×")):
+            fb = fb.replace(_tex, _uni)
+        sl["formula_box"] = fb[:90]
+        sl["spoken"] = str(sl.get("spoken") or sl["title"]).strip()
+        sl["scene_prompt"] = str(sl.get("scene_prompt") or f"{sl['title']}, educational illustration, no text")[:220]
+
+    data["slides"] = slides
+    data["yt_description"] = _sanitize_desc(data.get("yt_description") or lesson["title"])
+    data["yt_title"] = str(data.get("yt_title") or lesson["title"])[:98]
+    data["lesson"] = lesson
+
+    # Synthesize narration in 2 clean halves (~150-180 words each) so Gemini TTS produces ultra-clear audio without truncation
+    mid = len(slides) // 2
+    halves = [slides[:mid], slides[mid:]]
+    slide_wavs: list[Path] = []
+    engines: list[str] = []
+    tot_dur = 0.0
+
+    for h_idx, sub_slides in enumerate(halves):
+        raw_txt = "\n\n".join(s["spoken"].rstrip(".।") + "." for s in sub_slides)
+        lex_txt = apply_pronunciation_lexicon(raw_txt)
+        tts_txt = _to_devanagari_for_tts(client, lex_txt, strict_zero_latin=False)
+        h_raw = audio_dir / f"half_{h_idx+1}_raw.wav"
+        h_clean = audio_dir / f"half_{h_idx+1}_clean.wav"
+        eng = _synthesize_tts_track(client, cfg, ch_key, tts_txt, h_raw, ffmpeg, slot_idx=slot_idx + h_idx, label=f"long-part-{h_idx+1}")
+        engines.append(eng)
+        tempo = 1.0 if eng.startswith("edge:") else float(cfg["atempo"])
+        subprocess.run([
+            ffmpeg, "-y", "-i", str(h_raw),
+            "-af", (
+                "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-42dB,"
+                "areverse,silenceremove=start_periods=1:start_silence=0.04:start_threshold=-42dB,areverse,"
+                f"atempo={tempo},apad=pad_dur=0.25,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=44100"
+            ),
+            "-ac", "2", "-c:a", "pcm_s16le", str(h_clean),
+        ], check=True, capture_output=True)
+
+        h_dur = round(_probe_dur(ffmpeg, h_clean), 3)
+        gaps = _detect_silence_gaps(ffmpeg, h_clean)
+        cuts = _pick_beat_cutpoints(sub_slides, h_dur, gaps)
+        for j, sl in enumerate(sub_slides):
+            s_wav = audio_dir / f"{sl['id']}.wav"
+            subprocess.run(
+                [ffmpeg, "-y", "-i", str(h_clean), "-ss", f"{cuts[j]:.3f}", "-to", f"{cuts[j+1]:.3f}", "-c:a", "pcm_s16le", str(s_wav)],
+                check=True,
+                capture_output=True,
+            )
+            d = round(_probe_dur(ffmpeg, s_wav), 3)
+            sl["wav"] = str(s_wav)
+            sl["duration"] = d
+            slide_wavs.append(s_wav)
+            tot_dur += d
+
+    data["ch_key"] = ch_key
+    data["total_speech"] = round(tot_dur, 3)
+    data["tts_engine"] = ",".join(dict.fromkeys(engines))
+    pkg_file.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"[{ch_key}:LONG] PACKAGE READY ({data['tts_engine']}): {data['topic_short']} ({data['total_speech']:.2f}s)")
+    return data

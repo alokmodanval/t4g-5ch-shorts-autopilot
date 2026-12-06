@@ -16,6 +16,44 @@ from config import CHANNELS, STATE_DIR, resolve_token_path
 
 STATE_FILE = STATE_DIR / "series_state.json"
 RIGVEDA_BANK_FILE = STATE_DIR / "rigveda_bank.json"
+CURRICULUM_FILE = STATE_DIR / "curriculum_plans.json"
+
+DEFAULT_CURRICULUMS = {
+    "ch2_tools4genz": [
+        {"chapter": "Module 1", "part": "Lesson 1", "title": "AI vs Machine Learning vs Deep Learning vs GenAI (Zero Se Hero)", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "Module 1", "part": "Lesson 2", "title": "LLMs Kaise Kaam Karte Hain — Tokens, Context Window & Embeddings", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "Module 2", "part": "Lesson 3", "title": "Prompt Engineering Pro Guide — System Prompts, Few-Shot & CoT", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "Module 2", "part": "Lesson 4", "title": "RAG (Retrieval-Augmented Generation) & Vector Databases Full Architecture", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "Module 3", "part": "Lesson 5", "title": "AI Agents & Tool Calling — ReAct Loop Kaise Khud Kaam Karta Hai", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "Module 3", "part": "Lesson 6", "title": "MCP (Model Context Protocol) — AI Models Ko Tools Se Kaise Jodein", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "Module 4", "part": "Lesson 7", "title": "Autonomous Coding Agents Under The Hood — Sandboxes, Diffs & Tests", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "Module 4", "part": "Lesson 8", "title": "API System Design — REST vs GraphQL vs WebSockets Real Examples", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "Module 5", "part": "Lesson 9", "title": "Git, GitHub Actions & Zero-Server CI/CD Automation Masterclass", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "Module 5", "part": "Lesson 10", "title": "Docker & Containers — Mere Laptop Pe Chalta Hai Problem Khatam", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "Module 6", "part": "Lesson 11", "title": "Fine-Tuning vs LoRA vs PEFT — Kam Budget Me Custom AI Model", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "Module 6", "part": "Lesson 12", "title": "Multi-Agent Workflows & LangGraph Orchestration Architecture", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "Module 7", "part": "Lesson 13", "title": "Local LLMs (Ollama, llama.cpp & Quantization) Free Apne PC Par", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "Module 7", "part": "Lesson 14", "title": "Serverless Edge Architecture — Cloudflare Workers, KV & Queues", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "Module 8", "part": "Lesson 15", "title": "Developer Security — OAuth 2.0, JWT, Secrets & Prompt Injection Defense", "status": "pending", "youtube_id": None, "short_id": None},
+    ],
+    "ch3_edu": [
+        {"chapter": "NCERT Physics Ch 1", "part": "Part 1", "title": "Einstein Ke Saare Niyam — E=mc2, Relativity & Photoelectric Effect", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "NCERT Class 9 & 11", "part": "Part 2", "title": "Atoms & Structure of Atom — Proton, Neutron, Electron, Bohr & Orbitals", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "NCERT Class 10 & 11 Maths", "part": "Part 3", "title": "Trigonometric Formulas & Identities Master Guide (sin, cos, tan Shortcuts)", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "NCERT Physics Ch 2", "part": "Part 4", "title": "Newton Ke Teeno Niyam (Inertia, F=ma, Action-Reaction) Complete Guide", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "NCERT Physics Ch 3", "part": "Part 5", "title": "Gravitation, Kepler Laws, Escape Velocity (11.2 km/s) & Black Holes", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "NCERT Physics Ch 4", "part": "Part 6", "title": "Thermodynamics Ke Niyam (0th, 1st, 2nd), Entropy & Carnot Engine", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "NCERT Physics Ch 5", "part": "Part 7", "title": "Light & Optics — Reflection, Refraction, Lenses & Total Internal Reflection", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "NCERT Physics Ch 6", "part": "Part 8", "title": "Electricity & Magnetism — Ohm Law (V=IR), Kirchhoff & Faraday Induction", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "NCERT Chemistry Ch 1", "part": "Part 9", "title": "Modern Periodic Table Trends & Chemical Bonding (Ionic vs Covalent)", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "NCERT Physics Ch 7", "part": "Part 10", "title": "Waves, Sound Frequency, Resonance & Doppler Effect in Real Life", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "NCERT Physics Ch 8", "part": "Part 11", "title": "Nuclear Fission vs Fusion — Atomic Power & Sun Energy Secret", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "NCERT Class 11 & 12 Maths", "part": "Part 12", "title": "Calculus Intuition — Derivatives & Integrals Asaan Physics Examples", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "NCERT Biology Ch 1", "part": "Part 13", "title": "Cell, Mitochondria, DNA Replication & Genetics Complete Chapter", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "NCERT Chemistry Ch 2", "part": "Part 14", "title": "pH Scale, Acids, Bases, Redox Reactions & Daily Life Chemistry", "status": "pending", "youtube_id": None, "short_id": None},
+        {"chapter": "NCERT Physics Ch 9", "part": "Part 15", "title": "Semiconductors, PN Junction Diode, Transistors & Logic Gates", "status": "pending", "youtube_id": None, "short_id": None},
+    ],
+}
 
 EDU_CURATED_TOPICS = [
     {
@@ -265,15 +303,82 @@ def fetch_openverse_image(query: str, dest_path: Path, used_urls: set[str] | Non
     return None, None
 
 
-def fetch_stock_photo(query: str, dest_path: Path, used_urls: set[str] | None = None) -> tuple[Path | None, str | None]:
-    """Optional free portrait stock B-roll photo via Pexels / Pixabay when API keys are configured."""
+def load_curriculum_plans() -> dict:
+    """Load per-channel multi-chapter curriculum plans (auto-initializing starter syllabi)."""
+    if CURRICULUM_FILE.exists():
+        try:
+            data = json.loads(CURRICULUM_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                changed = False
+                for k, v in DEFAULT_CURRICULUMS.items():
+                    if not data.get(k):
+                        data[k] = [dict(x) for x in v]
+                        changed = True
+                if changed:
+                    save_curriculum_plans(data)
+                return data
+        except Exception:
+            pass
+    data = {k: [dict(x) for x in v] for k, v in DEFAULT_CURRICULUMS.items()}
+    save_curriculum_plans(data)
+    return data
+
+
+def save_curriculum_plans(plans: dict) -> None:
+    CURRICULUM_FILE.write_text(json.dumps(plans, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def get_next_curriculum_lesson(ch_key: str, extend_fn=None) -> dict | None:
+    """Return next pending lesson for channel; auto-extend via extend_fn(ch_key, previous_titles) if exhausted."""
+    plans = load_curriculum_plans()
+    lessons = plans.setdefault(ch_key, [])
+    for item in lessons:
+        if item.get("status") == "pending":
+            return dict(item)
+    if extend_fn is not None:
+        prev_titles = [x.get("title", "") for x in lessons if x.get("title")]
+        new_items = extend_fn(ch_key, prev_titles)
+        if new_items:
+            lessons.extend(new_items)
+            save_curriculum_plans(plans)
+            return dict(new_items[0])
+    return None
+
+
+def mark_curriculum_lesson_done(ch_key: str, lesson_title: str, video_id: str | None = None, is_long: bool = False) -> None:
+    plans = load_curriculum_plans()
+    lessons = plans.get(ch_key) or []
+    target = (lesson_title or "").strip().lower()
+    for item in lessons:
+        if (item.get("title") or "").strip().lower() == target:
+            if is_long:
+                item["youtube_id"] = video_id
+                item["status"] = "complete"
+            else:
+                if item.get("youtube_id"):
+                    item["short_id"] = video_id
+                else:
+                    item["short_id"] = video_id
+            save_curriculum_plans(plans)
+            return
+
+
+def fetch_stock_photo(
+    query: str,
+    dest_path: Path,
+    used_urls: set[str] | None = None,
+    orientation: str = "portrait",
+) -> tuple[Path | None, str | None]:
+    """Optional free stock B-roll photo via Pexels / Pixabay when API keys are configured."""
     used = used_urls if used_urls is not None else set()
+    px_orient = "landscape" if orientation == "landscape" else "portrait"
+    pb_orient = "horizontal" if orientation == "landscape" else "vertical"
     pexels_key = os.environ.get("PEXELS_API_KEY", "").strip()
     if pexels_key:
         try:
             q = urllib.parse.quote(query)
             req = urllib.request.Request(
-                f"https://api.pexels.com/v1/search?query={q}&orientation=portrait&per_page=8",
+                f"https://api.pexels.com/v1/search?query={q}&orientation={px_orient}&per_page=8",
                 headers={"Authorization": pexels_key, "User-Agent": "T4G-Autopilot/1.0"},
             )
             with urllib.request.urlopen(req, timeout=10.0) as r:
@@ -292,7 +397,7 @@ def fetch_stock_photo(query: str, dest_path: Path, used_urls: set[str] | None = 
         try:
             q = urllib.parse.quote(query)
             data = _fetch_json(
-                f"https://pixabay.com/api/?key={urllib.parse.quote(pixabay_key)}&q={q}&image_type=photo&orientation=vertical&safesearch=true&per_page=8",
+                f"https://pixabay.com/api/?key={urllib.parse.quote(pixabay_key)}&q={q}&image_type=photo&orientation={pb_orient}&safesearch=true&per_page=8",
                 timeout=10.0,
             )
             for hit in data.get("hits") or []:

@@ -6,9 +6,19 @@ import time
 from datetime import datetime, timedelta, timezone
 
 from config import BASE_DIR, CHANNELS
-from fetch_sources import check_internet, load_state, save_state
-from generate_content import generate_channel_package
-from render_video import render_channel_video
+from fetch_sources import (
+    check_internet,
+    get_next_curriculum_lesson,
+    load_state,
+    mark_curriculum_lesson_done,
+    save_state,
+)
+from generate_content import (
+    extend_channel_curriculum,
+    generate_channel_package,
+    generate_long_form_package,
+)
+from render_video import render_channel_video, render_long_video
 from upload_and_notify import (
     append_history,
     compute_slot_publish_utc,
@@ -79,6 +89,12 @@ def main():
     )
     parser.add_argument("--wait-net-mins", type=int, default=0, help="Wait up to N minutes for internet before queueing offline")
     parser.add_argument("--force-today", action="store_true", help="Run even if channel already succeeded in this slot today (IST)")
+    parser.add_argument(
+        "--include-long",
+        choices=["auto", "always", "never"],
+        default="auto",
+        help="Produce 16:9 long-form lesson + linked Short on Tools4genz & T4G Education",
+    )
     args = parser.parse_args()
 
     online = wait_for_internet(args.wait_net_mins)
@@ -120,9 +136,81 @@ def main():
             })
             continue
         print(f"\n=== Processing {ch_key} ({CHANNELS[ch_key]['name']}) [slot={args.publish_mode}] ===")
+        cfg = CHANNELS[ch_key]
+        used_urls = set(state.get("used_visual_urls", []))
+        long_dates = state.setdefault("last_long_date_ist", {})
+        want_long = False
+        if cfg.get("long_form_enabled") and args.include_long != "never":
+            if args.include_long == "always":
+                want_long = True
+            elif args.publish_mode in ("morning_7am", "immediate") and (args.dry_run or long_dates.get(ch_key) != today_ist):
+                want_long = True
+
+        linked_long = None
+        if want_long:
+            try:
+                lesson = get_next_curriculum_lesson(ch_key, extend_fn=extend_channel_curriculum)
+                if lesson:
+                    print(f"  [{ch_key}:LONG] Starting curriculum lesson -> {lesson['chapter']} | {lesson['title']}")
+                    long_plan = generate_long_form_package(ch_key, lesson, run_tag, slot_idx=slot_idx)
+                    long_rendered = render_long_video(long_plan, run_tag, used_urls=used_urls)
+                    if long_rendered.get("new_visual_urls"):
+                        hist_urls = state.get("used_visual_urls", []) + long_rendered["new_visual_urls"]
+                        state["used_visual_urls"] = hist_urls[-250:]
+                        used_urls.update(long_rendered["new_visual_urls"])
+                        save_state(state)
+                    long_job = {
+                        "ch_key": ch_key,
+                        "is_long": True,
+                        "mp4": long_rendered["mp4"],
+                        "duration": long_rendered["duration"],
+                        "qc_frames": long_rendered["qc_frames"],
+                        "thumbnail": long_rendered.get("thumbnail", ""),
+                        "plan": long_plan,
+                        "publish_mode": args.publish_mode,
+                        "publish_at": target_pub,
+                    }
+                    try:
+                        long_res = upload_one_job(long_job, dry_run=args.dry_run)
+                        items.append(long_res)
+                        long_vid = long_res.get("video_id") or ("DRY_RUN_LONG_ID" if args.dry_run else None)
+                        linked_long = {"video_id": long_vid, "title": lesson["title"]}
+                        if not args.dry_run and long_res.get("video_id"):
+                            long_dates[ch_key] = today_ist
+                            mark_curriculum_lesson_done(ch_key, lesson["title"], video_id=long_res["video_id"], is_long=True)
+                            save_state(state)
+                    except Exception as lue:
+                        print(f"  [{ch_key}:LONG QUEUED FOR RETRY]: {lue}")
+                        enqueue_pending(long_job)
+                        items.append({
+                            "ch_key": ch_key,
+                            "channel": cfg["name"],
+                            "format": "long_16x9",
+                            "status": "queued_offline",
+                            "title": long_plan.get("yt_title", lesson["title"]),
+                            "duration": long_rendered["duration"],
+                            "mp4": long_rendered["mp4"],
+                            "error": str(lue),
+                        })
+            except Exception as le:
+                print(f"  [{ch_key}:LONG ERROR - continuing Short]: {le}")
+                items.append({
+                    "ch_key": ch_key,
+                    "channel": cfg["name"],
+                    "format": "long_16x9",
+                    "status": "failed",
+                    "error": str(le),
+                })
+
         try:
-            used_urls = set(state.get("used_visual_urls", []))
-            plan = generate_channel_package(ch_key, state, run_tag, skip_yt_lookup=(not online), slot_idx=slot_idx)
+            plan = generate_channel_package(
+                ch_key,
+                state,
+                run_tag,
+                skip_yt_lookup=(not online),
+                slot_idx=slot_idx,
+                linked_long=linked_long,
+            )
             rendered = render_channel_video(plan, run_tag, used_urls=used_urls)
             if rendered.get("new_visual_urls"):
                 hist_urls = state.get("used_visual_urls", []) + rendered["new_visual_urls"]
@@ -130,9 +218,11 @@ def main():
                 save_state(state)
             job = {
                 "ch_key": ch_key,
+                "is_long": False,
                 "mp4": rendered["mp4"],
                 "duration": rendered["duration"],
                 "qc_frames": rendered["qc_frames"],
+                "thumbnail": rendered.get("thumbnail", ""),
                 "plan": plan,
                 "publish_mode": args.publish_mode,
                 "publish_at": target_pub,
@@ -150,6 +240,8 @@ def main():
                     rec = state.setdefault("recent_topics", {}).setdefault(ch_key, [])
                     rec.insert(0, plan.get("topic_short", ""))
                     state["recent_topics"][ch_key] = rec[:60]
+                    if linked_long and res.get("video_id"):
+                        mark_curriculum_lesson_done(ch_key, linked_long["title"], video_id=res["video_id"], is_long=False)
                     if ch_key == "ch5_dharma":
                         day_done = int(state.get("next_dharma_day", 5))
                         state.setdefault("completed_days", []).append(day_done)
