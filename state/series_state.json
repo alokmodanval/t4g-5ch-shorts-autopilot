@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 15,
+  "next_dharma_day": 16,
   "completed_days": [
     1,
     2,
@@ -14,12 +14,14 @@
     11,
     12,
     13,
-    14
+    14,
+    15
   ],
-  "edu_topic_index": 9,
-  "sheru_topic_index": 10,
+  "edu_topic_index": 10,
+  "sheru_topic_index": 11,
   "recent_topics": {
     "ch1_t4g": [
+      "Amazon AI Agent Office Suite",
       "Nvidia SEC Filing Bosses Probe",
       "Nvidia boss congressional testimony mess",
       "YouTube blocks AI tracks payouts",
@@ -34,6 +36,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "Autonomous Coding Agent Decision Audit",
       "AGENTS.md Context Rot Prevention",
       "NestJS AsyncLocalStorage AI Requests",
       "WebMCP Descriptions Tool Evaluation",
@@ -48,6 +51,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Thermal Conductivity Metal vs Wood",
       "Cloud Formation Latent Heat",
       "Microwave Oven Water Heating Physics",
       "Why Boiling Point Drops On Mountains",
@@ -64,6 +68,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Cheeku Tota Aur Mitti Ke Kisan",
       "Rocky Robot Aur Sapno Ki Ghadi",
       "Tara Aur Meethe Taaron Ka Raaz",
       "Chhote Sheru Aur Sangeetmay Gufa",
@@ -80,6 +85,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 15 Rigveda 1.2.6",
       "Day 14 Rigveda 1.2.5",
       "Day 13 Rigveda 1.2.4",
       "Day 12 Rigveda 1.2.3",
@@ -158,6 +164,30 @@
       "ch3_edu": "16:53 IST",
       "ch4_sheru": "16:55 IST",
       "ch5_dharma": "16:57 IST"
+    },
+    "2026-12-06:immediate": {
+      "ch1_t4g": "22:56 IST",
+      "ch2_tools4genz": "23:02 IST",
+      "ch3_edu": "23:06 IST",
+      "ch4_sheru": "23:10 IST",
+      "ch5_dharma": "23:30 IST"
     }
-  }
+  },
+  "used_visual_urls": [
+    "https://live.staticflickr.com/65535/54126457221_a97bd3302d_b.jpg",
+    "https://live.staticflickr.com/65535/54427608268_b2cd45e5ea_b.jpg",
+    "https://live.staticflickr.com/6119/6225481306_ea48b656bd_b.jpg",
+    "https://live.staticflickr.com/2888/13334080323_641e55ab35_b.jpg",
+    "https://live.staticflickr.com/2900/14790282793_5c44059684_b.jpg",
+    "https://live.staticflickr.com/65535/49467767318_c407bfe2ea_b.jpg",
+    "https://live.staticflickr.com/4143/4894961619_2856fc90c1_b.jpg",
+    "https://live.staticflickr.com/8485/8229648347_3cd9edafd9_b.jpg",
+    "https://live.staticflickr.com/3012/2942945071_07fbd52cc2_b.jpg",
+    "https://live.staticflickr.com/5222/5677798407_0952e134b8_b.jpg",
+    "https://live.staticflickr.com/4119/4918447397_c016ffc105_b.jpg",
+    "https://live.staticflickr.com/5135/5493553614_606f454638_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/c/c9/Closeup_Capture_Of_Jumping_Spider.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://live.staticflickr.com/7393/11457399354_1f31b1673e_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/7/7b/Sharda_Peeth_3.jpg"
+  ]
 }
