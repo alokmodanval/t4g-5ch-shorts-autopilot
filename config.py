@@ -137,7 +137,7 @@ CHANNELS = {
         "token_file": "token_therichestmansheru.json",
         "fallback_token": r"C:\Users\alok\.gemini\antigravity\scratch\SheruBhai_Viral\token_sherubhai.json",
         "category_id": "1",
-        "made_for_kids": True,
+        "made_for_kids": False,
         "voice": "Leda",
         "atempo": 1.02,
         "tts_models": ["gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-lite-tts"],
@@ -148,7 +148,7 @@ CHANNELS = {
         "secondary": "#34D399",
         "brand_pill": "T4G KIDS",
         "pill_bg": "linear-gradient(135deg,#F59E0B,#EF4444)",
-        "niche": "Warm Kids Stories & Adventures starring Chhote Sheru, Tara, Rocky Robot & Friends (Hindi)",
+        "niche": "Engaging Family, Youth & Kids Hindi Stories (Adventure, Sci-Fi, Fables & Deeper Morals - For All Ages)",
     },
     "ch5_dharma": {
         "name": "T4G Dharma",

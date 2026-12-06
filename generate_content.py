@@ -268,11 +268,11 @@ Return ONLY valid JSON (~95-115 words total across 4 beats, 100% scientifically 
             )
             topic_val = "Unique 6 word story title"
         extra["sheru_theme"] = topic_val
-        prompt = f"""Write a sweet, imaginative Hindi/Hinglish kids story Short for 'T4G Kids' universe, starring multiple memorable characters (not always the same hero) across varied kid-friendly genres!
+        prompt = f"""Write an engaging, crisp Hindi/Hinglish storytelling Short for 'T4G Kids' universe — appealing to ALL AGES (kids, teens & family viewers; richer clever twists, suspense & meaningful life lessons welcome, NOT overly childish/babyish), starring multiple memorable characters!
 {theme_block}
 AVOID PREVIOUS STORIES (DO NOT REPEAT): {avoid}
 
-Return ONLY valid JSON (~95-115 words total across 4 beats, 22-30 words per beat, child-friendly warm Hindi):
+Return ONLY valid JSON (~95-115 words total across 4 beats, 22-30 words per beat, gripping natural Hindi):
 {{
   "topic_short": "{topic_val}",
   "hud_tag": "T4G KIDS STORY",
