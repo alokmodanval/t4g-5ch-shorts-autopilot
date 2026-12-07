@@ -20,10 +20,11 @@
     17,
     18
   ],
-  "edu_topic_index": 13,
-  "sheru_topic_index": 14,
+  "edu_topic_index": 14,
+  "sheru_topic_index": 15,
   "recent_topics": {
     "ch1_t4g": [
+      "Nvidia's Secret Beijing Deal Exposed",
       "Pangram CEO AI Detector Admission",
       "OpenAI Anthropic Joint Security Warning",
       "Anything AI Startup Shutdown",
@@ -42,6 +43,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "AI Zero-Code Bug Hunting",
       "BULX AI Agent Legal Simulation",
       "Ninja Game Learns From You",
       "AI and Post-Quantum Cryptography",
@@ -60,6 +62,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Einstein's Time Dilation Physics",
       "Heisenberg Uncertainty Principle Explained",
       "Einstein Photoelectric Effect Threshold Frequency",
       "De Broglie Matter Wave Secret",
@@ -80,6 +83,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Chhote Sheru Aur Sunehri Chabi",
       "Meenu Billi Aur Anokha Aaina",
       "Tinku Aur Magnetic Moon Ka Raaz",
       "Golu Haathi Aur Gayab Naksha",
@@ -121,10 +125,10 @@
     ]
   },
   "last_success_date_ist": {
-    "ch1_t4g": "2026-12-07",
-    "ch2_tools4genz": "2026-12-07",
-    "ch3_edu": "2026-12-07",
-    "ch4_sheru": "2026-12-07",
+    "ch1_t4g": "2026-12-08",
+    "ch2_tools4genz": "2026-12-08",
+    "ch3_edu": "2026-12-08",
+    "ch4_sheru": "2026-12-08",
     "ch5_dharma": "2026-12-07"
   },
   "last_success_slot_ist": {
@@ -210,6 +214,12 @@
       "ch3_edu": "16:55 IST",
       "ch4_sheru": "16:58 IST",
       "ch5_dharma": "17:02 IST"
+    },
+    "2026-12-08:morning_7am": {
+      "ch1_t4g": "03:50 IST",
+      "ch2_tools4genz": "03:59 IST",
+      "ch3_edu": "04:06 IST",
+      "ch4_sheru": "04:10 IST"
     }
   },
   "used_visual_urls": [
@@ -290,10 +300,34 @@
     "https://live.staticflickr.com/7432/10622740836_27f7f38c67_b.jpg",
     "https://live.staticflickr.com/3618/3441999830_3ea5c1199b_b.jpg",
     "https://live.staticflickr.com/115/314082261_95a57c6f9b_b.jpg",
-    "https://live.staticflickr.com/8530/8651291461_32722d03f0_b.jpg"
+    "https://live.staticflickr.com/8530/8651291461_32722d03f0_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/2/21/DALL-E_3_-_advanced_artificial_intelligence.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/9/95/Futuristic_Neon_Tunnel_Ceiling_%2855258971734%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/3/30/2021-09-29_lofi_cyberpunk_by_david-revoy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/3/35/01845_ITA_Tuscany_Sorano_panoramic_view_S_V-P.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://live.staticflickr.com/5098/5387961689_dd5e255d43_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/2/2e/Data_points_divided.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/7/7e/ClayArena_platform_homepage_screenshot_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/c/cf/Black_cat_with_glowing_eyes.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/5/51/African_software_developer_at_work%2C_Nigeria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/7/7a/BrainNavigator1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a0/Hero_Honda_Hunk_2007_Model.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/4/45/City_of_London_Cemetery_Memorial_Gardens_pond_floating_fallen_leaves_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/0/0d/Electron_microscope_ISP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/5/55/First_glimpse_of_comet_3I_ATLAS_from_Juice_science_camera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/6/65/00_3307_Wetterfahne_%28Windfahne%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d4/Atomic_and_schematic_structures.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/3/32/Gold_Olive_Branch_Left_on_the_Moon_by_Neil_Armstrong_-_GPN-2002-000070.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f2/Atomic_physics_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/1/11/1983_CPA_5426_%281%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/c/ca/Application_of_the_global_positioning_system_to_nearshore_hydrographic_surveys_%281981%29_%2819557892868%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/e/ef/Comparison_between_equations_of_classical_%28Newtonian%29_limit%2C_Special_Relativity_and_Imaginary_Relativity.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/0/02/The_Kaldron_%281922%29_%2814753627716%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://live.staticflickr.com/51/142992554_933f2752bc_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/a/ab/The_Goblin_November_1922_%281922%29_%2814781887185%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
   ],
   "last_long_date_ist": {
-    "ch2_tools4genz": "2026-12-07",
-    "ch3_edu": "2026-12-07"
+    "ch2_tools4genz": "2026-12-08",
+    "ch3_edu": "2026-12-08"
   }
 }
