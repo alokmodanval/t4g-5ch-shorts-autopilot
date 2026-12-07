@@ -1,5 +1,126 @@
 [
   {
+    "timestamp_ist": "2026-12-07 10:03 IST",
+    "mode": "noon_12pm",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "video_id": "JARrv3zM-6c",
+        "shorts_url": "https://youtube.com/shorts/JARrv3zM-6c",
+        "title": "OpenAI + Anthropic Ka Joint Alert! AI Se Khatre Mein Encryption? 🚨🔐 #Shorts",
+        "topic": "OpenAI Anthropic Joint Security Warning",
+        "duration": 34.52,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch1_t4g/ch1_t4g_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch1_t4g/thumb_short.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch1_t4g/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch1_t4g/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch1_t4g/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch1_t4g/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-07T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "video_id": "ovQHH3snZ5g",
+        "shorts_url": "https://youtube.com/shorts/ovQHH3snZ5g",
+        "title": "AI Ninja Game Jo Aapki Har Chaal Seekhta Hai! 🥷🔥 #Shorts",
+        "topic": "Ninja Game Learns From You",
+        "duration": 31.77,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch2_tools4genz/ch2_tools4genz_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch2_tools4genz/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch2_tools4genz/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch2_tools4genz/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch2_tools4genz/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch2_tools4genz/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-07T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "video_id": "OsfBSaQRkQE",
+        "shorts_url": "https://youtube.com/shorts/OsfBSaQRkQE",
+        "title": "Metal Se Electron Bahar Kaise Nikalta Hai? Photoelectric Effect #Shorts",
+        "topic": "Einstein Photoelectric Effect Threshold Frequency",
+        "duration": 28.04,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch3_edu/ch3_edu_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch3_edu/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch3_edu/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch3_edu/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch3_edu/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch3_edu/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-07T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "video_id": "2RfFJMvefxQ",
+        "shorts_url": "https://youtube.com/shorts/2RfFJMvefxQ",
+        "title": "Tinku Kachhua Aur Space Ki Magnetic Paheli! 🐢🚀 Science Kids Story #Shorts",
+        "topic": "Tinku Aur Magnetic Moon Ka Raaz",
+        "duration": 39.94,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch4_sheru/ch4_sheru_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch4_sheru/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch4_sheru/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch4_sheru/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch4_sheru/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch4_sheru/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-07T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "video_id": "HDcna_HXe3w",
+        "shorts_url": "https://youtube.com/shorts/HDcna_HXe3w",
+        "title": "Day 17: Aligning with Cosmic Truth (Rigveda 1.2.8) | T4G Dharma",
+        "topic": "Day 17 Rigveda 1.2.8",
+        "duration": 51.29,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch5_dharma/ch5_dharma_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch5_dharma/thumb_short.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch5_dharma/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch5_dharma/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch5_dharma/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-07_0946/ch5_dharma/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-07T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-07 04:05 IST",
     "mode": "morning_7am",
     "items": [
