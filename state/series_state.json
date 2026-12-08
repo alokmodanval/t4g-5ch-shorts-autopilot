@@ -20,10 +20,11 @@
     17,
     18
   ],
-  "edu_topic_index": 15,
-  "sheru_topic_index": 15,
+  "edu_topic_index": 16,
+  "sheru_topic_index": 16,
   "recent_topics": {
     "ch1_t4g": [
+      "Tesla-SpaceX Merger Cancelled",
       "Instinct DoorDash Agent Delivery",
       "Nvidia's Secret Beijing Deal Exposed",
       "Pangram CEO AI Detector Admission",
@@ -44,6 +45,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "Open Source Test Quality Analyzer",
       "Browser AI Task Session Isolation",
       "AI Zero-Code Bug Hunting",
       "BULX AI Agent Legal Simulation",
@@ -64,6 +66,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Doppler Effect Sound Frequency Shift",
       "Lenz's Law Energy Conservation",
       "Einstein's Time Dilation Physics",
       "Heisenberg Uncertainty Principle Explained",
@@ -86,6 +89,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Tara Aur Jaadui Sapno Ka Badal",
       "Chhote Sheru Aur Sunehri Chabi",
       "Meenu Billi Aur Anokha Aaina",
       "Tinku Aur Magnetic Moon Ka Raaz",
@@ -228,6 +232,12 @@
       "ch1_t4g": "09:51 IST",
       "ch2_tools4genz": "09:56 IST",
       "ch3_edu": "10:00 IST"
+    },
+    "2026-12-08:evening_7pm": {
+      "ch1_t4g": "16:51 IST",
+      "ch2_tools4genz": "16:54 IST",
+      "ch3_edu": "16:58 IST",
+      "ch4_sheru": "17:02 IST"
     }
   },
   "used_visual_urls": [
@@ -343,7 +353,21 @@
     "https://upload.wikimedia.org/wikipedia/commons/d/d3/AerynOS_2025.12_GNOME_Workspace_Switcher_-_English.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "https://upload.wikimedia.org/wikipedia/commons/b/ba/Data_visualization_process_v1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "https://upload.wikimedia.org/wikipedia/commons/9/93/20170217_161212_wash_bottles_with_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "https://upload.wikimedia.org/wikipedia/commons/d/d0/Social_Network_Visualization_Experiment.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    "https://upload.wikimedia.org/wikipedia/commons/d/d0/Social_Network_Visualization_Experiment.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/c/ce/D-RATS_%282006%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/f/fb/Futuristic_Albino_Doll_Sculpture%2C_Android%2C_Clone_or_Robot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/9/92/DFC_4725_Neon-lit_night_at_Ban_Phatthaya_Tai_-_colorful_storefronts_and_sculptural_light_trees_line_an_empty_street_in_Chon_Buri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://live.staticflickr.com/4140/4930102306_809ed86ab3_b.jpg",
+    "https://live.staticflickr.com/8301/7840136398_43e34b6783_b.jpg",
+    "https://live.staticflickr.com/344/18417515453_b161c40904_b.jpg",
+    "https://live.staticflickr.com/7218/7396797814_c26d281110_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/d/de/Blue_Mountains_National_Park_%28AU%29%2C_Three_Sisters_--_2019_--_1987-9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/4/41/DopplerShiftGraph.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/c/c7/Graph_example_%28Graph_theory%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e9/A_Series_of_large_geological_diagrams_illustrating_the_principles_of_this_important_and_practical_science..._with_explanatory_notes_upon_each_diagram_-_by_John_Morris..._-_btv1b530291310_%281_of_7%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://live.staticflickr.com/8481/8242121896_fde599c15b_b.jpg",
+    "https://live.staticflickr.com/444/19048762433_bed33d27b5_b.jpg",
+    "https://live.staticflickr.com/257/20237013101_e305eb5b3e_b.jpg"
   ],
   "last_long_date_ist": {
     "ch2_tools4genz": "2026-12-08",
