@@ -1,5 +1,151 @@
 [
   {
+    "timestamp_ist": "2026-12-09 04:07 IST",
+    "mode": "morning_7am",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "video_id": "R_vjQG_j8CI",
+        "shorts_url": "https://youtube.com/shorts/R_vjQG_j8CI",
+        "title": "Nvidia GPU Smuggling Ka Bada Khel! 3 Giraftaar! 🚨🎮 #Shorts",
+        "topic": "Nvidia GPU Smuggling Ring Busted",
+        "duration": 37.88,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch1_t4g/ch1_t4g_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch1_t4g/thumb_short.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch1_t4g/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch1_t4g/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch1_t4g/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch1_t4g/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-09T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "long_16x9",
+        "status": "uploaded",
+        "video_id": "7UTI_IsQCok",
+        "shorts_url": "https://www.youtube.com/watch?v=7UTI_IsQCok",
+        "title": "Prompt Engineering Pro Guide: System Prompts, Few-Shot & CoT | Lesson 3",
+        "topic": "Advanced Prompting for AI Devs",
+        "duration": 110.8,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch2_tools4genz/long/ch2_tools4genz_long.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch2_tools4genz/long/thumb_long.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch2_tools4genz/long/qc_frames/qc_long_1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch2_tools4genz/long/qc_frames/qc_long_7.jpg"
+        ],
+        "publishAt": "2026-12-09T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "video_id": "uTfVgH4lFPI",
+        "shorts_url": "https://youtube.com/shorts/uTfVgH4lFPI",
+        "title": "Local Models + Claude: 70 Sessions ka Hybrid Coding Secret! 🚀 #Shorts",
+        "topic": "Hybrid AI Coding Workflow Hack",
+        "duration": 29.71,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch2_tools4genz/ch2_tools4genz_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch2_tools4genz/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch2_tools4genz/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch2_tools4genz/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch2_tools4genz/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch2_tools4genz/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-09T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "long_16x9",
+        "status": "uploaded",
+        "video_id": "vuU2pp-2f3k",
+        "shorts_url": "https://www.youtube.com/watch?v=vuU2pp-2f3k",
+        "title": "Trigonometric Formulas Class 11/10 | sin, cos, tan Identities Part 3 | JEE/NEET Tricks",
+        "topic": "Trigonometry Formulas & Shortcuts Guide",
+        "duration": 124.36,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch3_edu/long/ch3_edu_long.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch3_edu/long/thumb_long.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch3_edu/long/qc_frames/qc_long_1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch3_edu/long/qc_frames/qc_long_7.jpg"
+        ],
+        "publishAt": "2026-12-09T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "video_id": "oKmZHHsJaPM",
+        "shorts_url": "https://youtube.com/shorts/oKmZHHsJaPM",
+        "title": "Sin(A+B) Formula Kaise Yaad Rakhein? Trigonometry Trick #Shorts",
+        "topic": "Trigonometric Compound Angle Formulas",
+        "duration": 33.05,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch3_edu/ch3_edu_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch3_edu/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch3_edu/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch3_edu/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch3_edu/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch3_edu/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-09T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "video_id": "NP9U_qa4Xlc",
+        "shorts_url": "https://youtube.com/shorts/NP9U_qa4Xlc",
+        "title": "Rocky Robot Aur Gun-gunate Patthar Ka Raaz! 🤖💎 Eco Story #Shorts",
+        "topic": "Rocky Robot and the Singing Stone",
+        "duration": 36.62,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch4_sheru/ch4_sheru_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch4_sheru/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch4_sheru/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch4_sheru/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch4_sheru/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-09_0346/ch4_sheru/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-09T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "status": "failed",
+        "error": "'devanagari'"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-08 17:04 IST",
     "mode": "evening_7pm",
     "items": [

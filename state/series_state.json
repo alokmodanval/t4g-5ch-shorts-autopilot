@@ -20,10 +20,11 @@
     17,
     18
   ],
-  "edu_topic_index": 16,
-  "sheru_topic_index": 16,
+  "edu_topic_index": 17,
+  "sheru_topic_index": 17,
   "recent_topics": {
     "ch1_t4g": [
+      "Nvidia GPU Smuggling Ring Busted",
       "Tesla-SpaceX Merger Cancelled",
       "Instinct DoorDash Agent Delivery",
       "Nvidia's Secret Beijing Deal Exposed",
@@ -45,6 +46,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "Hybrid AI Coding Workflow Hack",
       "Open Source Test Quality Analyzer",
       "Browser AI Task Session Isolation",
       "AI Zero-Code Bug Hunting",
@@ -66,6 +68,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Trigonometric Compound Angle Formulas",
       "Doppler Effect Sound Frequency Shift",
       "Lenz's Law Energy Conservation",
       "Einstein's Time Dilation Physics",
@@ -89,6 +92,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Rocky Robot and the Singing Stone",
       "Tara Aur Jaadui Sapno Ka Badal",
       "Chhote Sheru Aur Sunehri Chabi",
       "Meenu Billi Aur Anokha Aaina",
@@ -132,10 +136,10 @@
     ]
   },
   "last_success_date_ist": {
-    "ch1_t4g": "2026-12-08",
-    "ch2_tools4genz": "2026-12-08",
-    "ch3_edu": "2026-12-08",
-    "ch4_sheru": "2026-12-08",
+    "ch1_t4g": "2026-12-09",
+    "ch2_tools4genz": "2026-12-09",
+    "ch3_edu": "2026-12-09",
+    "ch4_sheru": "2026-12-09",
     "ch5_dharma": "2026-12-07"
   },
   "last_success_slot_ist": {
@@ -238,6 +242,12 @@
       "ch2_tools4genz": "16:54 IST",
       "ch3_edu": "16:58 IST",
       "ch4_sheru": "17:02 IST"
+    },
+    "2026-12-09:morning_7am": {
+      "ch1_t4g": "03:50 IST",
+      "ch2_tools4genz": "03:56 IST",
+      "ch3_edu": "04:03 IST",
+      "ch4_sheru": "04:06 IST"
     }
   },
   "used_visual_urls": [
@@ -367,10 +377,34 @@
     "https://upload.wikimedia.org/wikipedia/commons/e/e9/A_Series_of_large_geological_diagrams_illustrating_the_principles_of_this_important_and_practical_science..._with_explanatory_notes_upon_each_diagram_-_by_John_Morris..._-_btv1b530291310_%281_of_7%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "https://live.staticflickr.com/8481/8242121896_fde599c15b_b.jpg",
     "https://live.staticflickr.com/444/19048762433_bed33d27b5_b.jpg",
-    "https://live.staticflickr.com/257/20237013101_e305eb5b3e_b.jpg"
+    "https://live.staticflickr.com/257/20237013101_e305eb5b3e_b.jpg",
+    "https://live.staticflickr.com/65535/53061684480_485b4c50ff_b.jpg",
+    "https://live.staticflickr.com/2808/10798553975_ff8a8e8be0_b.jpg",
+    "https://live.staticflickr.com/4339/36686836916_49a72731fb_b.jpg",
+    "https://live.staticflickr.com/3863/15084037810_22eb7d85dc_b.jpg",
+    "https://live.staticflickr.com/8116/29723649810_8cb4a06489_b.jpg",
+    "https://live.staticflickr.com/4053/4363376009_d3aeab9b59_b.jpg",
+    "https://live.staticflickr.com/7144/6626972287_92a4685ee6_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/9/91/1953_Jaguar_Mark_VII_Convertible_by_Beutler%2C_front_left.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://live.staticflickr.com/5139/5392396346_20cc9e375e_b.jpg",
+    "https://live.staticflickr.com/2548/4232824438_c0b706eec3_b.jpg",
+    "https://live.staticflickr.com/15/22226826_5ad13d86a6_b.jpg",
+    "https://live.staticflickr.com/4015/4419080492_1c31e33a62_b.jpg",
+    "https://live.staticflickr.com/136/322161123_8c8aff4c9a_b.jpg",
+    "https://live.staticflickr.com/1433/5111110886_275509b598_b.jpg",
+    "https://live.staticflickr.com/2721/4290846294_c9483c6494_b.jpg",
+    "https://live.staticflickr.com/8022/6996099564_4a01cd7609_b.jpg",
+    "https://live.staticflickr.com/4039/4464499919_382278ca00_b.jpg",
+    "https://live.staticflickr.com/1533/25695010270_0cb2a0a713_b.jpg",
+    "https://live.staticflickr.com/2361/2172850095_2df402e49f_b.jpg",
+    "https://live.staticflickr.com/178/370060964_36f3bad96d_b.jpg",
+    "https://live.staticflickr.com/2760/4390734850_3524a98d94_b.jpg",
+    "https://live.staticflickr.com/3148/5866610264_1e9e53b0f1_b.jpg",
+    "https://live.staticflickr.com/6172/6228871488_4039532228_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/d/df/NASA%E2%80%99s_Hubble_Telescope_Makes_First_Atmospheric_Study_of_Earth-Sized_Exoplanets_%2828152436400%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
   ],
   "last_long_date_ist": {
-    "ch2_tools4genz": "2026-12-08",
-    "ch3_edu": "2026-12-08"
+    "ch2_tools4genz": "2026-12-09",
+    "ch3_edu": "2026-12-09"
   }
 }
