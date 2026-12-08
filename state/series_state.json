@@ -20,10 +20,11 @@
     17,
     18
   ],
-  "edu_topic_index": 14,
+  "edu_topic_index": 15,
   "sheru_topic_index": 15,
   "recent_topics": {
     "ch1_t4g": [
+      "Instinct DoorDash Agent Delivery",
       "Nvidia's Secret Beijing Deal Exposed",
       "Pangram CEO AI Detector Admission",
       "OpenAI Anthropic Joint Security Warning",
@@ -43,6 +44,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "Browser AI Task Session Isolation",
       "AI Zero-Code Bug Hunting",
       "BULX AI Agent Legal Simulation",
       "Ninja Game Learns From You",
@@ -62,6 +64,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Lenz's Law Energy Conservation",
       "Einstein's Time Dilation Physics",
       "Heisenberg Uncertainty Principle Explained",
       "Einstein Photoelectric Effect Threshold Frequency",
@@ -220,6 +223,11 @@
       "ch2_tools4genz": "03:59 IST",
       "ch3_edu": "04:06 IST",
       "ch4_sheru": "04:10 IST"
+    },
+    "2026-12-08:noon_12pm": {
+      "ch1_t4g": "09:51 IST",
+      "ch2_tools4genz": "09:56 IST",
+      "ch3_edu": "10:00 IST"
     }
   },
   "used_visual_urls": [
@@ -324,7 +332,18 @@
     "https://upload.wikimedia.org/wikipedia/commons/e/ef/Comparison_between_equations_of_classical_%28Newtonian%29_limit%2C_Special_Relativity_and_Imaginary_Relativity.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "https://upload.wikimedia.org/wikipedia/commons/0/02/The_Kaldron_%281922%29_%2814753627716%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "https://live.staticflickr.com/51/142992554_933f2752bc_b.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/a/ab/The_Goblin_November_1922_%281922%29_%2814781887185%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    "https://upload.wikimedia.org/wikipedia/commons/a/ab/The_Goblin_November_1922_%281922%29_%2814781887185%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d6/A_futuristic_transporter_%28potw2413a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/4/42/A_futuristic_vision_Wellcome_V0041098.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/1/11/Army_evaluates_DARPA%27s_futuristic_soft_exosuit_%2815242255257%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/3/30/D%C3%BCsseldorf_futuristic_shopping_architecture_-_Flickr_-_Retinafunk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/9/9e/Avispa-macro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a4/JavaScript_code.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/1/10/John_Quincy_Adams_cleaned_restored.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d3/AerynOS_2025.12_GNOME_Workspace_Switcher_-_English.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/b/ba/Data_visualization_process_v1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/9/93/20170217_161212_wash_bottles_with_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d0/Social_Network_Visualization_Experiment.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
   ],
   "last_long_date_ist": {
     "ch2_tools4genz": "2026-12-08",
