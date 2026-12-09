@@ -31,6 +31,9 @@ class PipelineTests(unittest.TestCase):
     def test_dharma_lookup_validates_verified_verses(self):
         self.assertEqual(get_next_dharma_verse({"next_dharma_day": 19})["ref"], "Rigveda 1.3.1")
         self.assertEqual(get_next_dharma_verse({"next_dharma_day": 30})["ref"], "Rigveda 1.3.12")
+        for day in range(19, 103):
+            self.assertTrue(get_next_dharma_verse({"next_dharma_day": day})["sources"])
+        self.assertEqual(get_next_dharma_verse({"next_dharma_day": 102})["ref"], "Rigveda 1.10.12")
         with self.assertRaisesRegex(ValueError, "Verified Rigveda entry unavailable"):
             get_next_dharma_verse({"next_dharma_day": 10_000})
 

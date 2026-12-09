@@ -162,11 +162,14 @@ def _sanitize_desc(txt: str) -> str:
     return txt.replace("<", "(").replace(">", ")").strip()[:4500]
 
 
-def _source_brief(candidates: list[dict], recent: list[str], max_age_days: int) -> dict:
+def _source_brief(
+    candidates: list[dict], recent: list[str], max_age_days: int, covered_urls: tuple[str, ...] = (),
+) -> dict:
     def words(text):
         return set(re.findall(r"[a-z0-9]+", text.lower())) - {"a", "and", "the", "for", "to", "in"}
 
     seen = [words(title) for title in recent]
+    covered = {(urlsplit(url).netloc, urlsplit(url).path.rstrip("/")) for url in covered_urls}
     now = time.time()
     cutoff = now - 86400 * max_age_days
     for item in candidates:
@@ -175,7 +178,7 @@ def _source_brief(candidates: list[dict], recent: list[str], max_age_days: int) 
             continue
         url = urlsplit(item.get("url") or "")
         tokens = words(item.get("title") or "")
-        if url.scheme != "https" or not url.hostname or not tokens:
+        if url.scheme != "https" or not url.hostname or not tokens or (url.netloc, url.path.rstrip("/")) in covered:
             continue
         if any(len(tokens & previous) / len(tokens) >= .78 for previous in seen):
             continue
@@ -201,7 +204,8 @@ Do not add a statistic or any claim absent from the source.""", extra
 
     if ch_key == "ch1_t4g":
         cands = fetch_tech_news_candidates()
-        story = _source_brief(cands, recent_titles + state.get("recent_topics", {}).get(ch_key, []), max_age_days=4)
+        story = _source_brief(cands, recent_titles + state.get("recent_topics", {}).get(ch_key, []),
+                              max_age_days=4, covered_urls=tuple(state.get("recent_sources", {}).get(ch_key, [])))
         extra["source_urls"] = [story["url"]]
         feed_txt = f"{story['title']} — {story['summary'][:320]}"
 
@@ -228,7 +232,8 @@ Return ONLY valid JSON with crisp natural Romanized Hinglish narration for a 4-b
 
     if ch_key == "ch2_tools4genz":
         cands = fetch_dev_tools_candidates()
-        story = _source_brief(cands, recent_titles + state.get("recent_topics", {}).get(ch_key, []), max_age_days=10)
+        story = _source_brief(cands, recent_titles + state.get("recent_topics", {}).get(ch_key, []),
+                              max_age_days=10, covered_urls=tuple(state.get("recent_sources", {}).get(ch_key, [])))
         extra["source_urls"] = [story["url"]]
         feed_txt = f"{story['title']} — {story['summary'][:320]}"
 

@@ -19,6 +19,14 @@ on:
         description: '16:9 Long-Form + Short cross-link mode (auto, always, never)'
         required: false
         default: 'auto'
+      channel_keys:
+        description: 'Optional space-separated channel keys. Leave blank for all five.'
+        type: string
+        required: false
+      review_key:
+        description: 'Private review retry only. Enter the previous run ID to reuse uploads.'
+        type: string
+        required: false
 
 concurrency:
   group: ${{ github.workflow }}
@@ -113,10 +121,17 @@ jobs:
           INCLUDE_LONG: ${{ inputs.include_long || 'auto' }}
           DRY_RUN: ${{ inputs.dry_run }}
           FORCE_TODAY: ${{ inputs.force_today }}
+          CHANNEL_KEYS: ${{ inputs.channel_keys }}
+          REVIEW_KEY: ${{ inputs.review_key }}
         run: |
           flags=(--publish-mode "$PUBLISH_MODE" --include-long "$INCLUDE_LONG")
           if [[ "$DRY_RUN" == true ]]; then flags+=(--dry-run); fi
           if [[ "$FORCE_TODAY" == true ]]; then flags+=(--force-today); fi
+          if [[ -n "$CHANNEL_KEYS" ]]; then
+            read -ra channels <<< "$CHANNEL_KEYS"
+            flags+=(--channels "${channels[@]}")
+          fi
+          if [[ -n "$REVIEW_KEY" ]]; then flags+=(--review-key "$REVIEW_KEY"); fi
           python -u run_autopilot.py "${flags[@]}"
 
       - name: Prepare the retry snapshot for the next production run

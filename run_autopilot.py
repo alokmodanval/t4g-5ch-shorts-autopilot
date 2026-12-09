@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -62,6 +63,9 @@ def record_upload(state: dict, job: dict, result: dict, now: datetime) -> None:
     recent = state.setdefault("recent_topics", {}).setdefault(ch, [])
     recent.insert(0, plan.get("topic_short", ""))
     del recent[60:]
+    if plan.get("source_urls"):
+        sources = state.setdefault("recent_sources", {}).setdefault(ch, [])
+        sources[:] = list(dict.fromkeys(plan["source_urls"] + sources))[:60]
     if job.get("linked_lesson"):
         mark_curriculum_lesson_done(ch, job["linked_lesson"], video_id=result["video_id"], is_long=False)
     if ch == "ch5_dharma":
@@ -128,12 +132,15 @@ def main() -> int:
     parser.add_argument("--publish-mode", choices=list(SLOT_INDEX_MAP), default="morning_7am")
     parser.add_argument("--wait-net-mins", type=int, default=0)
     parser.add_argument("--force-today", action="store_true")
+    parser.add_argument("--review-key", help="Reuse a previous private review's YouTube upload identity")
     parser.add_argument("--include-long", choices=["auto", "always", "never"], default="auto")
     args = parser.parse_args()
     mode = args.publish_mode
     review = mode == "private_review"
     if review and args.catch_up_only:
         parser.error("Private review cannot use the production catch-up queue")
+    if args.review_key and (not review or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,39}", args.review_key)):
+        parser.error("A review key requires private_review and 1–40 letters, numbers, hyphens or underscores")
 
     online = wait_for_internet(args.wait_net_mins)
     now = datetime.now(IST)
@@ -143,8 +150,8 @@ def main() -> int:
     date = slot_date(now, target_pub)
     slot = f"{date}:{mode}"
     run_tag = now.strftime("%Y-%m-%d_%H%M%S")
-    run_identity = os.environ.get("GITHUB_RUN_ID", run_tag)
-    if not run_identity.isdigit() and run_identity != run_tag:
+    run_identity = args.review_key or os.environ.get("GITHUB_RUN_ID", run_tag)
+    if not args.review_key and not run_identity.isdigit() and run_identity != run_tag:
         raise ValueError("Unexpected GitHub run ID")
     if review:
         run_tag = f"review_{run_identity}"
