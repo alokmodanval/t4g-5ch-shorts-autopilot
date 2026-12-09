@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 19,
+  "next_dharma_day": 20,
   "completed_days": [
     1,
     2,
@@ -18,12 +18,14 @@
     15,
     16,
     17,
-    18
+    18,
+    19
   ],
-  "edu_topic_index": 19,
-  "sheru_topic_index": 19,
+  "edu_topic_index": 20,
+  "sheru_topic_index": 20,
   "recent_topics": {
     "ch1_t4g": [
+      "Jensen Huang Salary $1 Now",
       "Canva Launches Cora AI Assistant",
       "Microsoft Warns AI Secret Language",
       "Nvidia GPU Smuggling Ring Busted",
@@ -48,6 +50,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "RAG & Vector DB Architecture",
       "AI Agent No-Test Workflow",
       "Build Production E-Commerce AI Agent",
       "Hybrid AI Coding Workflow Hack",
@@ -72,6 +75,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Newton's Second Law",
       "Bragg Law X-Ray Diffraction",
       "Mass Defect & Binding Energy",
       "Trigonometric Compound Angle Formulas",
@@ -98,6 +102,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Tinku Kachhua Aur Sunkhen Raaste Ka Raaz",
       "Golu Haathi Aur Antariksh Phool",
       "Cheeku Tota Aur Gayab Akshar",
       "Rocky Robot and the Singing Stone",
@@ -123,6 +128,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 19 Rigveda 1.3.1",
       "Day 18 Rigveda 1.2.9",
       "Day 17 Rigveda 1.2.8",
       "Day 16 Rigveda 1.2.7",
@@ -144,11 +150,11 @@
     ]
   },
   "last_success_date_ist": {
-    "ch1_t4g": "2026-12-09",
-    "ch2_tools4genz": "2026-12-09",
-    "ch3_edu": "2026-12-09",
-    "ch4_sheru": "2026-12-09",
-    "ch5_dharma": "2026-12-07"
+    "ch1_t4g": "2026-12-10",
+    "ch2_tools4genz": "2026-12-10",
+    "ch3_edu": "2026-12-10",
+    "ch4_sheru": "2026-12-10",
+    "ch5_dharma": "2026-12-10"
   },
   "last_success_slot_ist": {
     "2026-12-04:tonight_10pm": {
@@ -268,6 +274,13 @@
       "ch2_tools4genz": "16:52 IST",
       "ch3_edu": "16:54 IST",
       "ch4_sheru": "16:57 IST"
+    },
+    "2026-12-10:morning_7am": {
+      "ch1_t4g": "smydOgD2L1I",
+      "ch2_tools4genz": "Rjj-nYwmfUI",
+      "ch3_edu": "p_2CIFjC_mk",
+      "ch4_sheru": "gKQCztBn3y0",
+      "ch5_dharma": "zU4oHk7bllQ"
     }
   },
   "used_visual_urls": [
@@ -451,7 +464,17 @@
     "https://upload.wikimedia.org/wikipedia/commons/0/0b/PIA17358-MarsInSightLander-20140326.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
   ],
   "last_long_date_ist": {
-    "ch2_tools4genz": "2026-12-09",
-    "ch3_edu": "2026-12-09"
+    "ch2_tools4genz": "2026-12-10",
+    "ch3_edu": "2026-12-10"
+  },
+  "recent_sources": {
+    "ch1_t4g": [
+      "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/"
+    ],
+    "ch5_dharma": [
+      "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A9",
+      "https://www.sacred-texts.com/hin/rvsan/rv01003.htm",
+      "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
+    ]
   }
 }
