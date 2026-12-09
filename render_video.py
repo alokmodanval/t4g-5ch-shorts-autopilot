@@ -4,6 +4,7 @@ import base64
 import concurrent.futures
 import html as htmllib
 import json
+import mimetypes
 import os
 import re
 import subprocess
@@ -17,7 +18,9 @@ FPS = 24
 
 
 def _uri(path: Path) -> str:
-    return "file:///" + str(path.resolve()).replace("\\", "/")
+    media_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+    data = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:{media_type};base64,{data}"
 
 
 def _fmt_ass(sec: float) -> str:
@@ -299,8 +302,8 @@ def _render_worker(html_path: Path, seg_dir: Path, job: tuple, ffmpeg: str, chro
         ctx = b.new_context(viewport={"width": 1080, "height": 1920})
         page = ctx.new_page()
         cdp = ctx.new_cdp_session(page)
-        page.goto("file:///" + str(html_path.resolve()).replace("\\", "/"), wait_until="load")
-        page.evaluate("Promise.all([...document.images].map(i => i.decode().catch(()=>{})))")
+        page.set_content(html_path.read_text(encoding="utf-8"), wait_until="load")
+        page.evaluate("Promise.all([...document.images].map(image => image.decode()))")
         proc = subprocess.Popen([
             ffmpeg, "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(FPS), "-i", "-",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-g", "24", str(tmp_mp4),
@@ -388,8 +391,8 @@ def render_custom_thumbnail(
             b = p.chromium.launch(**launch_kw)
             ctx = b.new_context(viewport={"width": w, "height": h})
             page = ctx.new_page()
-            page.goto(_uri(html_file), wait_until="load")
-            page.evaluate("Promise.all([...document.images].map(i => i.decode().catch(()=>{})))")
+            page.set_content(html, wait_until="load")
+            page.evaluate("Promise.all([...document.images].map(image => image.decode()))")
             page.screenshot(path=str(out_path), type="jpeg", quality=90)
             b.close()
         return out_path if out_path.exists() else None
@@ -573,8 +576,8 @@ def render_long_video(plan: dict, run_tag: str, used_urls: set[str] | None = Non
 </body></html>"""
             hfile = slides_dir / f"slide_{idx:02d}.html"
             hfile.write_text(shtml, encoding="utf-8")
-            page.goto(_uri(hfile), wait_until="load")
-            page.evaluate("Promise.all([...document.images].map(i => i.decode().catch(()=>{})))")
+            page.set_content(shtml, wait_until="load")
+            page.evaluate("Promise.all([...document.images].map(image => image.decode()))")
             page.screenshot(path=str(spng), type="png")
         b.close()
 

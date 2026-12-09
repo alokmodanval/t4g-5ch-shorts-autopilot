@@ -3,11 +3,11 @@
 Automated end-to-end YouTube Shorts generator, 1080x1920 @ 24fps renderer, and IST publishing slots across all 5 channels — consuming **0 Antigravity flagship tokens** during daily runs.
 
 ## Channels Automated
-1. **T4G (`ch1_t4g`)** — Breaking Tech, AI & Cyber News (`Kore`)
-2. **Tools4genz (`ch2_tools4genz`)** — AI Dev Tools, CLI Agents & Open-Source (`Aoede`)
+1. **T4G (`ch1_t4g`)** — Breaking Tech, AI & Cyber News (`Charon`)
+2. **Tools4genz (`ch2_tools4genz`)** — AI Dev Tools, CLI Agents & Open-Source (`Puck`)
 3. **T4G Education (`ch3_edu`)** — JEE/NEET/NCERT Physics & Space Mysteries (`Zephyr`)
 4. **T4G Kids (`ch4_sheru`)** — Hindi family storytelling and Sheru stories (`Leda`). The channel keeps its configured audience setting.
-5. **T4G Dharma (`ch5_dharma`)** — Sequential Line-by-Line Rigveda Series (`Despina`, verified `state/rigveda_bank.json`)
+5. **T4G Dharma (`ch5_dharma`)** — Sequential Line-by-Line Rigveda Series (`Puck`, verified `state/rigveda_bank.json`)
 
 ## Quick Start (Local Windows)
 - Test full render without uploading:

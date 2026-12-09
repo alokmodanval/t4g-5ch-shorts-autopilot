@@ -7,6 +7,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from googleapiclient.discovery import build
 from google.auth.transport.requests import Request
@@ -144,7 +146,14 @@ def _fetch_rss(url: str, limit: int = 8, timeout: float = 10.0) -> list[dict]:
         desc = re.sub(r"<[^>]+>", " ", desc)
         desc = re.sub(r"\s+", " ", desc).strip()[:320]
         if title:
-            items.append({"title": title, "summary": desc, "url": link})
+            timestamp = None
+            if published := item.findtext("pubDate"):
+                try:
+                    stamp = parsedate_to_datetime(published)
+                    timestamp = stamp.replace(tzinfo=stamp.tzinfo or timezone.utc).timestamp()
+                except (TypeError, ValueError, OverflowError):
+                    pass
+            items.append({"title": title, "summary": desc, "url": link, "published_at": timestamp})
     return items
 
 
@@ -167,7 +176,7 @@ def fetch_tech_news_candidates() -> list[dict]:
         for sid in ids[:12]:
             st = _fetch_json(f"https://hacker-news.firebaseio.com/v0/item/{sid}.json")
             if st and st.get("title"):
-                out.append({"title": st["title"], "summary": f"HN score {st.get('score', 0)}", "url": st.get("url", "")})
+                out.append({"title": st["title"], "summary": f"HN score {st.get('score', 0)}", "url": st.get("url", ""), "published_at": st.get("time")})
     except Exception as e:
         print(f"  HN skip: {e}")
     return out
@@ -179,7 +188,12 @@ def fetch_dev_tools_candidates() -> list[dict]:
     try:
         articles = _fetch_json("https://dev.to/api/articles?tag=ai&top=3&per_page=15")
         for a in articles:
-            out.append({"title": a.get("title", ""), "summary": a.get("description", "")[:280], "url": a.get("url", "")})
+            try:
+                timestamp = datetime.fromisoformat(a.get("published_at") or "").timestamp()
+            except ValueError:
+                timestamp = None
+            out.append({"title": a.get("title", ""), "summary": a.get("description", "")[:280],
+                        "url": a.get("url", ""), "published_at": timestamp})
     except Exception as e:
         print(f"  Dev.to skip: {e}")
     try:
@@ -187,7 +201,7 @@ def fetch_dev_tools_candidates() -> list[dict]:
         for sid in ids[:12]:
             st = _fetch_json(f"https://hacker-news.firebaseio.com/v0/item/{sid}.json")
             if st and st.get("title"):
-                out.append({"title": st["title"], "summary": f"Show HN ({st.get('score', 0)} pts)", "url": st.get("url", "")})
+                out.append({"title": st["title"], "summary": f"Show HN ({st.get('score', 0)} pts)", "url": st.get("url", ""), "published_at": st.get("time")})
     except Exception as e:
         print(f"  Show HN skip: {e}")
     return out

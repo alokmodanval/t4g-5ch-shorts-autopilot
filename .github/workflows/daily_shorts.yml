@@ -35,6 +35,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && inputs.publish_mode != 'private_review' && github.ref || github.sha }}
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -59,6 +61,9 @@ jobs:
           pip install -r requirements.txt
           playwright install chromium
           playwright install-deps chromium
+
+      - name: Verify pipeline regressions
+        run: python -m unittest discover -s tests
 
       - name: Decode YouTube OAuth tokens from GitHub Secrets
         env:
@@ -178,6 +183,7 @@ jobs:
             output/run-report.json
             output/**/qc_frames/*.jpg
             output/**/thumb_short.jpg
+            output/**/content_package.json
           retention-days: 7
 
       - name: Save Updated Series State & Dashboard
@@ -186,6 +192,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          BASE_COMMIT="$(git rev-parse HEAD)"
           STAGING=$(mktemp -d)
           for f in state/series_state.json state/history.json state/curriculum_plans.json dashboard.html; do
             if [ -f "$f" ]; then
@@ -196,6 +203,10 @@ jobs:
 
           for attempt in 1 2 3; do
             git fetch origin main
+            if ! git diff --quiet "$BASE_COMMIT" origin/main -- state/series_state.json state/history.json state/curriculum_plans.json dashboard.html; then
+              echo "::error::Production state changed during this run. Leaving the newer state intact."
+              exit 1
+            fi
             git reset --hard origin/main
             for f in state/series_state.json state/history.json state/curriculum_plans.json dashboard.html; do
               if [ -f "$STAGING/$f" ]; then
