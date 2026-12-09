@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Fault-tolerant YouTube uploader/6AM scheduler + HTML dashboard + Windows/Telegram alerts."""
+import hashlib
 import html as htmllib
 import json
 import os
@@ -33,8 +34,8 @@ SLOT_TIMES_IST = {
 
 
 def compute_slot_publish_utc(publish_mode: str = "morning_7am") -> str:
-    if publish_mode == "immediate":
-        return "immediate"
+    if publish_mode in {"immediate", "private_review"}:
+        return publish_mode
     hh, mm = SLOT_TIMES_IST.get(publish_mode, (7, 0))
     now_ist = datetime.now(IST)
     target = now_ist.replace(hour=hh, minute=mm, second=0, microsecond=0)
@@ -62,13 +63,30 @@ def load_pending() -> list[dict]:
 
 
 def save_pending(items: list[dict]) -> None:
-    PENDING_FILE.write_text(json.dumps(items, indent=2, ensure_ascii=False), encoding="utf-8")
+    temp = PENDING_FILE.with_suffix(".tmp")
+    temp.write_text(json.dumps(items, indent=2, ensure_ascii=False), encoding="utf-8")
+    temp.replace(PENDING_FILE)
 
 
 def enqueue_pending(job: dict) -> None:
-    items = [x for x in load_pending() if x.get("mp4") != job.get("mp4")]
-    items.append(job)
-    save_pending(items)
+    items = [old for old in load_pending() if old.get("mp4") != job["mp4"]]
+    save_pending([*items, job])
+
+
+def dequeue_pending(job: dict) -> None:
+    save_pending([old for old in load_pending() if old.get("mp4") != job["mp4"]])
+
+
+def _find_existing_upload(yt, channel: dict, marker: str) -> str | None:
+    uploads = channel.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads")
+    if not uploads:
+        raise RuntimeError("Cannot reconcile the channel upload playlist")
+    items = yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50).execute(num_retries=2)
+    ids = [item["contentDetails"]["videoId"] for item in items.get("items", [])]
+    if not ids:
+        return None
+    result = yt.videos().list(part="snippet", id=",".join(ids)).execute(num_retries=2)
+    return next((video["id"] for video in result.get("items", []) if marker in video["snippet"].get("tags", [])), None)
 
 
 def sanitize_title(title: str | None, max_length: int = 100) -> str:
@@ -82,7 +100,7 @@ def sanitize_title(title: str | None, max_length: int = 100) -> str:
     return clean[: max_length - 3].rstrip() + "..."
 
 
-def upload_one_job(job: dict, dry_run: bool = False) -> dict:
+def upload_one_job(job: dict, dry_run: bool = False, checkpoint=None) -> dict:
     ch_key = job["ch_key"]
     cfg = CHANNELS[ch_key]
     mp4 = Path(job["mp4"])
@@ -121,11 +139,17 @@ def upload_one_job(job: dict, dry_run: bool = False) -> dict:
         tok_path.write_text(creds.to_json(), encoding="utf-8")
 
     yt = build("youtube", "v3", credentials=creds)
-    ch = yt.channels().list(part="snippet", mine=True).execute()["items"][0]
-    assert ch["id"] == cfg["expected_id"], f"Channel mismatch {ch_key}: {ch['id']}"
+    channels = yt.channels().list(part="snippet,contentDetails", mine=True).execute(num_retries=2).get("items", [])
+    ch = next((channel for channel in channels if channel["id"] == cfg["expected_id"]), None)
+    if not ch:
+        raise ValueError(f"OAuth account does not match the configured {ch_key} channel")
+    marker = "t4g-job-" + hashlib.sha256(job["job_key"].encode()).hexdigest()[:24] if job.get("job_key") else None
 
     status_body = {"selfDeclaredMadeForKids": cfg["made_for_kids"]}
-    if publish_mode == "immediate":
+    if publish_mode == "private_review":
+        status_body["privacyStatus"] = "private"
+        pub_at = ""
+    elif publish_mode == "immediate":
         status_body["privacyStatus"] = "public"
         pub_at = "immediate"
     else:
@@ -137,19 +161,29 @@ def upload_one_job(job: dict, dry_run: bool = False) -> dict:
         "snippet": {
             "title": safe_title,
             "description": plan["yt_description"].replace("<", "(").replace(">", ")"),
-            "tags": plan.get("yt_tags", [cfg["name"], "Shorts" if not is_long else "Education"])[:15],
+            "tags": ([marker] if marker else []) + [
+                tag[:55] for tag in plan.get("yt_tags", [cfg["name"], "Shorts" if not is_long else "Education"])
+                if isinstance(tag, str) and tag.strip()
+            ][:7],
             "categoryId": cfg["category_id"],
             "defaultLanguage": "hi",
             "defaultAudioLanguage": "hi",
         },
         "status": status_body,
     }
-    media = MediaFileUpload(str(mp4), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
-    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
-    resp = None
-    while resp is None:
-        _, resp = req.next_chunk()
-    vid = resp["id"]
+    vid = job.get("video_id")
+    if not vid and marker:
+        vid = _find_existing_upload(yt, ch, marker)
+    if not vid:
+        media = MediaFileUpload(str(mp4), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
+        req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+        resp = None
+        while resp is None:
+            _, resp = req.next_chunk(num_retries=3)
+        vid = resp["id"]
+    job["video_id"] = vid
+    if checkpoint:
+        checkpoint(job)
 
     # Attach custom high-CTR thumbnail when available (silently skip if channel is not yet phone-verified for custom thumbnails)
     thumb_uploaded = False
@@ -162,20 +196,31 @@ def upload_one_job(job: dict, dry_run: bool = False) -> dict:
             print(f"  [{ch_key}] Thumbnail attach skipped ({str(te)[:110]})")
 
     u_st, p_st = "uploaded", "processing"
+    privacy = None
     for _ in range(10):
-        info = yt.videos().list(part="status,processingDetails", id=vid).execute()["items"][0]
-        u_st = info["status"].get("uploadStatus", "unknown")
-        p_st = info.get("processingDetails", {}).get("processingStatus", "unknown")
-        if u_st == "processed" and p_st == "succeeded":
-            break
+        videos = yt.videos().list(part="status,processingDetails", id=vid).execute(num_retries=2).get("items", [])
+        if videos:
+            info = videos[0]
+            u_st = info["status"].get("uploadStatus", "unknown")
+            p_st = info.get("processingDetails", {}).get("processingStatus", "unknown")
+            privacy = info["status"].get("privacyStatus")
+            if publish_mode == "private_review" and (privacy != "private" or info["status"].get("publishAt")):
+                raise RuntimeError("YouTube did not confirm a private, unscheduled review upload")
+            if u_st == "processed" and p_st == "succeeded":
+                break
+            if u_st in {"failed", "rejected", "deleted"} or p_st in {"failed", "terminated"}:
+                raise ValueError(f"YouTube rejected video {vid}: {u_st}/{p_st}")
         time.sleep(8)
+    else:
+        raise RuntimeError(f"YouTube processing incomplete for {vid}: {u_st}/{p_st}")
 
-    video_url = f"https://www.youtube.com/watch?v={vid}" if is_long else f"https://youtube.com/shorts/{vid}"
+    video_url = f"https://www.youtube.com/watch?v={vid}" if is_long or publish_mode == "private_review" else f"https://youtube.com/shorts/{vid}"
     return {
         "ch_key": ch_key,
         "channel": ch["snippet"]["title"].strip(),
         "format": "long_16x9" if is_long else "short_9x16",
         "status": "uploaded",
+        "privacy": privacy,
         "video_id": vid,
         "shorts_url": video_url,
         "title": safe_title,

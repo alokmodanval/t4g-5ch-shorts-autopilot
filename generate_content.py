@@ -11,6 +11,8 @@ from google import genai
 from google.genai import types
 
 from config import CHANNELS, OUTPUT_DIR, get_ffmpeg, get_gemini_api_key
+from editorial import review_plan
+from urllib.parse import urlsplit
 from fetch_sources import (
     EDU_CURATED_TOPICS,
     SHERU_MORAL_THEMES,
@@ -83,10 +85,11 @@ def _extract_json(text: str) -> dict:
 
 
 def _normalize_plan(data: dict) -> dict:
-    assert "beats" in data and len(data["beats"]) == 4, "Need exactly 4 beats"
+    if not isinstance(data.get("beats"), list) or len(data["beats"]) != 4:
+        raise ValueError("Need exactly four beats")
     tot_words = 0
     for idx, b in enumerate(data["beats"], 1):
-        b["id"] = b.get("id") or f"b{idx}"
+        b["id"] = f"b{idx}"
         spoken = b.get("spoken") or b.get("narration") or b.get("script") or b.get("text")
         if not spoken or not str(spoken).strip():
             raise ValueError(f"Beat {idx} missing 'spoken' text")
@@ -97,7 +100,10 @@ def _normalize_plan(data: dict) -> dict:
         b["title_accent"] = str(b.get("title_accent") or "")[:34]
         caps = b.get("caption_lines") or [b["spoken"][:34]]
         b["caption_lines"] = [str(c).strip()[:42] for c in caps if str(c).strip()] or [b["spoken"][:34]]
-    assert tot_words >= 65, f"Script too short ({tot_words} words)"
+    if not 65 <= tot_words <= 125:
+        raise ValueError(f"Script needs 65–125 words, got {tot_words}")
+    if not str(data.get("yt_title", "")).strip() or not str(data.get("yt_description", "")).strip():
+        raise ValueError("Missing title or description")
     raw_scenes = data.get("scene_prompts")
     if isinstance(raw_scenes, list) and len(raw_scenes) >= 4:
         data["scene_prompts"] = [str(s).strip()[:220] for s in raw_scenes[:4]]
@@ -156,14 +162,45 @@ def _sanitize_desc(txt: str) -> str:
     return txt.replace("<", "(").replace(">", ")").strip()[:4500]
 
 
-def _build_prompt(ch_key: str, state: dict, recent_titles: list[str]) -> tuple[str, dict]:
+def _source_brief(candidates: list[dict], recent: list[str]) -> dict:
+    def words(text):
+        return set(re.findall(r"[a-z0-9]+", text.lower())) - {"a", "and", "the", "for", "to", "in"}
+
+    seen = [words(title) for title in recent]
+    for item in candidates:
+        url = urlsplit(item.get("url") or "")
+        tokens = words(item.get("title") or "")
+        if url.scheme != "https" or not url.hostname or not tokens:
+            continue
+        if any(len(tokens & previous) / len(tokens) >= .78 for previous in seen):
+            continue
+        return item
+    raise ValueError("No usable, uncovered story source")
+
+
+def _build_prompt(ch_key: str, state: dict, recent_titles: list[str], linked_long: dict | None = None) -> tuple[str, dict]:
     avoid = "; ".join(recent_titles[:20] + state.get("recent_topics", {}).get(ch_key, [])[:30])
     extra = {}
+    if linked_long:
+        example = (
+            "Show a reproducible workflow step and its output."
+            if ch_key == "ch2_tools4genz"
+            else "Explain one exact concept with a small, checked numerical example."
+        )
+        return f"""Create one standalone 4-beat Hinglish Short from this lesson: {linked_long['title']}.
+Use only this lesson excerpt for claims: {linked_long.get('context', '')}
+{example} Start with a payoff or problem in the first sentence, then show the demonstration.
+Return JSON with topic_short, hud_tag, yt_title, yt_description, yt_tags and four beats.
+Each beat needs kicker, title_top, title_accent, spoken and caption_lines. Total 80–105 spoken words.
+Do not add a statistic or any claim absent from the source.""", extra
 
     if ch_key == "ch1_t4g":
         cands = fetch_tech_news_candidates()
-        feed_txt = "\n".join(f"- {c['title']} ({c['summary'][:140]})" for c in cands[:12])
-        prompt = f"""Pick ONE fresh, factual, high-impact tech/AI/cybersecurity news story from these feeds that is NOT in already-covered topics.
+        story = _source_brief(cands, recent_titles + state.get("recent_topics", {}).get(ch_key, []))
+        extra["source_urls"] = [story["url"]]
+        feed_txt = f"{story['title']} — {story['summary'][:320]}"
+
+        prompt = f"""Cover only the supplied news source. Open with one concrete change and who it affects. Use only facts supported by the source summary; omit speculation and invented numbers.
 ALREADY COVERED (DO NOT REPEAT): {avoid}
 LIVE FEEDS:
 {feed_txt}
@@ -177,7 +214,7 @@ Return ONLY valid JSON with crisp natural Romanized Hinglish narration for a 4-b
   "yt_tags": ["T4G", "TechNewsHindi", "AI", "Shorts"],
   "beats": [
     {{"id": "b1", "kicker": "MAX 32 CHARS", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "22-26 word energetic Hinglish hook with exact fact", "caption_lines": ["<=34 chars line 1", "<=34 chars line 2", "<=34 chars line 3"], "strip": "Short 1-line summary max 64 chars"}},
-    {{"id": "b2", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "...", "bar_label": "SHORT METRIC TITLE", "bar_value": "EXACT NUMBER OR STAT", "bar_pct": 82}},
+    {{"id": "b2", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "A short verified fact from the supplied story"}},
     {{"id": "b3", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "..."}},
     {{"id": "b4", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "Wrap-up + impact + T4G subscribe CTA in Hinglish", "caption_lines": ["...", "...", "..."], "strip": "SUBSCRIBE T4G FOR DAILY TECH NEWS"}}
   ]
@@ -186,8 +223,11 @@ Return ONLY valid JSON with crisp natural Romanized Hinglish narration for a 4-b
 
     if ch_key == "ch2_tools4genz":
         cands = fetch_dev_tools_candidates()
-        feed_txt = "\n".join(f"- {c['title']} ({c['summary'][:140]})" for c in cands[:12])
-        prompt = f"""Pick ONE fresh AI developer tool, CLI agent, open-source repo, or coding framework story from these feeds NOT in already-covered topics.
+        story = _source_brief(cands, recent_titles + state.get("recent_topics", {}).get(ch_key, []))
+        extra["source_urls"] = [story["url"]]
+        feed_txt = f"{story['title']} — {story['summary'][:320]}"
+
+        prompt = f"""Cover only the supplied developer source. Show one concrete workflow based on its description. Do not invent a tool feature, measured gain, terminal output, or command.
 ALREADY COVERED: {avoid}
 LIVE DEV FEEDS:
 {feed_txt}
@@ -201,7 +241,7 @@ Return ONLY valid JSON for a 4-beat Hinglish Short (~85-105 words total):
   "yt_tags": ["Tools4genz", "AIDevTools", "Coding", "Shorts"],
   "beats": [
     {{"id": "b1", "kicker": "MAX 32 CHARS", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "22-26 word Hinglish developer hook", "caption_lines": ["<=34 chars", "<=34 chars", "<=34 chars"], "strip": "Short summary <=64 chars"}},
-    {{"id": "b2", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "...", "bar_label": "TOOL ARCHITECTURE METRIC", "bar_value": "KEY SPEC", "bar_pct": 86}},
+    {{"id": "b2", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "A short practical step grounded in the supplied story"}},
     {{"id": "b3", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "..."}},
     {{"id": "b4", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "Actionable takeaway + Tools4genz subscribe CTA", "caption_lines": ["...", "...", "..."], "strip": "SUBSCRIBE TOOLS4GENZ FOR AI DEV TOOLS"}}
   ]
@@ -310,17 +350,13 @@ Return ONLY valid JSON (~95-115 words total across 4 beats, 22-30 words per beat
     if ch_key == "ch5_dharma":
         verse = get_next_dharma_verse(state)
         extra["verse"] = verse
-        if verse.get("dynamic"):
-            verse_block = f"""DAY NUMBER: {verse['day']}
-TARGET MANDALA VERSE: {verse['ref']} (or if that exact reference is unavailable in your verified memory, pick the next un-covered authentic Rigveda Mandala 1 / Isha Upanishad verse NOT in ALREADY COVERED)
-ALREADY COVERED (DO NOT REPEAT): {avoid}"""
-        else:
-            verse_block = f"""DAY NUMBER: {verse['day']}
+        extra["source_urls"] = verse.get("sources", [])
+        verse_block = f"""DAY NUMBER: {verse['day']}
 REFERENCE: {verse['ref']} (Rishi {verse['rishi']}, Devata {verse['devata']}, Chhandas {verse['chhandas']})
 DEVANAGARI: {verse['devanagari']}
 IAST: {verse['iast']}
-PADAPATHA: {json.dumps(verse['padapatha_focus'], ensure_ascii=False)}
-BHASHYAS: {json.dumps(verse['bhashyas'], ensure_ascii=False)}"""
+WORD NOTES: {json.dumps(verse['padapatha_focus'], ensure_ascii=False)}
+SOURCE NOTES: {json.dumps(verse['bhashyas'], ensure_ascii=False)}"""
         prompt = f"""Create a respectful, GenZ-relatable Hinglish explanation script strictly grounded ONLY in this verified Vedic verse and scholarly commentaries (DO NOT invent anything outside established Vedic scholarship):
 {verse_block}
 
@@ -329,12 +365,12 @@ Return ONLY valid JSON (~95-115 words total across 4 beats):
   "topic_short": "Day {verse['day']} {verse['ref']}",
   "hud_tag": "{verse['ref'].upper()}",
   "yt_title": "Day {verse['day']}: Catchy authentic {verse['ref']} GenZ title under 88 chars | T4G Dharma #Shorts",
-  "yt_description": "T4G Dharma Day {verse['day']} with exact Devanagari mantra, Rishi/Devata/Chhandas, Sayana, Dayananda & scholarly references (NO < or >)",
+  "yt_description": "T4G Dharma Day {verse['day']} with exact Devanagari mantra, Rishi/Devata/Chhandas, only the supplied source attribution (NO < or >)",
   "yt_tags": ["T4G Dharma", "{verse['ref']}", "Day {verse['day']}", "Rigveda", "Sanatana Dharma", "Shorts"],
   "beats": [
     {{"id": "b1", "kicker": "DAY {verse['day']} • {verse['ref'].upper()}", "title_top": "MAX 24 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Hook mentioning Day {verse['day']} & reciting crisp mantra essence in Hinglish", "caption_lines": ["<=34 chars", "<=34 chars", "<=34 chars"]}},
     {{"id": "b2", "kicker": "WORD-BY-WORD PADAPATHA", "title_top": "PADAPATHA MEANING", "title_accent": "{verse['ref'].upper()}", "spoken": "Explain key Sanskrit words accurately in Hinglish", "caption_lines": ["...", "...", "..."]}},
-    {{"id": "b3", "kicker": "VERIFIED COMMENTARIES", "title_top": "SAYANA & DAYANANDA", "title_accent": "SCHOLARLY CROSS-CHECK", "spoken": "Cite Sayana, Swami Dayananda & Vedic scholarship accurately in Hinglish", "caption_lines": ["...", "...", "..."]}},
+    {{"id": "b3", "kicker": "VERIFIED COMMENTARIES", "title_top": "ATTRIBUTED MEANING", "title_accent": "SCHOLARLY CROSS-CHECK", "spoken": "Explain the supplied interpretation and attribute only its named source", "caption_lines": ["...", "...", "..."]}},
     {{"id": "b4", "kicker": "GENZ TAKEAWAY • DAY {verse['day']}", "title_top": "MAX 24 CHARS", "title_accent": "MAX 24 CHARS", "spoken": "Practical life takeaway + Day {verse['day']+1} T4G Dharma subscribe CTA", "caption_lines": ["...", "...", "..."], "strip": "DAY {verse['day']+1} NEXT • SUBSCRIBE @T4G_Dharma"}}
   ]
 }}"""
@@ -544,6 +580,7 @@ def generate_channel_package(
     skip_yt_lookup: bool = False,
     slot_idx: int = 0,
     linked_long: dict | None = None,
+    is_review: bool = False,
 ) -> dict:
     """Plan script (Gemini Flash/Gemma) + synthesize 1 consistent human Gemini TTS track, then split cleanly by pause."""
     cfg = CHANNELS[ch_key]
@@ -561,19 +598,28 @@ def generate_channel_package(
             print(f"[{ch_key}] CACHED script+audio -> {existing['total_speech']}s")
             return existing
 
-    recent = [] if skip_yt_lookup else fetch_recent_yt_titles(ch_key)
-    prompt, extra = _build_prompt(ch_key, state, recent)
-    if linked_long and linked_long.get("title"):
+    if is_review:
+        verse = get_next_dharma_verse({"next_dharma_day": 19}) if ch_key == "ch5_dharma" else None
+        extra = {"verse": verse} if verse else {}
+        plan = _normalize_plan(review_plan(ch_key, verse))
+    else:
+        recent = [] if skip_yt_lookup else fetch_recent_yt_titles(ch_key)
+        prompt, extra = _build_prompt(ch_key, state, recent, linked_long)
         prompt += (
-            f"\n\nCOMPANION SHORT MODE: Tie this punchy Short directly as a viral teaser/key insight from our just-published full deep-dive lesson: "
-            f"'{linked_long['title']}'. End the final beat by telling viewers the full chapter link is in the description!"
+            "\nOpen on a clear question, result or decision. Keep the payoff specific. "
+            "Use short spoken sentences. Avoid generic subscribe lines and unsupported quantitative claims."
         )
-    plan = _call_llm_json(client, prompt)
+        plan = _call_llm_json(client, prompt)
+    plan["source_urls"] = plan.get("source_urls", []) if is_review else extra.get("source_urls", [])
     if linked_long and linked_long.get("video_id"):
-        vid = linked_long["video_id"]
-        watch_line = f"Watch Full Deep-Dive Lesson: https://youtube.com/watch?v={vid}\n\n"
-        plan["yt_description"] = watch_line + plan["yt_description"]
-        plan["linked_long_video_id"] = vid
+        plan["linked_long_video_id"] = linked_long["video_id"]
+        video_url = f"https://youtube.com/watch?v={plan['linked_long_video_id']}"
+        plan["yt_description"] += f"\n\nCompanion lesson: {video_url}"
+    if plan["source_urls"]:
+        plan["yt_description"] += "\n\nSources:\n" + "\n".join(plan["source_urls"])
+    # The Sanskrit display and opening audio are sourced independently of the model.
+    if extra.get("verse"):
+        plan["beats"][0]["spoken"] = extra["verse"]["devanagari"]
     plan["yt_description"] = _sanitize_desc(plan["yt_description"])
     plan["yt_title"] = plan["yt_title"][:98]
 
@@ -581,7 +627,13 @@ def generate_channel_package(
     full_script = "\n\n".join(b["spoken"].strip().rstrip(".।") + "." for b in plan["beats"])
     lex_script = apply_pronunciation_lexicon(full_script)
     strict_hindi = ch_key in ("ch4_sheru", "ch5_dharma")
-    tts_script = _to_devanagari_for_tts(client, lex_script, strict_zero_latin=strict_hindi)
+    if ch_key == "ch5_dharma" and extra.get("verse"):
+        rest = "\n\n".join(beat["spoken"] for beat in plan["beats"][1:])
+        tts_script = extra["verse"]["devanagari"] + "\n\n" + _to_devanagari_for_tts(
+            client, apply_pronunciation_lexicon(rest), strict_zero_latin=True,
+        )
+    else:
+        tts_script = _to_devanagari_for_tts(client, lex_script, strict_zero_latin=strict_hindi)
     full_raw = audio_dir / "full_raw.wav"
     full_clean = audio_dir / "full_clean.wav"
     tts_engine = _synthesize_tts_track(client, cfg, ch_key, tts_script, full_raw, ffmpeg, slot_idx=slot_idx, label="4 beats")
@@ -627,6 +679,7 @@ def generate_channel_package(
     plan["ch_key"] = ch_key
     plan["total_speech"] = tot_dur
     plan["tts_engine"] = tts_engine
+    plan["is_review"] = is_review
     plan["extra"] = extra
     pkg_file.write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"[{ch_key}] PACKAGE READY ({tts_engine}): {plan['topic_short']} ({tot_dur:.2f}s)")

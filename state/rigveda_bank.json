@@ -264,5 +264,293 @@
       {"tradition": "Swami Dayananda Saraswati", "point": "True wisdom gives Dakṣa (competence) and Apas (purposeful Karma) rather than passive daydreaming."},
       {"tradition": "Vedic Closing (Mandala 1 Sukta 2)", "point": "Completes Sukta 2 by uniting insight, cosmic law, and skillful daily work."}
     ]
+  },
+  {
+    "day": 19,
+    "ref": "Rigveda 1.3.1",
+    "rishi": "Madhucchandas Vaiśvāmitra",
+    "devata": "Aśvins",
+    "chhandas": "Gāyatrī",
+    "devanagari": "अश्विना यज्वरीरिषो द्रवत्पाणी शुभस्पती ।\nपुरुभुजा चनस्यतम् ॥१॥",
+    "iast": "aśvinā yajvarīriṣo dravatpāṇī śubhas patī |\npurubhujācanasyatam ||",
+    "padapatha_focus": [
+      "Aśvinā • the Aśvin twins",
+      "Dravatpāṇī • nimble hands"
+    ],
+    "bhashyas": [
+      {
+        "tradition": "R. T. H. Griffith — translation summary",
+        "point": "The Aśvins are invited to accept the sacrificial food."
+      }
+    ],
+    "sources": [
+      "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A9",
+      "https://www.sacred-texts.com/hin/rvsan/rv01003.htm",
+      "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
+    ]
+  },
+  {
+    "day": 20,
+    "ref": "Rigveda 1.3.2",
+    "rishi": "Madhucchandas Vaiśvāmitra",
+    "devata": "Aśvins",
+    "chhandas": "Gāyatrī",
+    "devanagari": "अश्विना पुरुदंससा नरा शवीरया धिया ।\nधिष्ण्या वनतं गिरः ॥२॥",
+    "iast": "aśvinā purudaṃsasā narā śavīrayā dhiyā |\ndhiṣṇyā vanataṃ giraḥ ||",
+    "padapatha_focus": [
+      "Aśvinā • the Aśvin twins",
+      "Giraḥ • songs or voices"
+    ],
+    "bhashyas": [
+      {
+        "tradition": "R. T. H. Griffith — translation summary",
+        "point": "The singers ask the Aśvins to receive their songs."
+      }
+    ],
+    "sources": [
+      "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A9",
+      "https://www.sacred-texts.com/hin/rvsan/rv01003.htm",
+      "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
+    ]
+  },
+  {
+    "day": 21,
+    "ref": "Rigveda 1.3.3",
+    "rishi": "Madhucchandas Vaiśvāmitra",
+    "devata": "Aśvins",
+    "chhandas": "Gāyatrī",
+    "devanagari": "दस्रा युवाकवः सुता नासत्या वृक्तबर्हिषः ।\nआ यातं रुद्रवर्तनी ॥३॥",
+    "iast": "dasrā yuvākavaḥ sutā nāsatyā vṛktabarhiṣaḥ |\nā yātaṃ rudravartanī ||",
+    "padapatha_focus": [
+      "Nāsatyā • the Nāsatyas",
+      "Ā yātam • come here, addressed to two"
+    ],
+    "bhashyas": [
+      {
+        "tradition": "R. T. H. Griffith — translation summary",
+        "point": "The Nāsatyas are invited to come for the prepared offering."
+      }
+    ],
+    "sources": [
+      "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A9",
+      "https://www.sacred-texts.com/hin/rvsan/rv01003.htm",
+      "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
+    ]
+  },
+  {
+    "day": 22,
+    "ref": "Rigveda 1.3.4",
+    "rishi": "Madhucchandas Vaiśvāmitra",
+    "devata": "Indra",
+    "chhandas": "Gāyatrī",
+    "devanagari": "इन्द्रा याहि चित्रभानो सुता इमे त्वायवः ।\nअण्वीभिस्तना पूतासः ॥४॥",
+    "iast": "indrā yāhi citrabhāno sutā ime tvāyavaḥ |\naṇvībhistanā pūtāsaḥ ||",
+    "padapatha_focus": [
+      "Indrā yāhi • Indra, come",
+      "Sutā ime • these pressed offerings"
+    ],
+    "bhashyas": [
+      {
+        "tradition": "R. T. H. Griffith — translation summary",
+        "point": "The opening of the Indra verses invites him to the prepared libation."
+      }
+    ],
+    "sources": [
+      "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A9",
+      "https://www.sacred-texts.com/hin/rvsan/rv01003.htm",
+      "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
+    ]
+  },
+  {
+    "day": 23,
+    "ref": "Rigveda 1.3.5",
+    "rishi": "Madhucchandas Vaiśvāmitra",
+    "devata": "Indra",
+    "chhandas": "Gāyatrī",
+    "devanagari": "इन्द्रा याहि धियेषितो विप्रजूतः सुतावतः ।\nउप ब्रह्माणि वाघतः ॥५॥",
+    "iast": "indrā yāhi dhiyeṣito viprajūtaḥ sutāvataḥ |\nupa brahmāṇi vāghataḥ ||",
+    "padapatha_focus": [
+      "Indrā yāhi • Indra, come",
+      "Brahmāṇi • prayers in this rendering"
+    ],
+    "bhashyas": [
+      {
+        "tradition": "R. T. H. Griffith — translation summary",
+        "point": "The singer calls Indra to the prayers of the priest presenting the libation."
+      }
+    ],
+    "sources": [
+      "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A9",
+      "https://www.sacred-texts.com/hin/rvsan/rv01003.htm",
+      "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
+    ]
+  },
+  {
+    "day": 24,
+    "ref": "Rigveda 1.3.6",
+    "rishi": "Madhucchandas Vaiśvāmitra",
+    "devata": "Indra",
+    "chhandas": "Gāyatrī",
+    "devanagari": "इन्द्रा याहि तूतुजान उप ब्रह्माणि हरिवः ।\nसुते दधिष्व नश्चनः ॥६॥",
+    "iast": "indrā yāhi tūtujāna upa brahmāṇi harivaḥ |\nsute dadhiṣvanaścanaḥ ||",
+    "padapatha_focus": [
+      "Harivaḥ • lord of bay horses",
+      "Sute • at the offering"
+    ],
+    "bhashyas": [
+      {
+        "tradition": "R. T. H. Griffith — translation summary",
+        "point": "The singer asks Indra to come quickly and take delight in the libation."
+      }
+    ],
+    "sources": [
+      "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A9",
+      "https://www.sacred-texts.com/hin/rvsan/rv01003.htm",
+      "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
+    ]
+  },
+  {
+    "day": 25,
+    "ref": "Rigveda 1.3.7",
+    "rishi": "Madhucchandas Vaiśvāmitra",
+    "devata": "Viśve Devāḥ",
+    "chhandas": "Gāyatrī",
+    "devanagari": "ओमासश्चर्षणीधृतो विश्वे देवास आ गत ।\nदाश्वांसो दाशुषः सुतम् ॥७॥",
+    "iast": "omāsaścarṣaṇīdhṛto viśve devāsa ā gata |\ndāśvāṃso dāśuṣaḥ sutam ||",
+    "padapatha_focus": [
+      "Viśve devāsa • all the gods",
+      "Ā gata • come here"
+    ],
+    "bhashyas": [
+      {
+        "tradition": "R. T. H. Griffith — translation summary",
+        "point": "The worshipper invites the assembled gods to the offering."
+      }
+    ],
+    "sources": [
+      "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A9",
+      "https://www.sacred-texts.com/hin/rvsan/rv01003.htm",
+      "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
+    ]
+  },
+  {
+    "day": 26,
+    "ref": "Rigveda 1.3.8",
+    "rishi": "Madhucchandas Vaiśvāmitra",
+    "devata": "Viśve Devāḥ",
+    "chhandas": "Gāyatrī",
+    "devanagari": "विश्वे देवासो अप्तुरः सुतमा गन्त तूर्णयः ।\nउस्रा इव स्वसराणि ॥८॥",
+    "iast": "viśve devāso apturaḥ sutam ā ganta tūrṇayaḥ |\nusrā ivasvasarāṇi ||",
+    "padapatha_focus": [
+      "Viśve devāso • all the gods",
+      "Tūrṇayaḥ • swift"
+    ],
+    "bhashyas": [
+      {
+        "tradition": "R. T. H. Griffith — translation summary",
+        "point": "The gods are asked to come swiftly, with a comparison to cows returning to their stalls."
+      }
+    ],
+    "sources": [
+      "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A9",
+      "https://www.sacred-texts.com/hin/rvsan/rv01003.htm",
+      "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
+    ]
+  },
+  {
+    "day": 27,
+    "ref": "Rigveda 1.3.9",
+    "rishi": "Madhucchandas Vaiśvāmitra",
+    "devata": "Viśve Devāḥ",
+    "chhandas": "Gāyatrī",
+    "devanagari": "विश्वे देवासो अस्रिध एहिमायासो अद्रुहः ।\nमेधं जुषन्त वह्नयः ॥९॥",
+    "iast": "viśve devāso asridha ehimāyāso adruhaḥ |\nmedhaṃ juṣanta vahnayaḥ ||",
+    "padapatha_focus": [
+      "Viśve devāso • all the gods",
+      "Adruhaḥ • free of deceit"
+    ],
+    "bhashyas": [
+      {
+        "tradition": "R. T. H. Griffith — translation summary",
+        "point": "The assembled gods are asked to accept the sacred draught."
+      }
+    ],
+    "sources": [
+      "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A9",
+      "https://www.sacred-texts.com/hin/rvsan/rv01003.htm",
+      "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
+    ]
+  },
+  {
+    "day": 28,
+    "ref": "Rigveda 1.3.10",
+    "rishi": "Madhucchandas Vaiśvāmitra",
+    "devata": "Sarasvatī",
+    "chhandas": "Gāyatrī",
+    "devanagari": "पावका नः सरस्वती वाजेभिर्वाजिनीवती ।\nयज्ञं वष्टु धियावसुः ॥१०॥",
+    "iast": "pāvakā naḥ sarasvatī vājebhirvājinīvatī |\nyajñaṃ vaṣṭu dhiyāvasuḥ ||",
+    "padapatha_focus": [
+      "Sarasvatī • Sarasvatī",
+      "Yajñam • sacrifice or rite"
+    ],
+    "bhashyas": [
+      {
+        "tradition": "R. T. H. Griffith — translation summary",
+        "point": "The singer asks bright Sarasvatī to favor the sacrifice."
+      }
+    ],
+    "sources": [
+      "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A9",
+      "https://www.sacred-texts.com/hin/rvsan/rv01003.htm",
+      "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
+    ]
+  },
+  {
+    "day": 29,
+    "ref": "Rigveda 1.3.11",
+    "rishi": "Madhucchandas Vaiśvāmitra",
+    "devata": "Sarasvatī",
+    "chhandas": "Gāyatrī",
+    "devanagari": "चोदयित्री सूनृतानां चेतन्ती सुमतीनाम् ।\nयज्ञं दधे सरस्वती ॥११॥",
+    "iast": "codayitrī sūnṛtānāṃ cetantī sumatīnām |\nyajñaṃ dadhe sarasvatī ||",
+    "padapatha_focus": [
+      "Sūnṛtānām • pleasing or truthful words",
+      "Sumatīnām • gracious thoughts"
+    ],
+    "bhashyas": [
+      {
+        "tradition": "R. T. H. Griffith — translation summary",
+        "point": "The verse calls Sarasvatī an inspirer of songs and gracious thoughts."
+      }
+    ],
+    "sources": [
+      "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A9",
+      "https://www.sacred-texts.com/hin/rvsan/rv01003.htm",
+      "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
+    ]
+  },
+  {
+    "day": 30,
+    "ref": "Rigveda 1.3.12",
+    "rishi": "Madhucchandas Vaiśvāmitra",
+    "devata": "Sarasvatī",
+    "chhandas": "Gāyatrī",
+    "devanagari": "महो अर्णः सरस्वती प्र चेतयति केतुना ।\nधियो विश्वा वि राजति ॥१२॥",
+    "iast": "maho arṇaḥ sarasvatī pra cetayati ketunā |\ndhiyo viśvā vi rājati ||",
+    "padapatha_focus": [
+      "Maho arṇaḥ • a mighty flood",
+      "Dhiyo • thoughts or insights"
+    ],
+    "bhashyas": [
+      {
+        "tradition": "R. T. H. Griffith — translation summary",
+        "point": "Griffith renders Sarasvatī as a mighty flood who illuminates pious thought."
+      }
+    ],
+    "sources": [
+      "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%A9",
+      "https://www.sacred-texts.com/hin/rvsan/rv01003.htm",
+      "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
+    ]
   }
 ]

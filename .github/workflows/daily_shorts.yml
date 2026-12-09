@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_mode:
-        description: 'Slot: morning_7am, noon_12pm, evening_7pm, tonight_10pm, or immediate'
+        description: 'Slot: morning_7am, noon_12pm, evening_7pm, tonight_10pm, immediate, or private_review'
         required: false
         default: 'morning_7am'
       dry_run:
@@ -26,53 +26,12 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
-  precheck:
-    runs-on: ubuntu-latest
-    outputs:
-      should_run: ${{ steps.chk.outputs.should_run }}
-    steps:
-      - uses: actions/checkout@v4
-      - id: chk
-        run: |
-          python3 - << 'PY'
-          import json, os
-          from datetime import datetime, timedelta, timezone
-          from pathlib import Path
-
-          mode = os.environ.get("PUBLISH_MODE", "morning_7am") or "morning_7am"
-          force = os.environ.get("FORCE_TODAY", "") == "true"
-          dry = os.environ.get("DRY_RUN", "") == "true"
-          if force or dry:
-              print("should_run=true")
-              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                  f.write("should_run=true\n")
-              raise SystemExit(0)
-
-          IST = timezone(timedelta(hours=5, minutes=30))
-          today = datetime.now(IST).strftime("%Y-%m-%d")
-          slot_key = f"{today}:{mode}"
-          st_file = Path("state/series_state.json")
-          state = json.loads(st_file.read_text(encoding="utf-8")) if st_file.exists() else {}
-          slot_done = state.get("last_success_slot_ist", {}).get(slot_key, {})
-          required = ["ch1_t4g", "ch2_tools4genz", "ch3_edu", "ch4_sheru", "ch5_dharma"]
-          all_done = all(bool(slot_done.get(k)) for k in required)
-          val = "false" if all_done else "true"
-          print(f"slot={slot_key}, all_done={all_done}, should_run={val}")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write(f"should_run={val}\n")
-          PY
-        env:
-          PUBLISH_MODE: ${{ github.event.inputs.publish_mode }}
-          FORCE_TODAY: ${{ github.event.inputs.force_today }}
-          DRY_RUN: ${{ github.event.inputs.dry_run }}
-
   produce-and-schedule:
-    needs: precheck
-    if: needs.precheck.outputs.should_run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 60
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -116,45 +75,85 @@ jobs:
           printf '%s' "$TOKEN_SHERU" > secrets/token_therichestmansheru.json
           printf '%s' "$TOKEN_T4G_DHARMA" > secrets/token_subhashchandran-21.json
 
+      - name: Find latest production retry snapshot
+        if: inputs.publish_mode != 'private_review' && !inputs.dry_run && github.ref == 'refs/heads/main'
+        id: retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=pending-uploads&per_page=30" \
+            --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")][0].workflow_run.id // empty')"
+          echo "run_id=$latest" >> "$GITHUB_OUTPUT"
+
+      - name: Restore pending renders
+        if: steps.retry.outputs.run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: pending-uploads
+          path: output/restored-pending-snapshot
+          run-id: ${{ steps.retry.outputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Restore retry manifest
+        if: steps.retry.outputs.run_id != ''
+        run: python queue_snapshot.py restore
+
       - name: Run 5-Channel Autopilot Pipeline
+        id: pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PUBLISH_MODE: ${{ inputs.publish_mode || 'morning_7am' }}
+          INCLUDE_LONG: ${{ inputs.include_long || 'auto' }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          FORCE_TODAY: ${{ inputs.force_today }}
         run: |
-          FLAGS="--publish-mode ${{ github.event.inputs.publish_mode || 'morning_7am' }} --include-long ${{ github.event.inputs.include_long || 'auto' }}"
-          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            FLAGS="$FLAGS --dry-run"
-          fi
-          if [ "${{ github.event.inputs.force_today }}" = "true" ]; then
-            FLAGS="$FLAGS --force-today"
-          fi
-          python run_autopilot.py $FLAGS
+          flags=(--publish-mode "$PUBLISH_MODE" --include-long "$INCLUDE_LONG")
+          if [[ "$DRY_RUN" == true ]]; then flags+=(--dry-run); fi
+          if [[ "$FORCE_TODAY" == true ]]; then flags+=(--force-today); fi
+          python -u run_autopilot.py "${flags[@]}"
+
+      - name: Prepare the retry snapshot for the next production run
+        id: snapshot
+        if: ${{ !cancelled() && steps.pipeline.outcome != 'skipped' && inputs.publish_mode != 'private_review' && !inputs.dry_run && github.ref == 'refs/heads/main' }}
+        run: python queue_snapshot.py pack
+
+      - name: Save production retry snapshot
+        if: ${{ !cancelled() && steps.snapshot.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: pending-uploads
+          path: output/pending-snapshot/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
 
       - name: Publish Run Summary & Sync Cloudflare Dashboard
         if: always()
         env:
           CF_INGEST_SECRET: ${{ secrets.CF_INGEST_SECRET }}
+          PUBLISH_MODE: ${{ inputs.publish_mode || 'morning_7am' }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           python3 - << 'PY'
           import json, os, urllib.request
           from pathlib import Path
 
-          hist_file = Path("state/history.json")
-          if not hist_file.exists():
+          report = Path("output/run-report.json")
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path and report.is_file():
+              latest = json.loads(report.read_text(encoding="utf-8"))
+              lines = [f"### Run: {latest['timestamp_ist']} ({latest['mode']})", "",
+                       "| Channel | Status | Title | Video |", "|---|---|---|---|"]
+              for item in latest["items"]:
+                  row = (item.get("channel"), item.get("status"), item.get("title"),
+                         item.get("shorts_url") or item.get("error"))
+                  lines.append("| " + " | ".join(str(field or "-").replace("|", "&#124;").replace("\n", " ") for field in row) + " |")
+              Path(summary_path).write_text("\n".join(lines) + "\n", encoding="utf-8")
+          if os.environ.get("PUBLISH_MODE") == "private_review" or os.environ.get("DRY_RUN") == "true" or not report.is_file():
               raise SystemExit(0)
-          runs = json.loads(hist_file.read_text(encoding="utf-8"))
-          if runs:
-              latest = runs[0]
-              lines = [f"### Run: {latest.get('timestamp_ist')} (`{latest.get('mode')}`)", "", "| Channel | Status | Title | Link |", "|---|---|---|---|"]
-              for it in latest.get("items", []):
-                  lines.append(f"| {it.get('channel','')} | {it.get('status','')} | {it.get('title','') or '-'} | {it.get('shorts_url','') or it.get('error','') or '-'} |")
-              summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-              if summary_path:
-                  Path(summary_path).write_text("\n".join(lines) + "\n", encoding="utf-8")
-
+          runs = json.loads(Path("state/history.json").read_text(encoding="utf-8"))
           secret = os.environ.get("CF_INGEST_SECRET", "").lstrip("\ufeff").strip()
           if secret:
               req = urllib.request.Request(
@@ -176,13 +175,13 @@ jobs:
         with:
           name: daily-shorts-report-${{ github.run_number }}
           path: |
-            dashboard.html
-            state/history.json
+            output/run-report.json
             output/**/qc_frames/*.jpg
+            output/**/thumb_short.jpg
           retention-days: 7
 
       - name: Save Updated Series State & Dashboard
-        if: github.event.inputs.dry_run != 'true'
+        if: ${{ !cancelled() && !inputs.dry_run && inputs.publish_mode != 'private_review' && github.ref == 'refs/heads/main' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

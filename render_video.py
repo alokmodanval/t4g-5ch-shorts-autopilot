@@ -5,17 +5,13 @@ import concurrent.futures
 import html as htmllib
 import json
 import os
-import random
 import re
 import subprocess
-import time
-import urllib.parse
-import urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-from config import ASS_FONT, CHANNELS, CUSTOM_DROPS_DIR, OUTPUT_DIR, get_chrome_exe, get_ffmpeg, get_gemini_api_key
-from fetch_sources import fetch_openverse_image, fetch_stock_photo, fetch_wikimedia_image
+from config import ASS_FONT, CHANNELS, CUSTOM_DROPS_DIR, OUTPUT_DIR, get_chrome_exe, get_ffmpeg
+from editorial import draw_scene, verify_render
 
 FPS = 24
 
@@ -34,223 +30,61 @@ def _fmt_ass(sec: float) -> str:
 
 
 def _write_ass(plan: dict, ass_path: Path, is_dharma: bool = False, landscape: bool = False) -> None:
-    """Kinetic active-word gold-pop ASS captions shared cleanly across 9:16 Shorts and 16:9 Long videos."""
+    """Readable phrase captions within each narration beat."""
     prim = "&H00FEF9C3" if is_dharma else "&H00FFFFFF"
-    hi_col = "&H004DE1FF"  # BGR #FFE14D warm bright gold highlight
+    hi_col = "&H004DE1FF"
     px, py = (1920, 1080) if landscape else (1080, 1920)
-    fsize = 44 if landscape else 64
-    margin_v = 52 if landscape else 190
-    chunk_sz = 5 if landscape else 3
+    fsize = 42 if landscape else 57
+    margin_v = 62 if landscape else 285
     hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {px}
 PlayResY: {py}
-WrapStyle: 2
+WrapStyle: 0
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{ASS_FONT},{fsize},{prim},{hi_col},&H00090D18,&H88090D18,-1,0,0,0,100,100,0,0,1,4.8,2.2,2,80,80,{margin_v},1
+Style: Cap,{ASS_FONT},{fsize},{prim},{hi_col},&H00090D18,&H88090D18,-1,0,0,0,100,100,0,0,1,4.8,2.2,2,80,135,{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = [hdr]
     cur = 0.0
-    items = plan.get("slides") if landscape else plan["beats"]
+    items = plan["slides"] if landscape else plan["beats"]
     for beat in items:
         dur = float(beat["duration"])
-        raw_text = str(beat.get("spoken") or " ".join(beat.get("caption_lines") or [])).strip()
-        words = [w for w in raw_text.replace("\n", " ").split() if w]
-        if not words:
-            cur += dur
-            continue
-
-        weights = [max(2, len(re.sub(r"[^A-Za-z0-9\u0900-\u097F]", "", w)) + 1) for w in words]
-        tot_w = sum(weights)
-        timed = []
-        w_cur = cur
-        for w, wt in zip(words, weights):
-            dt = dur * (wt / tot_w)
-            timed.append((w, w_cur, max(w_cur + 0.08, w_cur + dt)))
-            w_cur += dt
-
-        for idx in range(0, len(timed), chunk_sz):
-            chunk = timed[idx : idx + chunk_sz]
-            for active_i, (_, ev_start, ev_end) in enumerate(chunk):
-                if active_i == len(chunk) - 1:
-                    ev_end = chunk[-1][2]
-                pop = "{\\fscx96\\fscy96\\t(0,80,\\fscx104\\fscy104)\\t(80,145,\\fscx100\\fscy100)}" if active_i == 0 else ""
-                rendered = []
-                for wi, (wtok, _, _) in enumerate(chunk):
-                    clean_w = wtok.replace("\\", "").replace("{", "").replace("}", "")
-                    if wi == active_i:
-                        rendered.append(f"{{\\c{hi_col}\\fscx110\\fscy110}}{clean_w}{{\\r}}")
-                    else:
-                        rendered.append(clean_w)
-                lines.append(f"Dialogue: 0,{_fmt_ass(ev_start)},{_fmt_ass(ev_end)},Cap,,0,0,0,,{pop}{' '.join(rendered)}\n")
+        raw = str(beat.get("spoken") or " ".join(beat.get("caption_lines") or []))
+        words = raw.replace(chr(92), "").replace("{", "").replace("}", "").split()
+        # Phrase blocks use beat timing without implying word-perfect synchronization.
+        groups = [words[i:i+6] for i in range(0, len(words), 6)]
+        spoken_chars = sum(len(word) for word in words)
+        start = cur
+        for group in groups:
+            end = start + dur * sum(len(word) for word in group) / spoken_chars
+            lines.append(f"Dialogue: 0,{_fmt_ass(start)},{_fmt_ass(end)},Cap,,0,0,0,," + " ".join(group) + "\n")
+            start = end
         cur += dur
     ass_path.write_text("".join(lines), encoding="utf-8")
 
 
-CHANNEL_ART_STYLE = {
-    "ch1_t4g": "sleek futuristic tech newsroom editorial 3D art, dramatic blue and red lighting, no text, no watermark",
-    "ch2_tools4genz": "modern AI software engineering cyberpunk neon illustration, emerald and cyan glow, no text, no watermark",
-    "ch3_edu": "vivid colorful science and physics concept illustration, clean cinematic lighting, no text, no words",
-    "ch4_sheru": "cute vibrant 3D Pixar-style kids storybook animation, warm golden lighting, expressive animals, no text",
-    "ch5_dharma": "sacred ancient Vedic golden temple and cosmic dawn painting, spiritual warm glow, no text, no letters",
-}
-
-
-def _gen_one_scene_image(
-    ch_key: str,
-    scene_prompt: str,
-    topic_short: str,
-    idx: int,
-    out_path: Path,
-    gemini_disabled: list[bool],
-    used_urls: set[str],
-    landscape: bool = False,
-) -> tuple[Path | None, str | None]:
-    if out_path.exists() and out_path.stat().st_size > 20_000:
-        return out_path, None
-
-    orient_txt = "Horizontal 16:9 widescreen" if landscape else "Vertical 9:16 portrait"
-    pw, ph = (1280, 720) if landscape else (720, 1280)
-    styled = f"{orient_txt}, {CHANNEL_ART_STYLE.get(ch_key, 'cinematic 3D digital art, no text')}: {scene_prompt}"
-
-    # 1. Try Gemini Image Generation first (when Gemini image quota is active on account)
-    if not gemini_disabled[0]:
-        try:
-            from google import genai
-            from google.genai import types
-
-            client = genai.Client(api_key=get_gemini_api_key(), http_options={"api_version": "v1beta"})
-            for mdl in ("gemini-2.5-flash-image", "gemini-3.1-flash-image-preview", "gemini-3.1-flash-lite-image"):
-                try:
-                    resp = client.models.generate_content(
-                        model=mdl,
-                        contents=styled,
-                        config=types.GenerateContentConfig(response_modalities=["IMAGE"]),
-                    )
-                    for part in resp.parts:
-                        if getattr(part, "inline_data", None) and part.inline_data.data:
-                            out_path.write_bytes(part.inline_data.data)
-                            if out_path.stat().st_size > 20_000:
-                                print(f"  [{ch_key}] Scene {idx+1} AI image via {mdl}")
-                                return out_path, None
-                except Exception as ge:
-                    if "429" in str(ge) or "RESOURCE_EXHAUSTED" in str(ge):
-                        gemini_disabled[0] = True
-                        break
-        except Exception:
-            gemini_disabled[0] = True
-
-    # 2. Pollinations Flux AI hero art (Scene 1) — guarantees unique AI artwork every video
-    if idx == 0:
-        seed = abs(hash(f"{scene_prompt}:{idx}:{time.time_ns()}")) % 999999 + 1
-        pollinations_url = (
-            f"https://image.pollinations.ai/prompt/{urllib.parse.quote(styled)}"
-            f"?width={pw}&height={ph}&nologo=true&seed={seed}"
-        )
-        for attempt in range(2):
-            try:
-                req = urllib.request.Request(pollinations_url, headers={"User-Agent": "T4G-Autopilot/1.0"})
-                with urllib.request.urlopen(req, timeout=35) as resp:
-                    data = resp.read()
-                if len(data) > 20_000 and data[:3] in (b"\xff\xd8\xff", b"\x89PN"):
-                    out_path.write_bytes(data)
-                    print(f"  [{ch_key}] Scene {idx+1} unique AI image generated ({len(data)//1024}KB)")
-                    return out_path, None
-            except Exception as pe:
-                print(f"  [{ch_key}] Scene {idx+1} AI gen retry {attempt+1}: {str(pe)[:70]}")
-                time.sleep(2.0)
-
-    # 3. Build distinct scene-tailored search queries & fetch unused images across Pexels/Pixabay, Openverse & Wikimedia
-    raw_words = [w for w in re.findall(r"[A-Za-z0-9]+", scene_prompt) if len(w) >= 3]
-    topic_words = [w for w in re.findall(r"[A-Za-z0-9]+", topic_short) if len(w) >= 3]
-    niche_hint = {
-        "ch1_t4g": ["futuristic", "technology"],
-        "ch2_tools4genz": ["software", "developer"],
-        "ch3_edu": ["science", "physics"],
-        "ch4_sheru": ["illustration", "storybook"],
-        "ch5_dharma": ["india", "temple"],
-    }.get(ch_key, [])
-
-    q_primary = " ".join((raw_words[idx % max(1, len(raw_words)):][:2] + niche_hint[:1]))
-    q_secondary = " ".join((topic_words[:2] + niche_hint[:1])) or ch_key
-    q_broad = " ".join(niche_hint)
-    stock_orient = "landscape" if landscape else "portrait"
-
-    for q in dict.fromkeys([q_primary, q_secondary, q_broad]):
-        saved, used_u = fetch_stock_photo(q, out_path, used_urls=used_urls, orientation=stock_orient)
-        if saved:
-            print(f"  [{ch_key}] Scene {idx+1} Pexels/Pixabay B-roll ({q})")
-            return saved, used_u
-        saved, used_u = fetch_openverse_image(q, out_path, used_urls=used_urls)
-        if saved:
-            print(f"  [{ch_key}] Scene {idx+1} Openverse unique photo ({q})")
-            return saved, used_u
-        saved, used_u = fetch_wikimedia_image(q, out_path, used_urls=used_urls)
-        if saved:
-            print(f"  [{ch_key}] Scene {idx+1} Wikimedia unique photo ({q})")
-            return saved, used_u
-
-    return None, None
-
-
 def _pick_visuals(
-    ch_key: str,
-    plan: dict,
-    ch_out: Path,
-    used_urls: set[str] | None = None,
-    count: int = 4,
-    landscape: bool = False,
-) -> tuple[list[Path], list[str]]:
-    cfg = CHANNELS[ch_key]
-    drops = sorted(list((CUSTOM_DROPS_DIR / ch_key).glob("*.jpg")) + list((CUSTOM_DROPS_DIR / ch_key).glob("*.png")))
-    if drops and not landscape:
-        return [drops[i % len(drops)] for i in range(count)], []
-
-    vdir = cfg["visual_dir"]
-    pool = sorted([p for p in vdir.glob("*.jpg") if "avatar" not in p.name.lower()] + list(vdir.glob("*.png")))
-    assert pool, f"No visual assets in {vdir}"
-    shift = abs(hash(f"{plan.get('topic_short', ch_key)}:{time.time_ns()}")) % len(pool)
-    rotated = pool[shift:] + pool[:shift]
-
+    ch_key: str, ch_out: Path, count: int = 4, landscape: bool = False, *, allow_drops: bool = True,
+) -> list[Path]:
+    drops = sorted((CUSTOM_DROPS_DIR / ch_key).glob("*"))
+    drops = [path for path in drops if path.suffix.lower() in {".jpg", ".png"}]
     scenes_dir = ch_out / "scenes"
     scenes_dir.mkdir(parents=True, exist_ok=True)
-    if landscape:
-        scene_prompts = [s.get("scene_prompt") or s.get("title", "") for s in plan.get("slides", [])]
-    else:
-        scene_prompts = plan.get("scene_prompts") or [
-            f"{b.get('title_top','')} {b.get('title_accent','')}, {plan.get('topic_short','')}" for b in plan["beats"]
-        ]
-    shared_used = set(used_urls or set())
-    new_urls: list[str] = []
-    gemini_disabled = [False]
-    results: list[Path | None] = [None] * count
-
+    panels = []
     for i in range(count):
-        try:
-            pth, used_u = _gen_one_scene_image(
-                ch_key,
-                scene_prompts[i % max(1, len(scene_prompts))],
-                plan.get("topic_short", ""),
-                i,
-                scenes_dir / f"scene_{i+1}.jpg",
-                gemini_disabled,
-                shared_used,
-                landscape=landscape,
-            )
-            results[i] = pth
-            if used_u:
-                new_urls.append(used_u)
-        except Exception as e:
-            print(f"  [{ch_key}] Scene {i+1} visual warn: {e}")
-
-    final_paths = [results[i] if results[i] else rotated[i % len(rotated)] for i in range(count)]
-    return final_paths, new_urls
+        if i < len(drops) and not landscape and allow_drops:
+            panels.append(drops[i])
+        else:
+            panel = scenes_dir / f"editorial_{i+1}.jpg"
+            draw_scene(ch_key, i, panel, landscape=landscape)
+            panels.append(panel)
+    return panels
 
 
 def _esc(val: str, maxlen: int = 80) -> str:
@@ -287,8 +121,6 @@ def _build_html(plan: dict, bg_paths: list[Path]) -> tuple[str, list[dict], floa
         )
         mid_html = ""
         bot_html = ""
-        fn_type = "none"
-        fn_payload = {}
 
         if ch_key == "ch5_dharma" and verse:
             if i == 0:
@@ -308,21 +140,18 @@ def _build_html(plan: dict, bg_paths: list[Path]) -> tuple[str, list[dict], floa
                 mid_html = f'<div style="display:flex;flex-direction:column;gap:12px;">{cards}</div>'
             else:
                 bot_html = f'<div class="strip" style="text-align:center;border-color:{cfg["accent"]};"><div style="font-size:24px;font-weight:950;color:#FEF08A;">{_esc(b.get("strip", "SUBSCRIBE @T4G_Dharma"), 64)}</div></div>'
-        elif ch_key == "ch3_edu" and b.get("bars"):
-            bot_html = '<canvas id="cv-meter" width="996" height="118" style="width:996px;height:118px;"></canvas>'
-            fn_type = "bars"
-            fn_payload = {"bars": b["bars"], "accent": cfg["accent"], "secondary": cfg["secondary"]}
-        elif ch_key in ("ch1_t4g", "ch2_tools4genz") and b.get("bar_label"):
-            bot_html = '<canvas id="cv-meter" width="996" height="118" style="width:996px;height:118px;"></canvas>'
-            fn_type = "gauge"
-            fn_payload = {
-                "label": str(b.get("bar_label", ""))[:42],
-                "value": str(b.get("bar_value", ""))[:58],
-                "pct": int(b.get("bar_pct", 80)),
-                "accent": cfg["accent"],
-            }
         elif b.get("strip"):
-            bot_html = f'<div class="strip" style="border-color:{cfg["accent"]};text-align:center;"><div style="font-size:23px;font-weight:800;color:#F1F5F9;">{_esc(b["strip"], 76)}</div></div>'
+            bot_html = f'<div class="strip" style="border-color:{cfg["accent"]};text-align:center;"><div style="font-size:35px;font-weight:800;color:#F1F5F9;">{_esc(b["strip"], 76)}</div></div>'
+
+        examples = {
+            "Passkeys Explained": ("ACCOUNT → PASSKEY", "PUBLIC KEY  /  PRIVATE KEY", "CHALLENGE  →  SIGNATURE", "PASSKEY SETTINGS"),
+            "Git Bisect Regression Demo": ("PASS ... ? ... FAIL", "git bisect start", "Run the same test", "git bisect reset"),
+            "Light Before Thunder": ("ONE FLASH, TWO SIGNALS", "LIGHT FIRST  /  SOUND LATER", "3 s × 340 m/s ≈ 1 km", "d ≈ v × Δt"),
+            "Sheru Story Sound Design": ("CALL … ECHO", "Original → quieter repeat", "REVEAL THE WALL", "Try both timings"),
+        }
+        if plan.get("is_review") and plan["topic_short"] in examples:
+            example = examples[plan["topic_short"]][i]
+            bot_html = f'<div class="strip example">{_esc(example, 60)}</div>'
 
         op = 0.48 if (ch_key == "ch5_dharma" and i in (1, 2)) else 0.94
         js_beats.append({
@@ -336,12 +165,10 @@ def _build_html(plan: dict, bg_paths: list[Path]) -> tuple[str, list[dict], floa
             "top": top_html,
             "mid": mid_html,
             "bottom": bot_html,
-            "fn_type": fn_type,
-            "fn_payload": fn_payload,
         })
 
     footer_html = (
-        f'<footer id="ref-footer">Verified Ref: {_esc(verse["ref"], 40)} • Sāyaṇa, Dayananda &amp; Vedic Scholarship</footer>'
+        f'<footer id="ref-footer">{_esc(verse["ref"], 40)} • Source in description</footer>'
         if ch_key == "ch5_dharma" and verse
         else ""
     )
@@ -361,13 +188,14 @@ def _build_html(plan: dict, bg_paths: list[Path]) -> tuple[str, list[dict], floa
   .live-dot {{ width:11px; height:11px; border-radius:50%; background:{cfg["secondary"]}; }}
   .prog-track {{ height:5px; border-radius:999px; background:rgba(255,255,255,0.14); overflow:hidden; }}
   .prog-fill {{ height:100%; width:0%; background:linear-gradient(90deg,{cfg["accent"]},{cfg["secondary"]}); }}
-  #top-card {{ position:fixed; top:174px; left:42px; right:42px; z-index:5; }}
-  #mid-stage {{ position:fixed; top:385px; left:42px; right:42px; z-index:5; }}
-  #bottom-strip {{ position:fixed; bottom:326px; left:42px; right:42px; z-index:5; }}
+  #top-card {{ position:fixed; top:181px; left:58px; right:145px; z-index:5; }}
+  #mid-stage {{ position:fixed; top:420px; left:58px; right:145px; z-index:5; }}
+  #bottom-strip {{ position:fixed; bottom:470px; left:58px; right:145px; z-index:5; }}
   .card {{ padding:20px 26px; border-radius:22px; background:rgba(9,13,26,0.86); border:1.8px solid rgba(56,189,248,0.48); box-shadow:0 16px 42px rgba(0,0,0,0.62); }}
   .kicker {{ font-size:19px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; }}
-  .big-title {{ font-size:40px; font-weight:950; line-height:1.14; color:#FFF; }}
+  .big-title {{ font-size:61px; font-weight:950; line-height:1.14; color:#FFF; }}
   .strip {{ padding:16px 24px; border-radius:18px; background:rgba(9,13,26,0.88); border:1.6px solid rgba(255,255,255,0.2); }}
+  .example {{ font-size:36px; font-weight:800; text-align:center; border-color:{cfg["accent"]}; }}
   .sanskrit-box {{ padding:18px 22px; border-radius:20px; background:rgba(18,12,26,0.88); border:1.8px solid rgba(251,191,36,0.6); text-align:center; }}
   .skt {{ font-size:31px; font-weight:800; line-height:1.5; color:#FEF08A; }}
   .iast {{ font-size:20px; color:#FDE68A; margin-top:6px; font-style:italic; }}
@@ -413,31 +241,6 @@ function drawParticles(gt){{
   ctx.globalAlpha = 1;
 }}
 
-function drawMeter(b, lt){{
-  const cv = document.getElementById('cv-meter'); if(!cv) return;
-  const ctx = cv.getContext('2d'), W=cv.width, H=cv.height;
-  ctx.clearRect(0,0,W,H);
-  ctx.fillStyle='rgba(8,14,26,0.92)'; ctx.strokeStyle=b.fn_payload.accent || '#38BDF8'; ctx.lineWidth=2;
-  ctx.beginPath(); ctx.roundRect(2,2,W-4,H-4,18); ctx.fill(); ctx.stroke();
-  const p = easeOut(clamp(lt/2.2));
-  if(b.fn_type === 'gauge'){{
-    ctx.fillStyle='#93C5FD'; ctx.font='900 19px Segoe UI'; ctx.fillText(b.fn_payload.label, 24, 34);
-    ctx.fillStyle='#1E293B'; ctx.beginPath(); ctx.roundRect(24,48,W-48,24,8); ctx.fill();
-    ctx.fillStyle=b.fn_payload.accent; ctx.beginPath(); ctx.roundRect(24,48,Math.round((W-48)*(b.fn_payload.pct/100)*p),24,8); ctx.fill();
-    ctx.fillStyle='#FFF'; ctx.font='900 22px Consolas'; ctx.fillText(b.fn_payload.value, 24, 102);
-  }} else if(b.fn_type === 'bars'){{
-    const bars = b.fn_payload.bars || [];
-    bars.slice(0,2).forEach((bar, idx) => {{
-      const y = 26 + idx*46;
-      const bw = Math.max(70, Math.round(520 * (bar[2]/100) * p));
-      ctx.fillStyle = idx===0 ? b.fn_payload.accent : b.fn_payload.secondary;
-      ctx.beginPath(); ctx.roundRect(24, y, bw, 30, 8); ctx.fill();
-      ctx.fillStyle='#FFF'; ctx.font='800 18px Segoe UI';
-      ctx.fillText(bar[0] + ': ' + bar[1], bw + 38, y + 21);
-    }});
-  }}
-}}
-
 window.__activeBeat = null;
 window.__prevImg = null;
 window.seekTo = function(gt, totalDur){{
@@ -477,7 +280,6 @@ window.seekTo = function(gt, totalDur){{
     el.style.transform = `scale(${{sc.toFixed(4)}}) translate(${{(b.zoom[2]*p).toFixed(2)}}px, ${{(b.zoom[3]*p).toFixed(2)}}px)`;
   }}
   drawParticles(gt);
-  drawMeter(b, lt);
 }};
 </script></body></html>"""
     return html, bounds, tot
@@ -607,7 +409,7 @@ def render_channel_video(plan: dict, run_tag: str, used_urls: set[str] | None = 
     qc_dir = ch_out / "qc_frames"
     qc_dir.mkdir(parents=True, exist_ok=True)
 
-    bg_paths, new_used_urls = _pick_visuals(ch_key, plan, ch_out, used_urls=used_urls)
+    bg_paths = _pick_visuals(ch_key, ch_out, allow_drops=not plan.get("is_review"))
     thumb_path = render_custom_thumbnail(
         ch_key,
         bg_paths[0],
@@ -664,20 +466,20 @@ def render_channel_video(plan: dict, run_tag: str, used_urls: set[str] | None = 
         ], cwd=str(ch_out), check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     qc_files = []
-    for bnd in bounds:
-        ts = bnd["start"] + (bnd["end"] - bnd["start"]) * 0.65
+    for idx, bnd in enumerate(bounds):
+        ts = bnd["start"] + (0.6 if idx == 0 else (bnd["end"] - bnd["start"]) * 0.65)
         qpath = qc_dir / f"qc_{bnd['id']}.jpg"
         if not qpath.exists():
             subprocess.run([ffmpeg, "-y", "-ss", f"{ts:.3f}", "-i", str(final_mp4), "-frames:v", "1", "-q:v", "2", str(qpath)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         qc_files.append(str(qpath))
 
+    verify_render(final_mp4, qc_files, ffmpeg, tot_video)
     print(f"[{ch_key}] RENDERED -> {final_mp4.name} ({final_mp4.stat().st_size/(1024*1024):.1f} MB, {tot_video:.2f}s)")
     return {
         "mp4": str(final_mp4),
         "duration": tot_video,
         "qc_frames": qc_files,
         "thumbnail": str(thumb_path) if thumb_path else "",
-        "new_visual_urls": new_used_urls,
     }
 
 
@@ -696,7 +498,7 @@ def render_long_video(plan: dict, run_tag: str, used_urls: set[str] | None = Non
     qc_dir.mkdir(parents=True, exist_ok=True)
 
     slides = plan["slides"]
-    bg_paths, new_used_urls = _pick_visuals(ch_key, plan, ch_out, used_urls=used_urls, count=len(slides), landscape=True)
+    bg_paths = _pick_visuals(ch_key, ch_out, count=len(slides), landscape=True)
     lesson = plan.get("lesson") or {}
     thumb_path = render_custom_thumbnail(
         ch_key,
@@ -826,11 +628,11 @@ def render_long_video(plan: dict, run_tag: str, used_urls: set[str] | None = Non
             subprocess.run([ffmpeg, "-y", "-ss", f"{ts:.2f}", "-i", str(final_mp4), "-frames:v", "1", "-q:v", "2", str(qpath)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         qc_files.append(str(qpath))
 
+    verify_render(final_mp4, qc_files, ffmpeg, tot_video, landscape=True)
     print(f"[{ch_key}:LONG] RENDERED -> {final_mp4.name} ({final_mp4.stat().st_size/(1024*1024):.1f} MB, {tot_video:.2f}s)")
     return {
         "mp4": str(final_mp4),
         "duration": tot_video,
         "qc_frames": qc_files,
         "thumbnail": str(thumb_path) if thumb_path else "",
-        "new_visual_urls": new_used_urls,
     }

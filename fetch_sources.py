@@ -221,7 +221,9 @@ def load_state() -> dict:
 
 
 def save_state(state: dict) -> None:
-    STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+    temp = STATE_FILE.with_suffix(".tmp")
+    temp.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+    temp.replace(STATE_FILE)
 
 
 def get_next_dharma_verse(state: dict) -> dict:
@@ -229,19 +231,12 @@ def get_next_dharma_verse(state: dict) -> dict:
     day = int(state.get("next_dharma_day", 5))
     for entry in bank:
         if entry["day"] == day:
+            required = ("ref", "devanagari", "iast", "padapatha_focus", "bhashyas")
+            missing = [key for key in required if not entry.get(key)]
+            if missing:
+                raise ValueError(f"Incomplete verified Rigveda entry for Day {day}: {', '.join(missing)}")
             return entry
-    # Day 19+: automatically step sequentially into Rigveda Mandala 1 Sukta 3+ without ever repeating past verses
-    offset = max(1, day - 18)
-    sukta = 3 + ((offset - 1) // 9)
-    mantra = ((offset - 1) % 9) + 1
-    return {
-        "day": day,
-        "ref": f"Rigveda 1.{sukta}.{mantra}",
-        "rishi": "Madhucchandas Vaishvamitra",
-        "devata": "Aśvins / Indra / Viśvedevas (Vedic Tradition)",
-        "chhandas": "Gayatri / Vedic Meter",
-        "dynamic": True,
-    }
+    raise ValueError(f"Verified Rigveda entry unavailable for Day {day}")
 
 
 def _download_valid_image(url: str, dest_path: Path, timeout: float = 14.0) -> Path | None:
