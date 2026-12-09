@@ -20,10 +20,11 @@
     17,
     18
   ],
-  "edu_topic_index": 17,
-  "sheru_topic_index": 17,
+  "edu_topic_index": 18,
+  "sheru_topic_index": 18,
   "recent_topics": {
     "ch1_t4g": [
+      "Microsoft Warns AI Secret Language",
       "Nvidia GPU Smuggling Ring Busted",
       "Tesla-SpaceX Merger Cancelled",
       "Instinct DoorDash Agent Delivery",
@@ -46,6 +47,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "Build Production E-Commerce AI Agent",
       "Hybrid AI Coding Workflow Hack",
       "Open Source Test Quality Analyzer",
       "Browser AI Task Session Isolation",
@@ -68,6 +70,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Mass Defect & Binding Energy",
       "Trigonometric Compound Angle Formulas",
       "Doppler Effect Sound Frequency Shift",
       "Lenz's Law Energy Conservation",
@@ -92,6 +95,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Cheeku Tota Aur Gayab Akshar",
       "Rocky Robot and the Singing Stone",
       "Tara Aur Jaadui Sapno Ka Badal",
       "Chhote Sheru Aur Sunehri Chabi",
@@ -248,6 +252,12 @@
       "ch2_tools4genz": "03:56 IST",
       "ch3_edu": "04:03 IST",
       "ch4_sheru": "04:06 IST"
+    },
+    "2026-12-09:noon_12pm": {
+      "ch1_t4g": "09:50 IST",
+      "ch2_tools4genz": "09:53 IST",
+      "ch3_edu": "09:56 IST",
+      "ch4_sheru": "10:00 IST"
     }
   },
   "used_visual_urls": [
@@ -401,7 +411,20 @@
     "https://live.staticflickr.com/2760/4390734850_3524a98d94_b.jpg",
     "https://live.staticflickr.com/3148/5866610264_1e9e53b0f1_b.jpg",
     "https://live.staticflickr.com/6172/6228871488_4039532228_b.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/d/df/NASA%E2%80%99s_Hubble_Telescope_Makes_First_Atmospheric_Study_of_Earth-Sized_Exoplanets_%2828152436400%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    "https://upload.wikimedia.org/wikipedia/commons/d/df/NASA%E2%80%99s_Hubble_Telescope_Makes_First_Atmospheric_Study_of_Earth-Sized_Exoplanets_%2828152436400%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://live.staticflickr.com/3223/3108869062_b6d927f807_b.jpg",
+    "https://live.staticflickr.com/65535/54226570757_ca7988b0ea_b.jpg",
+    "https://live.staticflickr.com/392/18840689574_1f735b82c1.jpg",
+    "https://live.staticflickr.com/6146/5951785435_8a3db02933_b.jpg",
+    "https://live.staticflickr.com/6069/6130341482_26d6f70089_b.jpg",
+    "https://live.staticflickr.com/3623/3458601119_96dd7d1498_b.jpg",
+    "https://live.staticflickr.com/65535/52403913109_b75fcb921d_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/6/66/Einstein_Ring_Gravitational_Lens-_SDSS_J073728_45%2B321618_5_%28opo0532b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://live.staticflickr.com/5328/9684625829_75810fc758_b.jpg",
+    "https://live.staticflickr.com/65535/51815628938_6b786154d4.jpg",
+    "https://live.staticflickr.com/65535/53173901322_8c7dc4a029_b.jpg",
+    "https://live.staticflickr.com/429/31625560463_6f9659067f_b.jpg",
+    "https://live.staticflickr.com/3684/10470882416_681dcac82c_b.jpg"
   ],
   "last_long_date_ist": {
     "ch2_tools4genz": "2026-12-09",
