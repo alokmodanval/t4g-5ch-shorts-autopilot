@@ -20,10 +20,11 @@
     17,
     18
   ],
-  "edu_topic_index": 18,
-  "sheru_topic_index": 18,
+  "edu_topic_index": 19,
+  "sheru_topic_index": 19,
   "recent_topics": {
     "ch1_t4g": [
+      "Canva Launches Cora AI Assistant",
       "Microsoft Warns AI Secret Language",
       "Nvidia GPU Smuggling Ring Busted",
       "Tesla-SpaceX Merger Cancelled",
@@ -47,6 +48,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "AI Agent No-Test Workflow",
       "Build Production E-Commerce AI Agent",
       "Hybrid AI Coding Workflow Hack",
       "Open Source Test Quality Analyzer",
@@ -70,6 +72,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Bragg Law X-Ray Diffraction",
       "Mass Defect & Binding Energy",
       "Trigonometric Compound Angle Formulas",
       "Doppler Effect Sound Frequency Shift",
@@ -95,6 +98,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Golu Haathi Aur Antariksh Phool",
       "Cheeku Tota Aur Gayab Akshar",
       "Rocky Robot and the Singing Stone",
       "Tara Aur Jaadui Sapno Ka Badal",
@@ -258,6 +262,12 @@
       "ch2_tools4genz": "09:53 IST",
       "ch3_edu": "09:56 IST",
       "ch4_sheru": "10:00 IST"
+    },
+    "2026-12-09:evening_7pm": {
+      "ch1_t4g": "16:49 IST",
+      "ch2_tools4genz": "16:52 IST",
+      "ch3_edu": "16:54 IST",
+      "ch4_sheru": "16:57 IST"
     }
   },
   "used_visual_urls": [
@@ -424,7 +434,21 @@
     "https://live.staticflickr.com/65535/51815628938_6b786154d4.jpg",
     "https://live.staticflickr.com/65535/53173901322_8c7dc4a029_b.jpg",
     "https://live.staticflickr.com/429/31625560463_6f9659067f_b.jpg",
-    "https://live.staticflickr.com/3684/10470882416_681dcac82c_b.jpg"
+    "https://live.staticflickr.com/3684/10470882416_681dcac82c_b.jpg",
+    "https://live.staticflickr.com/1361/5106718590_f7bfc3847a_b.jpg",
+    "https://live.staticflickr.com/3426/3907185711_dc31717597_b.jpg",
+    "https://live.staticflickr.com/65535/53615872733_3e6cd51ee5_b.jpg",
+    "https://live.staticflickr.com/65535/53626688381_b74f62e8bb_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/8/8e/Sales_Dashboard_Full_screen_v2.png",
+    "https://live.staticflickr.com/3941/33460323080_f011021164_b.jpg",
+    "https://live.staticflickr.com/131/376855190_7287570c18_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/f/fd/Bragg_diffraction_01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://live.staticflickr.com/2714/4101516382_e05b95fbdf_b.jpg",
+    "https://live.staticflickr.com/5310/5559087128_6b49e8d92b_b.jpg",
+    "https://live.staticflickr.com/8528/8642318249_1848405fcd_b.jpg",
+    "https://live.staticflickr.com/6146/5998489576_04c59e0fc1_b.jpg",
+    "https://live.staticflickr.com/7547/15134964433_7937a28846_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/0/0b/PIA17358-MarsInSightLander-20140326.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
   ],
   "last_long_date_ist": {
     "ch2_tools4genz": "2026-12-09",
