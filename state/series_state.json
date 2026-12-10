@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 21,
+  "next_dharma_day": 22,
   "completed_days": [
     1,
     2,
@@ -20,12 +20,14 @@
     17,
     18,
     19,
-    20
+    20,
+    21
   ],
-  "edu_topic_index": 21,
-  "sheru_topic_index": 21,
+  "edu_topic_index": 22,
+  "sheru_topic_index": 22,
   "recent_topics": {
     "ch1_t4g": [
+      "Nvidia Business Risks Official Warning",
       "Nothing AI Wearables Strategy",
       "Jensen Huang Salary $1 Now",
       "Canva Launches Cora AI Assistant",
@@ -52,6 +54,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "Engagement Beyond Final Page Logic",
       "2026 AI Code Ownership Audit",
       "RAG & Vector DB Architecture",
       "AI Agent No-Test Workflow",
@@ -78,6 +81,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Coulomb's Law Electrostatics Guide",
       "Radioactive Decay Half Life Physics",
       "Newton's Second Law",
       "Bragg Law X-Ray Diffraction",
@@ -106,6 +110,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Chhote Sheru Aur Khushiyon Ka Bulbula",
       "Meenu Billi Aur Rang Badalte Patte",
       "Tinku Kachhua Aur Sunkhen Raaste Ka Raaz",
       "Golu Haathi Aur Antariksh Phool",
@@ -133,6 +138,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 21 Rigveda 1.3.3",
       "Day 20 Rigveda 1.3.2",
       "Day 19 Rigveda 1.3.1",
       "Day 18 Rigveda 1.2.9",
@@ -294,6 +300,13 @@
       "ch3_edu": "WtBODZAemdo",
       "ch4_sheru": "COZ7fc31n_U",
       "ch5_dharma": "H95O7nyzUIY"
+    },
+    "2026-12-10:evening_7pm": {
+      "ch1_t4g": "-wU6f9ViUx0",
+      "ch2_tools4genz": "8ZVyXIBYA3s",
+      "ch3_edu": "H7kZe9t7gBA",
+      "ch4_sheru": "msT1sr8rj14",
+      "ch5_dharma": "mskSZuBPB6M"
     }
   },
   "used_visual_urls": [
@@ -482,6 +495,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
       "https://techcrunch.com/2026/12/09/nothing-plans-to-be-more-than-a-challenger-in-ai-wearables-says-carl-pei/",
       "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/"
     ],
@@ -491,6 +505,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0",
       "https://dev.to/maame-codes/be-honest-how-much-of-your-code-did-ai-write-in-2026-i-asked-a-room-full-of-developers-first-58n1"
     ]
   }
