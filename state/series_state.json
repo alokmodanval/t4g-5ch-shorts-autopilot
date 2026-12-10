@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 22,
+  "next_dharma_day": 23,
   "completed_days": [
     1,
     2,
@@ -21,12 +21,14 @@
     18,
     19,
     20,
-    21
+    21,
+    22
   ],
-  "edu_topic_index": 22,
-  "sheru_topic_index": 22,
+  "edu_topic_index": 23,
+  "sheru_topic_index": 23,
   "recent_topics": {
     "ch1_t4g": [
+      "Nvidia Chip Diversion Control Plan",
       "Nvidia Business Risks Official Warning",
       "Nothing AI Wearables Strategy",
       "Jensen Huang Salary $1 Now",
@@ -54,6 +56,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "AI Agent ReAct Loop",
       "Engagement Beyond Final Page Logic",
       "2026 AI Code Ownership Audit",
       "RAG & Vector DB Architecture",
@@ -81,6 +84,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Gravitation & Escape Velocity",
       "Coulomb's Law Electrostatics Guide",
       "Radioactive Decay Half Life Physics",
       "Newton's Second Law",
@@ -110,6 +114,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Tara Aur Gaati Kyari Ka Raaz",
       "Chhote Sheru Aur Khushiyon Ka Bulbula",
       "Meenu Billi Aur Rang Badalte Patte",
       "Tinku Kachhua Aur Sunkhen Raaste Ka Raaz",
@@ -138,6 +143,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 22 Rigveda 1.3.4",
       "Day 21 Rigveda 1.3.3",
       "Day 20 Rigveda 1.3.2",
       "Day 19 Rigveda 1.3.1",
@@ -162,11 +168,11 @@
     ]
   },
   "last_success_date_ist": {
-    "ch1_t4g": "2026-12-10",
-    "ch2_tools4genz": "2026-12-10",
-    "ch3_edu": "2026-12-10",
-    "ch4_sheru": "2026-12-10",
-    "ch5_dharma": "2026-12-10"
+    "ch1_t4g": "2026-12-11",
+    "ch2_tools4genz": "2026-12-11",
+    "ch3_edu": "2026-12-11",
+    "ch4_sheru": "2026-12-11",
+    "ch5_dharma": "2026-12-11"
   },
   "last_success_slot_ist": {
     "2026-12-04:tonight_10pm": {
@@ -307,6 +313,13 @@
       "ch3_edu": "H7kZe9t7gBA",
       "ch4_sheru": "msT1sr8rj14",
       "ch5_dharma": "mskSZuBPB6M"
+    },
+    "2026-12-11:morning_7am": {
+      "ch1_t4g": "GeFIEMKONuA",
+      "ch2_tools4genz": "fh7nDx8AQ6w",
+      "ch3_edu": "ddbrkWI5uf0",
+      "ch4_sheru": "o7B9GoJCKqc",
+      "ch5_dharma": "clUdOtSYf9k"
     }
   },
   "used_visual_urls": [
@@ -490,11 +503,12 @@
     "https://upload.wikimedia.org/wikipedia/commons/0/0b/PIA17358-MarsInSightLander-20140326.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
   ],
   "last_long_date_ist": {
-    "ch2_tools4genz": "2026-12-10",
-    "ch3_edu": "2026-12-10"
+    "ch2_tools4genz": "2026-12-11",
+    "ch3_edu": "2026-12-11"
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
       "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
       "https://techcrunch.com/2026/12/09/nothing-plans-to-be-more-than-a-challenger-in-ai-wearables-says-carl-pei/",
       "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/"
