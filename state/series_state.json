@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 24,
+  "next_dharma_day": 25,
   "completed_days": [
     1,
     2,
@@ -23,12 +23,14 @@
     20,
     21,
     22,
-    23
+    23,
+    24
   ],
-  "edu_topic_index": 24,
-  "sheru_topic_index": 24,
+  "edu_topic_index": 25,
+  "sheru_topic_index": 25,
   "recent_topics": {
     "ch1_t4g": [
+      "Instinct AI launches own app",
       "Nvidia Stock Gives Back Gains",
       "Nvidia Chip Diversion Control Plan",
       "Nvidia Business Risks Official Warning",
@@ -58,6 +60,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "Presage SmartSpectra SDK Challenge Winners",
       "Podcast Led Build Workflow",
       "AI Agent ReAct Loop",
       "Engagement Beyond Final Page Logic",
@@ -87,6 +90,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Faraday's Law of Electromagnetic Induction",
       "Tyndall Effect Colloid Scattering Physics",
       "Gravitation & Escape Velocity",
       "Coulomb's Law Electrostatics Guide",
@@ -118,6 +122,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Cheeku Tota Aur Udte Phalon Ka Raaz",
       "Rocky Robot Aur Chamchamate Rang Manch Ka Raaz",
       "Tara Aur Gaati Kyari Ka Raaz",
       "Chhote Sheru Aur Khushiyon Ka Bulbula",
@@ -148,6 +153,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 24 Rigveda 1.3.6",
       "Day 23 Rigveda 1.3.5",
       "Day 22 Rigveda 1.3.4",
       "Day 21 Rigveda 1.3.3",
@@ -333,6 +339,13 @@
       "ch3_edu": "pZr91qzKVpQ",
       "ch4_sheru": "E0xtBIa44aw",
       "ch5_dharma": "5a0HVHdEZAw"
+    },
+    "2026-12-11:evening_7pm": {
+      "ch1_t4g": "HZrQtHAKjQE",
+      "ch2_tools4genz": "CYk5OeP7SW8",
+      "ch3_edu": "hnqYC4QSaoY",
+      "ch4_sheru": "8x4p2ruo5aU",
+      "ch5_dharma": "ob8RjtXeUfM"
     }
   },
   "used_visual_urls": [
@@ -521,6 +534,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
       "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/",
       "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
       "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
@@ -533,6 +547,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/devteam/congrats-to-the-presage-smartspectra-sdk-challenge-winners-563b",
       "https://dev.to/codenewbie/you-dont-have-to-want-to-be-a-developer-to-build-something-anymore-10ac",
       "https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0",
       "https://dev.to/maame-codes/be-honest-how-much-of-your-code-did-ai-write-in-2026-i-asked-a-room-full-of-developers-first-58n1"
