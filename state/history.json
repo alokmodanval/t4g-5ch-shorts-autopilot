@@ -1,5 +1,175 @@
 [
   {
+    "timestamp_ist": "2026-12-12 04:02 IST",
+    "mode": "morning_7am",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "4ZLQCi7-Ab4",
+        "shorts_url": "https://youtube.com/shorts/4ZLQCi7-Ab4",
+        "title": "SpaceX Ka 64-Foot Wall Plan! Shor Hoga Khatam? 🧱🔇 #Shorts",
+        "topic": "SpaceX 64-Foot Noise Wall",
+        "duration": 30.25,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch1_t4g/ch1_t4g_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch1_t4g/thumb_short.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch1_t4g/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch1_t4g/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch1_t4g/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch1_t4g/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-12T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "long_16x9",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "72OsM2TitQk",
+        "shorts_url": "https://www.youtube.com/watch?v=72OsM2TitQk",
+        "title": "MCP Explained: Connect AI Models to Tools & Data Like a Pro! | Module 3 Lesson 6",
+        "topic": "MCP AI Tool Integration Guide",
+        "duration": 131.9,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch2_tools4genz/long/ch2_tools4genz_long.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch2_tools4genz/long/thumb_long.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch2_tools4genz/long/qc_frames/qc_long_1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch2_tools4genz/long/qc_frames/qc_long_7.jpg"
+        ],
+        "publishAt": "2026-12-12T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "Bn0xx69FMHU",
+        "shorts_url": "https://youtube.com/shorts/Bn0xx69FMHU",
+        "title": "MCP: AI Models Ko Tools Se Kaise Jodein? | Model Context Protocol",
+        "topic": "MCP AI Integration",
+        "duration": 37.52,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch2_tools4genz/ch2_tools4genz_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch2_tools4genz/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch2_tools4genz/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch2_tools4genz/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch2_tools4genz/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch2_tools4genz/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-12T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "long_16x9",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "0NPiOAVyJkY",
+        "shorts_url": "https://www.youtube.com/watch?v=0NPiOAVyJkY",
+        "title": "Thermodynamics: 0, 1st, 2nd Laws, Entropy & Carnot Engine | NCERT Physics Ch 4 Part 6",
+        "topic": "Thermodynamics Laws & Carnot Engine",
+        "duration": 125.23,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch3_edu/long/ch3_edu_long.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch3_edu/long/thumb_long.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch3_edu/long/qc_frames/qc_long_1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch3_edu/long/qc_frames/qc_long_7.jpg"
+        ],
+        "publishAt": "2026-12-12T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "_0QWjGGIQuI",
+        "shorts_url": "https://youtube.com/shorts/_0QWjGGIQuI",
+        "title": "Carnot Efficiency Calculation Trick! 🌡️",
+        "topic": "Carnot Engine Efficiency",
+        "duration": 42.28,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch3_edu/ch3_edu_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch3_edu/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch3_edu/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch3_edu/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch3_edu/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch3_edu/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-12T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "Cd_jlhEQa5A",
+        "shorts_url": "https://youtube.com/shorts/Cd_jlhEQa5A",
+        "title": "Golu Haathi Aur Whisper Tree Ka Raaz! 🐘🌿 Jungle Adventure #Shorts",
+        "topic": "Golu Haathi Aur Whisper Tree Ka Raaz",
+        "duration": 28.09,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch4_sheru/ch4_sheru_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch4_sheru/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch4_sheru/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch4_sheru/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch4_sheru/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch4_sheru/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-12T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "AEo2rsCt3xo",
+        "shorts_url": "https://youtube.com/shorts/AEo2rsCt3xo",
+        "title": "Day 25: Why Invite All the Gods? Rigveda 1.3.7 Explained | T4G Dharma #Shorts",
+        "topic": "Day 25 Rigveda 1.3.7",
+        "duration": 32.61,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch5_dharma/ch5_dharma_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch5_dharma/thumb_short.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch5_dharma/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch5_dharma/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch5_dharma/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_034651/ch5_dharma/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-12T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-11 17:00 IST",
     "mode": "evening_7pm",
     "items": [
@@ -3177,75 +3347,6 @@
           "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1518\\ch4_sheru\\qc_frames\\qc_b2.jpg",
           "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1518\\ch4_sheru\\qc_frames\\qc_b3.jpg",
           "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1518\\ch4_sheru\\qc_frames\\qc_b4.jpg"
-        ],
-        "shorts_url": "(dry-run skipped upload)",
-        "publishAt": "2026-12-03T00:30:00Z"
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-02 15:07 IST",
-    "mode": "dry_run",
-    "items": [
-      {
-        "ch_key": "ch1_t4g",
-        "channel": "T4G",
-        "status": "dry_run_ok",
-        "title": "Bankrupt Character.AI To Sell User Data For $10M? #Shorts",
-        "topic": "Character.AI user data sale blocked",
-        "duration": 35.41,
-        "mp4": "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch1_t4g\\ch1_t4g_short.mp4",
-        "qc_frames": [
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch1_t4g\\qc_frames\\qc_b1.jpg",
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch1_t4g\\qc_frames\\qc_b2.jpg",
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch1_t4g\\qc_frames\\qc_b3.jpg",
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch1_t4g\\qc_frames\\qc_b4.jpg"
-        ],
-        "shorts_url": "(dry-run skipped upload)",
-        "publishAt": "2026-12-03T00:30:00Z"
-      },
-      {
-        "ch_key": "ch2_tools4genz",
-        "channel": "Tools4genz",
-        "status": "dry_run_ok",
-        "title": "Polishing Agent Text with New GUI Tool #Shorts",
-        "topic": "GUI for Coding Agent Text",
-        "duration": 30.93,
-        "mp4": "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch2_tools4genz\\ch2_tools4genz_short.mp4",
-        "qc_frames": [
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch2_tools4genz\\qc_frames\\qc_b1.jpg",
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch2_tools4genz\\qc_frames\\qc_b2.jpg",
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch2_tools4genz\\qc_frames\\qc_b3.jpg",
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch2_tools4genz\\qc_frames\\qc_b4.jpg"
-        ],
-        "shorts_url": "(dry-run skipped upload)",
-        "publishAt": "2026-12-03T00:30:00Z"
-      },
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "status": "failed",
-        "error": "TTS failed for ch3_edu/b4: 'spoken'"
-      },
-      {
-        "ch_key": "ch4_sheru",
-        "channel": "The sheru verse",
-        "status": "failed",
-        "error": "ch4_sheru duration out of bounds: 23.84s"
-      },
-      {
-        "ch_key": "ch5_dharma",
-        "channel": "T4G Dharma",
-        "status": "dry_run_ok",
-        "title": "Day 5: Agni As Visionary Truth In Rigveda 1.1.5 | T4G Dharma #Shorts",
-        "topic": "Day 5 Rigveda 1.1.5",
-        "duration": 32.3,
-        "mp4": "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch5_dharma\\ch5_dharma_short.mp4",
-        "qc_frames": [
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch5_dharma\\qc_frames\\qc_b1.jpg",
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch5_dharma\\qc_frames\\qc_b2.jpg",
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch5_dharma\\qc_frames\\qc_b3.jpg",
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1454\\ch5_dharma\\qc_frames\\qc_b4.jpg"
         ],
         "shorts_url": "(dry-run skipped upload)",
         "publishAt": "2026-12-03T00:30:00Z"
