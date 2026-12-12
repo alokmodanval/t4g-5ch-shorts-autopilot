@@ -1,5 +1,131 @@
 [
   {
+    "timestamp_ist": "2026-12-12 17:01 IST",
+    "mode": "evening_7pm",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "rnDKnLjM2i8",
+        "shorts_url": "https://youtube.com/shorts/rnDKnLjM2i8",
+        "title": "SpaceX Engineers Ka Data Center Revolution! ❄️🚀 #Shorts",
+        "topic": "SpaceX Engineers Cool Data Centers",
+        "duration": 30.83,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch1_t4g/ch1_t4g_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch1_t4g/thumb_short.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch1_t4g/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch1_t4g/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch1_t4g/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch1_t4g/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-12T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "OPQeuSMTWvM",
+        "shorts_url": "https://youtube.com/shorts/OPQeuSMTWvM",
+        "title": "Hackathon Haar Gaye? Study These Winners Now! #Shorts",
+        "topic": "Hackathon Winners Study Workflow",
+        "duration": 30.3,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch2_tools4genz/ch2_tools4genz_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch2_tools4genz/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch2_tools4genz/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch2_tools4genz/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch2_tools4genz/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch2_tools4genz/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-12T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "UkGV0KnYrD4",
+        "shorts_url": "https://youtube.com/shorts/UkGV0KnYrD4",
+        "title": "Current sirf ek taraf kyun behta hai? P-N Junction Diode #Shorts",
+        "topic": "P-N Junction Diode Biasing",
+        "duration": 23.98,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch3_edu/ch3_edu_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch3_edu/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch3_edu/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch3_edu/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch3_edu/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch3_edu/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-12T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "joxYUnKnbkM",
+        "shorts_url": "https://youtube.com/shorts/joxYUnKnbkM",
+        "title": "Meenu Billi Aur Khamosh Sangeet Ka Raaz! 🐱🎶 Bedtime Magic Story #Shorts",
+        "topic": "Meenu Billi Aur Khamosh Sangeet",
+        "duration": 43.69,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch4_sheru/ch4_sheru_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch4_sheru/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch4_sheru/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch4_sheru/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch4_sheru/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch4_sheru/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-12T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "gEwf5Hhm3ss",
+        "shorts_url": "https://youtube.com/shorts/gEwf5Hhm3ss",
+        "title": "Divine Unity & Honesty! Rigveda 1.3.9 Explained | Day 27 T4G Dharma #Shorts",
+        "topic": "Day 27 Rigveda 1.3.9",
+        "duration": 32.79,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch5_dharma/ch5_dharma_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch5_dharma/thumb_short.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch5_dharma/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch5_dharma/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch5_dharma/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-12_164653/ch5_dharma/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-12T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-12 09:59 IST",
     "mode": "noon_12pm",
     "items": [
@@ -3430,29 +3556,6 @@
         "channel": "T4G Dharma",
         "status": "failed",
         "error": "TTS failed for ch5_dharma/b1: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10, model: gemini-2.5-flash-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 2h55m39.348932471s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash-tts'}, 'quotaValue': '10'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '10539s'}]}}"
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-02 15:28 IST",
-    "mode": "dry_run",
-    "items": [
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "status": "dry_run_ok",
-        "title": "Why Do You See Lightning Before Thunder? Physics Facts #Shorts",
-        "topic": "Lightning Flash vs Thunder Sound Delay",
-        "duration": 30.06,
-        "mp4": "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1525\\ch3_edu\\ch3_edu_short.mp4",
-        "qc_frames": [
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1525\\ch3_edu\\qc_frames\\qc_b1.jpg",
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1525\\ch3_edu\\qc_frames\\qc_b2.jpg",
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1525\\ch3_edu\\qc_frames\\qc_b3.jpg",
-          "C:\\Users\\alok\\.gemini\\antigravity\\scratch\\T4G_Master_Autopilot\\output\\2026-12-02_1525\\ch3_edu\\qc_frames\\qc_b4.jpg"
-        ],
-        "shorts_url": "(dry-run skipped upload)",
-        "publishAt": "2026-12-03T00:30:00Z"
       }
     ]
   }

@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 27,
+  "next_dharma_day": 28,
   "completed_days": [
     1,
     2,
@@ -26,12 +26,14 @@
     23,
     24,
     25,
-    26
+    26,
+    27
   ],
-  "edu_topic_index": 27,
-  "sheru_topic_index": 27,
+  "edu_topic_index": 28,
+  "sheru_topic_index": 28,
   "recent_topics": {
     "ch1_t4g": [
+      "SpaceX Engineers Cool Data Centers",
       "Hyprlabs Shape-Shifting Delivery Robots",
       "SpaceX 64-Foot Noise Wall",
       "Instinct AI launches own app",
@@ -64,6 +66,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "Hackathon Winners Study Workflow",
       "AI Unit Test Confidence Audit",
       "MCP AI Integration",
       "Presage SmartSpectra SDK Challenge Winners",
@@ -96,6 +99,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "P-N Junction Diode Biasing",
       "Radioactive Decay Carbon Dating Physics",
       "Carnot Engine Efficiency",
       "Faraday's Law of Electromagnetic Induction",
@@ -130,6 +134,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Meenu Billi Aur Khamosh Sangeet",
       "Tinku Kachhua Aur Sunehra Sandook",
       "Golu Haathi Aur Whisper Tree Ka Raaz",
       "Cheeku Tota Aur Udte Phalon Ka Raaz",
@@ -163,6 +168,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 27 Rigveda 1.3.9",
       "Day 26 Rigveda 1.3.8",
       "Day 25 Rigveda 1.3.7",
       "Day 24 Rigveda 1.3.6",
@@ -372,6 +378,13 @@
       "ch3_edu": "ZUAMfYmxVwI",
       "ch4_sheru": "CUNxPiN3_SM",
       "ch5_dharma": "-iCwygfgJqM"
+    },
+    "2026-12-12:evening_7pm": {
+      "ch1_t4g": "rnDKnLjM2i8",
+      "ch2_tools4genz": "OPQeuSMTWvM",
+      "ch3_edu": "UkGV0KnYrD4",
+      "ch4_sheru": "joxYUnKnbkM",
+      "ch5_dharma": "gEwf5Hhm3ss"
     }
   },
   "used_visual_urls": [
@@ -560,6 +573,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
       "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
       "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
       "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
@@ -575,6 +589,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/dannwaneri/losing-a-hackathon-is-cheap-study-the-winners-25ig",
       "https://dev.to/gramli/more-tests-less-confidence-unit-testing-in-the-ai-age-40gp",
       "https://dev.to/devteam/congrats-to-the-presage-smartspectra-sdk-challenge-winners-563b",
       "https://dev.to/codenewbie/you-dont-have-to-want-to-be-a-developer-to-build-something-anymore-10ac",
