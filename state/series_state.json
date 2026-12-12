@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 26,
+  "next_dharma_day": 27,
   "completed_days": [
     1,
     2,
@@ -25,12 +25,14 @@
     22,
     23,
     24,
-    25
+    25,
+    26
   ],
-  "edu_topic_index": 26,
-  "sheru_topic_index": 26,
+  "edu_topic_index": 27,
+  "sheru_topic_index": 27,
   "recent_topics": {
     "ch1_t4g": [
+      "Hyprlabs Shape-Shifting Delivery Robots",
       "SpaceX 64-Foot Noise Wall",
       "Instinct AI launches own app",
       "Nvidia Stock Gives Back Gains",
@@ -62,6 +64,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "AI Unit Test Confidence Audit",
       "MCP AI Integration",
       "Presage SmartSpectra SDK Challenge Winners",
       "Podcast Led Build Workflow",
@@ -93,6 +96,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Radioactive Decay Carbon Dating Physics",
       "Carnot Engine Efficiency",
       "Faraday's Law of Electromagnetic Induction",
       "Tyndall Effect Colloid Scattering Physics",
@@ -126,6 +130,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Tinku Kachhua Aur Sunehra Sandook",
       "Golu Haathi Aur Whisper Tree Ka Raaz",
       "Cheeku Tota Aur Udte Phalon Ka Raaz",
       "Rocky Robot Aur Chamchamate Rang Manch Ka Raaz",
@@ -158,6 +163,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 26 Rigveda 1.3.8",
       "Day 25 Rigveda 1.3.7",
       "Day 24 Rigveda 1.3.6",
       "Day 23 Rigveda 1.3.5",
@@ -359,6 +365,13 @@
       "ch3_edu": "_0QWjGGIQuI",
       "ch4_sheru": "Cd_jlhEQa5A",
       "ch5_dharma": "AEo2rsCt3xo"
+    },
+    "2026-12-12:noon_12pm": {
+      "ch1_t4g": "EI0ALt0rg1M",
+      "ch2_tools4genz": "kQI0a4SpzKM",
+      "ch3_edu": "ZUAMfYmxVwI",
+      "ch4_sheru": "CUNxPiN3_SM",
+      "ch5_dharma": "-iCwygfgJqM"
     }
   },
   "used_visual_urls": [
@@ -547,6 +560,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
       "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
       "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
       "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/",
@@ -561,6 +575,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/gramli/more-tests-less-confidence-unit-testing-in-the-ai-age-40gp",
       "https://dev.to/devteam/congrats-to-the-presage-smartspectra-sdk-challenge-winners-563b",
       "https://dev.to/codenewbie/you-dont-have-to-want-to-be-a-developer-to-build-something-anymore-10ac",
       "https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0",
