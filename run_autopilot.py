@@ -182,6 +182,7 @@ def main() -> int:
                 }
 
             print(f"\n=== Processing {ch} ({CHANNELS[ch]['name']}) [slot={mode}] ===")
+            used_urls = set(state.get("used_visual_urls", []))
             linked = None
             auto_long = mode in {"morning_7am", "immediate"} and state.get("last_long_date_ist", {}).get(ch) != date
             want_long = not (review or args.dry_run) and CHANNELS[ch].get("long_form_enabled") and (
@@ -192,7 +193,12 @@ def main() -> int:
                     lesson = get_next_curriculum_lesson(ch, extend_fn=extend_channel_curriculum)
                     if lesson:
                         plan = generate_long_form_package(ch, lesson, run_tag, slot_idx=slot_idx)
-                        rendered = render_long_video(plan, run_tag)
+                        rendered = render_long_video(plan, run_tag, used_urls=used_urls)
+                        if rendered.get("new_visual_urls"):
+                            hist_urls = state.get("used_visual_urls", []) + rendered["new_visual_urls"]
+                            state["used_visual_urls"] = hist_urls[-250:]
+                            used_urls.update(rendered["new_visual_urls"])
+                            save_state(state)
                         result = upload_job(make_job(plan, rendered, is_long=True), state, now, dry_run=False, review=False)
                         items.append(result)
                         if result["status"] == "uploaded":
@@ -207,7 +213,11 @@ def main() -> int:
             try:
                 plan = generate_channel_package(ch, state, run_tag, skip_yt_lookup=not online,
                                                 slot_idx=slot_idx, linked_long=linked, is_review=review)
-                rendered = render_channel_video(plan, run_tag)
+                rendered = render_channel_video(plan, run_tag, used_urls=used_urls)
+                if not args.dry_run and rendered.get("new_visual_urls"):
+                    hist_urls = state.get("used_visual_urls", []) + rendered["new_visual_urls"]
+                    state["used_visual_urls"] = hist_urls[-250:]
+                    save_state(state)
                 job = make_job(plan, rendered, lesson=linked["title"] if linked else None)
                 items.append(upload_job(job, state, now, dry_run=args.dry_run, review=review))
             except Exception as error:

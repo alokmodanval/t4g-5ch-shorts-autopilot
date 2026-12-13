@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -10,7 +11,7 @@ from config import CHANNELS
 from editorial import review_plan
 from fetch_sources import get_next_dharma_verse
 from generate_content import _build_prompt, _normalize_plan, _source_brief
-from render_video import _build_html, _pick_visuals
+from render_video import _build_html, _pick_visuals, _write_ass
 from run_autopilot import process_pending_queue, slot_date
 
 
@@ -102,7 +103,7 @@ class PipelineTests(unittest.TestCase):
             queue_path = root / "queue.json"
             video = root / "render.mp4"
             video.write_bytes(b"example video")
-            queue_path.write_text(f'[{{"mp4": "{video}", "video_id": "known"}}]')
+            queue_path.write_text(json.dumps([{"mp4": str(video), "video_id": "known"}]), encoding="utf-8")
             snapshot = root / "packed"
             with (patch.object(queue_snapshot, "QUEUE", queue_path),
                   patch.object(queue_snapshot, "SNAPSHOT", snapshot),
@@ -115,6 +116,31 @@ class PipelineTests(unittest.TestCase):
             self.assertNotEqual(original, queue_path.read_text())
             self.assertIn('"video_id": "known"', queue_path.read_text())
             self.assertEqual((root / "restored-pending-snapshot/job-0-mp4.mp4").read_bytes(), b"example video")
+
+    def test_dynamic_widgets_and_kinetic_captions(self):
+        with tempfile.TemporaryDirectory() as root:
+            out = Path(root)
+            plan = {
+                "ch_key": "ch2_tools4genz",
+                "topic_short": "AI Coding Agents",
+                "hud_tag": "AI DEV",
+                "beats": [
+                    {"id": "b1", "kicker": "HOOK", "title_top": "AGENTS", "title_accent": "LIVE", "spoken": "AI agents ab khud code likhte hain.", "duration": 4.0, "chips": [["CODEX", "CLI"], ["CLAUDE", "Skills"]]},
+                    {"id": "b2", "kicker": "BENCHMARK", "title_top": "SPEED", "title_accent": "UP", "spoken": "Speed aur accuracy dono better hui hai.", "duration": 4.0, "bar_label": "SCORE", "bar_value": "96%", "bar_pct": 96},
+                    {"id": "b3", "kicker": "STATS", "title_top": "SCALE", "title_accent": "GROWTH", "spoken": "Developers daily deploy kar rahe hain.", "duration": 4.0, "stats": [["10x", "Faster"], ["0", "Setup"]]},
+                    {"id": "b4", "kicker": "CTA", "title_top": "SUBSCRIBE", "title_accent": "NOW", "spoken": "Tools4genz ko abhi subscribe karein.", "duration": 4.0, "strip": "TOOLS4GENZ.COM"},
+                ],
+            }
+            panels = _pick_visuals("ch2_tools4genz", out, allow_drops=False)
+            html, bounds, duration = _build_html(plan, panels)
+            self.assertEqual((len(bounds), duration), (4, 16.0))
+            self.assertIn("chips-row", html)
+            self.assertIn("stat-grid", html)
+            self.assertIn("cv-meter", html)
+            ass_path = out / "caps.ass"
+            _write_ass(plan, ass_path)
+            ass_text = ass_path.read_text(encoding="utf-8")
+            self.assertIn("\\fscx", ass_text)
 
 
 if __name__ == "__main__":

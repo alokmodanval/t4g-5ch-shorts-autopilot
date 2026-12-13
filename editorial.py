@@ -175,16 +175,24 @@ def verify_render(mp4: Path, frames: list[str], ffmpeg: str, duration: float, *,
                 raise ValueError(f"Invalid or nearly blank review frame: {Path(frame).name}")
     ffprobe = Path(ffmpeg).with_name("ffprobe.exe" if ffmpeg.lower().endswith(".exe") else "ffprobe")
     probe = str(ffprobe) if ffprobe.is_file() else shutil.which("ffprobe")
-    if not probe:
-        raise RuntimeError("ffprobe is required for upload quality checks")
-    result = subprocess.run(
-        [probe, "-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height",
-         "-of", "json", str(mp4)], check=True, capture_output=True, text=True, timeout=20,
-    )
-    info = json.loads(result.stdout)
-    stream_types = {stream["codec_type"] for stream in info["streams"]}
-    actual = float(info["format"]["duration"])
-    if not {"video", "audio"} <= stream_types or abs(actual-duration) > 1.0:
+    if probe:
+        result = subprocess.run(
+            [probe, "-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height",
+             "-of", "json", str(mp4)], check=True, capture_output=True, text=True, timeout=20,
+        )
+        info = json.loads(result.stdout)
+        stream_types = {stream["codec_type"] for stream in info["streams"]}
+        actual = float(info["format"]["duration"])
+    else:
+        res = subprocess.run([ffmpeg, "-hide_banner", "-i", str(mp4)], capture_output=True, text=True, timeout=20)
+        m_dur = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", res.stderr)
+        actual = (int(m_dur[1]) * 3600 + int(m_dur[2]) * 60 + float(m_dur[3])) if m_dur else 0.0
+        stream_types = set()
+        if "Video:" in res.stderr:
+            stream_types.add("video")
+        if "Audio:" in res.stderr:
+            stream_types.add("audio")
+    if not {"video", "audio"} <= stream_types or abs(actual - duration) > 1.0:
         raise ValueError(f"Invalid streams or duration: {actual:.2f}s, expected {duration:.2f}s")
     audio = subprocess.run(
         [ffmpeg, "-hide_banner", "-i", str(mp4), "-vn", "-af", "volumedetect", "-f", "null", "-"],

@@ -222,9 +222,9 @@ Return ONLY valid JSON with crisp natural Romanized Hinglish narration for a 4-b
   "yt_description": "4 crisp factual Hinglish bullet points + subscribe @t4g_tech_news CTA + hashtags (NO angle brackets < or >)",
   "yt_tags": ["T4G", "TechNewsHindi", "AI", "Shorts"],
   "beats": [
-    {{"id": "b1", "kicker": "MAX 32 CHARS", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "22-26 word energetic Hinglish hook with exact fact", "caption_lines": ["<=34 chars line 1", "<=34 chars line 2", "<=34 chars line 3"], "strip": "Short 1-line summary max 64 chars"}},
-    {{"id": "b2", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "A short verified fact from the supplied story"}},
-    {{"id": "b3", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "..."}},
+    {{"id": "b1", "kicker": "MAX 32 CHARS", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "22-26 word energetic Hinglish hook with exact fact", "caption_lines": ["<=34 chars line 1", "<=34 chars line 2", "<=34 chars line 3"], "strip": "Short 1-line summary max 64 chars", "chips": [["ITEM 1", "Key Detail"], ["ITEM 2", "Key Detail"]]}},
+    {{"id": "b2", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "A short verified fact from the supplied story", "bar_label": "METRIC FROM SOURCE", "bar_value": "VERIFIED STAT", "bar_pct": 82}},
+    {{"id": "b3", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "...", "stats": [["KEY VALUE", "Label 1"], ["IMPACT", "Label 2"]]}},
     {{"id": "b4", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "Wrap-up + impact + T4G subscribe CTA in Hinglish", "caption_lines": ["...", "...", "..."], "strip": "SUBSCRIBE T4G FOR DAILY TECH NEWS"}}
   ]
 }}"""
@@ -250,9 +250,9 @@ Return ONLY valid JSON for a 4-beat Hinglish Short (~85-105 words total):
   "yt_description": "Practical dev workflow breakdown in Hinglish + subscribe @tools4genz CTA + hashtags (NO < or >)",
   "yt_tags": ["Tools4genz", "AIDevTools", "Coding", "Shorts"],
   "beats": [
-    {{"id": "b1", "kicker": "MAX 32 CHARS", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "22-26 word Hinglish developer hook", "caption_lines": ["<=34 chars", "<=34 chars", "<=34 chars"], "strip": "Short summary <=64 chars"}},
-    {{"id": "b2", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "A short practical step grounded in the supplied story"}},
-    {{"id": "b3", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "..."}},
+    {{"id": "b1", "kicker": "MAX 32 CHARS", "title_top": "MAX 24 CHARS", "title_accent": "MAX 26 CHARS", "spoken": "22-26 word Hinglish developer hook", "caption_lines": ["<=34 chars", "<=34 chars", "<=34 chars"], "strip": "Short summary <=64 chars", "chips": [["TOOL/STEP", "Core Action"], ["STACK", "Grounded Detail"]]}},
+    {{"id": "b2", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "A short practical step grounded in the supplied story", "bar_label": "WORKFLOW SPEC", "bar_value": "SOURCE DETAIL", "bar_pct": 85}},
+    {{"id": "b3", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "...", "caption_lines": ["...", "...", "..."], "strip": "...", "stats": [["STEP 1", "Input"], ["STEP 2", "Output"]]}},
     {{"id": "b4", "kicker": "...", "title_top": "...", "title_accent": "...", "spoken": "Actionable takeaway + Tools4genz subscribe CTA", "caption_lines": ["...", "...", "..."], "strip": "SUBSCRIBE TOOLS4GENZ FOR AI DEV TOOLS"}}
   ]
 }}"""
