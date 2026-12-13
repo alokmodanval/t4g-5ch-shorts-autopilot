@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 30,
+  "next_dharma_day": 31,
   "completed_days": [
     1,
     2,
@@ -29,12 +29,14 @@
     26,
     27,
     28,
-    29
+    29,
+    30
   ],
-  "edu_topic_index": 30,
-  "sheru_topic_index": 30,
+  "edu_topic_index": 31,
+  "sheru_topic_index": 31,
   "recent_topics": {
     "ch1_t4g": [
+      "OpenAI Misses Revenue Targets",
       "Ex-AI Insiders Want Laws",
       "Google Pauses Mercor Data Partnership",
       "SpaceX Engineers Cool Data Centers",
@@ -70,6 +72,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "DevFest 2026 Build Roadmap Strategy",
       "Apple On-Device Model Backend",
       "AI Coding Agents Internal Architecture",
       "Hackathon Winners Study Workflow",
@@ -105,6 +108,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Bernoulli's Principle and Wing Lift",
       "Einstein Mass Energy Equivalence Formula",
       "Convex Lens Numerical",
       "P-N Junction Diode Biasing",
@@ -142,6 +146,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Rocky Robot Aur Satrangi Roshni Paheli",
       "Tara Aur Bikhre Sitaron Ka Raaz",
       "Chhote Sheru Aur Baadlo Ka Raaz",
       "Meenu Billi Aur Khamosh Sangeet",
@@ -178,6 +183,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 30 Rigveda 1.3.12",
       "Day 29 Rigveda 1.3.11",
       "Day 28 Rigveda 1.3.10",
       "Day 27 Rigveda 1.3.9",
@@ -411,6 +417,13 @@
       "ch3_edu": "MQCpFwifIGg",
       "ch4_sheru": "uw_vTslMInA",
       "ch5_dharma": "M9zB-1H1Sqk"
+    },
+    "2026-12-13:evening_7pm": {
+      "ch1_t4g": "ywtWQe6n9Xg",
+      "ch2_tools4genz": "CpQ12h_9abc",
+      "ch3_edu": "Dbh5WYwfEhw",
+      "ch4_sheru": "6aLUrR711BU",
+      "ch5_dharma": "7AXJPRXfR90"
     }
   },
   "used_visual_urls": [
@@ -599,6 +612,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
       "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
       "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
       "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
@@ -617,6 +631,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk",
       "https://dev.to/aws-heroes/apples-free-on-device-model-as-a-strands-agent-backend-cli-python-and-rust-19i3",
       "https://dev.to/dannwaneri/losing-a-hackathon-is-cheap-study-the-winners-25ig",
       "https://dev.to/gramli/more-tests-less-confidence-unit-testing-in-the-ai-age-40gp",
