@@ -1,5 +1,175 @@
 [
   {
+    "timestamp_ist": "2026-12-14 04:09 IST",
+    "mode": "morning_7am",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "kRVAJnGB6Gc",
+        "shorts_url": "https://youtube.com/shorts/kRVAJnGB6Gc",
+        "title": "Apple Smart Glasses Aur Naye iPhones? 👓📱 #Shorts",
+        "topic": "Apple Smart Glasses 2025 Plans",
+        "duration": 32.89,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch1_t4g/ch1_t4g_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch1_t4g/thumb_short.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch1_t4g/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch1_t4g/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch1_t4g/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch1_t4g/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-14T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "long_16x9",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "1H40-T22dnk",
+        "shorts_url": "https://www.youtube.com/watch?v=1H40-T22dnk",
+        "title": "API System Design: REST vs GraphQL vs WebSockets Real Examples (Hinglish)",
+        "topic": "REST vs GraphQL vs WebSockets",
+        "duration": 94.18,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch2_tools4genz/long/ch2_tools4genz_long.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch2_tools4genz/long/thumb_long.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch2_tools4genz/long/qc_frames/qc_long_1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch2_tools4genz/long/qc_frames/qc_long_7.jpg"
+        ],
+        "publishAt": "2026-12-14T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "gn2BrzrBgOw",
+        "shorts_url": "https://youtube.com/shorts/gn2BrzrBgOw",
+        "title": "REST vs GraphQL vs WebSockets: Sahi Protocol Kaise Chunein?",
+        "topic": "API Protocol Design",
+        "duration": 29.8,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch2_tools4genz/ch2_tools4genz_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch2_tools4genz/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch2_tools4genz/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch2_tools4genz/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch2_tools4genz/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch2_tools4genz/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-14T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "long_16x9",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "_Y97GM8lpwo",
+        "shorts_url": "https://www.youtube.com/watch?v=_Y97GM8lpwo",
+        "title": "Ohm's Law, Kirchhoff & Faraday Induction | NCERT Physics Masterclass | JEE NEET",
+        "topic": "Ohm Kirchhoff Faraday Masterclass",
+        "duration": 112.83,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch3_edu/long/ch3_edu_long.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch3_edu/long/thumb_long.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch3_edu/long/qc_frames/qc_long_1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch3_edu/long/qc_frames/qc_long_7.jpg"
+        ],
+        "publishAt": "2026-12-14T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "2sz6T7khdj4",
+        "shorts_url": "https://youtube.com/shorts/2sz6T7khdj4",
+        "title": "Master Ohm's Law in 60 Seconds! ⚡ #Physics",
+        "topic": "Ohm's Law Numerical",
+        "duration": 35.69,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch3_edu/ch3_edu_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch3_edu/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch3_edu/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch3_edu/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch3_edu/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch3_edu/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-14T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "ex9bhJenhh0",
+        "shorts_url": "https://youtube.com/shorts/ex9bhJenhh0",
+        "title": "Cheeku Tota Aur Baans Ki Bansuri! Jungle Adventure #Shorts",
+        "topic": "Cheeku Tota Aur Baans Ki Bansuri",
+        "duration": 26.13,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch4_sheru/ch4_sheru_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch4_sheru/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch4_sheru/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch4_sheru/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch4_sheru/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch4_sheru/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-14T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "v2qNHF-GdkY",
+        "shorts_url": "https://youtube.com/shorts/v2qNHF-GdkY",
+        "title": "Day 31: Rigveda 1.4.1 Mantra Breakdown & Meaning | T4G Dharma #Shorts",
+        "topic": "Day 31 Rigveda 1.4.1",
+        "duration": 36.41,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch5_dharma/ch5_dharma_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch5_dharma/thumb_short.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch5_dharma/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch5_dharma/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch5_dharma/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_034657/ch5_dharma/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-14T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-13 16:59 IST",
     "mode": "evening_7pm",
     "items": [
@@ -3612,112 +3782,6 @@
           "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch5_dharma/qc_frames/qc_b4.jpg"
         ],
         "publishAt": "immediate",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-04 21:14 IST",
-    "mode": "tonight_10pm",
-    "items": [
-      {
-        "ch_key": "ch1_t4g",
-        "channel": "T4G",
-        "status": "uploaded",
-        "video_id": "2IZRVHb_Sng",
-        "shorts_url": "https://youtube.com/shorts/2IZRVHb_Sng",
-        "title": "NSA ka Bada Alert! Quantum-Safe Crypto Par Shift Hone ki Warning! 🚨 #Shorts",
-        "topic": "NSA Quantum Safe Crypto Warning",
-        "duration": 34.91,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch1_t4g/ch1_t4g_short.mp4",
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch1_t4g/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch1_t4g/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch1_t4g/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch1_t4g/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "2026-12-04T16:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch2_tools4genz",
-        "channel": "Tools4genz",
-        "status": "uploaded",
-        "video_id": "yR5xd3PyUM0",
-        "shorts_url": "https://youtube.com/shorts/yR5xd3PyUM0",
-        "title": "AI Agent Found AWS Root Cause in Seconds! 🤯 #Shorts",
-        "topic": "Read-Only AI Root Cause Analysis",
-        "duration": 37.09,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch2_tools4genz/ch2_tools4genz_short.mp4",
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch2_tools4genz/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch2_tools4genz/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch2_tools4genz/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch2_tools4genz/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "2026-12-04T16:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "status": "uploaded",
-        "video_id": "n2hOF4wQkJE",
-        "shorts_url": "https://youtube.com/shorts/n2hOF4wQkJE",
-        "title": "Diamond Itna Kyu Chamakta Hai? Total Internal Reflection Explained #Shorts",
-        "topic": "Total Internal Reflection in Optical Fiber & Diamonds",
-        "duration": 37.21,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch3_edu/ch3_edu_short.mp4",
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch3_edu/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch3_edu/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch3_edu/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch3_edu/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "2026-12-04T16:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch4_sheru",
-        "channel": "The sheru verse",
-        "status": "uploaded",
-        "video_id": "MN4OLwV3kWQ",
-        "shorts_url": "https://youtube.com/shorts/MN4OLwV3kWQ",
-        "title": "Tinku Kachhua Aur Chalak Lomdi Ki Paheli! 🐢🦊 Clever Kids Story #Shorts",
-        "topic": "Tinku Kachhua Aur Chalak Lomdi Ki Paheli (Clever Fable)",
-        "duration": 27.11,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch4_sheru/ch4_sheru_short.mp4",
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch4_sheru/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch4_sheru/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch4_sheru/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch4_sheru/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "2026-12-04T16:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch5_dharma",
-        "channel": "T4G Dharma",
-        "status": "uploaded",
-        "video_id": "ULIqi3-tBZg",
-        "shorts_url": "https://youtube.com/shorts/ULIqi3-tBZg",
-        "title": "Day 7: Daily Mindset Reset! Rigveda 1.1.7 Explained | T4G Dharma #Shorts",
-        "topic": "Day 7 Rigveda 1.1.7",
-        "duration": 47.02,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch5_dharma/ch5_dharma_short.mp4",
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch5_dharma/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch5_dharma/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch5_dharma/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2059/ch5_dharma/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "2026-12-04T16:30:00Z",
         "uploadStatus": "processed",
         "processingStatus": "succeeded"
       }
