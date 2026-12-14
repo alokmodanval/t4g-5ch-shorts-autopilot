@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 32,
+  "next_dharma_day": 33,
   "completed_days": [
     1,
     2,
@@ -31,12 +31,14 @@
     28,
     29,
     30,
-    31
+    31,
+    32
   ],
-  "edu_topic_index": 32,
-  "sheru_topic_index": 32,
+  "edu_topic_index": 33,
+  "sheru_topic_index": 33,
   "recent_topics": {
     "ch1_t4g": [
+      "Claude Users Want AI Safety",
       "Apple Smart Glasses 2025 Plans",
       "OpenAI Misses Revenue Targets",
       "Ex-AI Insiders Want Laws",
@@ -74,6 +76,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "LiveReview Product Hunt Demo",
       "API Protocol Design",
       "DevFest 2026 Build Roadmap Strategy",
       "Apple On-Device Model Backend",
@@ -111,6 +114,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Rutherford Atomic Model Alpha Scattering",
       "Ohm's Law Numerical",
       "Bernoulli's Principle and Wing Lift",
       "Einstein Mass Energy Equivalence Formula",
@@ -150,6 +154,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Golu Haathi Aur Anokha Pyaala",
       "Cheeku Tota Aur Baans Ki Bansuri",
       "Rocky Robot Aur Satrangi Roshni Paheli",
       "Tara Aur Bikhre Sitaron Ka Raaz",
@@ -188,6 +193,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 32 Rigveda 1.4.2",
       "Day 31 Rigveda 1.4.1",
       "Day 30 Rigveda 1.3.12",
       "Day 29 Rigveda 1.3.11",
@@ -437,6 +443,13 @@
       "ch3_edu": "2sz6T7khdj4",
       "ch4_sheru": "ex9bhJenhh0",
       "ch5_dharma": "v2qNHF-GdkY"
+    },
+    "2026-12-14:noon_12pm": {
+      "ch1_t4g": "za8MJpQnEuQ",
+      "ch2_tools4genz": "Azo2so-jV2o",
+      "ch3_edu": "q0020YjHlF8",
+      "ch4_sheru": "z3ZklS7GyEU",
+      "ch5_dharma": "1tfyRel1dNk"
     }
   },
   "used_visual_urls": [
@@ -646,7 +659,22 @@
     "https://live.staticflickr.com/1178/4607049758_cfb4510ec9_b.jpg",
     "https://live.staticflickr.com/65535/48179946432_6a993a1a2a_b.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/b/b7/Hampi%2C_India%2C_Temple_elephant_of_Virupaksha_Temple%2C_Lakshmi.jpg",
-    "https://live.staticflickr.com/6198/6103072725_45e64ddc50_b.jpg"
+    "https://live.staticflickr.com/6198/6103072725_45e64ddc50_b.jpg",
+    "https://live.staticflickr.com/2016/2277664035_35d8e7e7a6_b.jpg",
+    "https://live.staticflickr.com/1/974019_a6c2d399c9.jpg",
+    "https://live.staticflickr.com/7353/27542334275_7bb42a0f05_b.jpg",
+    "https://live.staticflickr.com/218/505008136_77d5822020_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/1/10/APC_10-outlet_rackmount_19-inch_PDU.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "https://live.staticflickr.com/1135/3173967728_b3b72005fc_b.jpg",
+    "https://live.staticflickr.com/65/222280353_17c9cccb25_b.jpg",
+    "https://live.staticflickr.com/5060/5519729360_32074298b5_b.jpg",
+    "https://live.staticflickr.com/7412/28000029525_9a07cdb35a_b.jpg",
+    "https://live.staticflickr.com/7041/13667938884_245e027133_b.jpg",
+    "https://live.staticflickr.com/6096/6296618648_233fff1300_b.jpg",
+    "https://live.staticflickr.com/733/32530442366_9ae5054f90_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d9/India_-_Temples_%26_Towers_-_018_-_Mamallapuram_-_Krishna%27s_Butterball.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/1/13/India_Temple.jpg",
+    "https://live.staticflickr.com/7279/26360415834_4e61465af9_b.jpg"
   ],
   "last_long_date_ist": {
     "ch2_tools4genz": "2026-12-14",
@@ -654,6 +682,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
       "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/",
       "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
       "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
@@ -676,6 +705,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/lovestaco/our-product-hunt-demo-took-blender-claude-four-laptops-and-a-farm-of-strangers-2j30",
       "https://dev.to/earlgreyhot1701d/the-keynote-had-me-at-hello-enk",
       "https://dev.to/aws-heroes/apples-free-on-device-model-as-a-strands-agent-backend-cli-python-and-rust-19i3",
       "https://dev.to/dannwaneri/losing-a-hackathon-is-cheap-study-the-winners-25ig",

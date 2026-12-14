@@ -1,5 +1,131 @@
 [
   {
+    "timestamp_ist": "2026-12-14 10:00 IST",
+    "mode": "noon_12pm",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "za8MJpQnEuQ",
+        "shorts_url": "https://youtube.com/shorts/za8MJpQnEuQ",
+        "title": "Claude Users Ki Badi Maang! AI Safety Sabse Pehle? 🛡️🤖 #Shorts",
+        "topic": "Claude Users Want AI Safety",
+        "duration": 32.77,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch1_t4g/ch1_t4g_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch1_t4g/thumb_short.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch1_t4g/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch1_t4g/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch1_t4g/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch1_t4g/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-14T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "Azo2so-jV2o",
+        "shorts_url": "https://youtube.com/shorts/Azo2so-jV2o",
+        "title": "Product Hunt Demo: Blender & Claude Setup Kaise Kia? #Shorts",
+        "topic": "LiveReview Product Hunt Demo",
+        "duration": 28.54,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch2_tools4genz/ch2_tools4genz_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch2_tools4genz/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch2_tools4genz/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch2_tools4genz/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch2_tools4genz/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch2_tools4genz/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-14T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "q0020YjHlF8",
+        "shorts_url": "https://youtube.com/shorts/q0020YjHlF8",
+        "title": "Atom ke andar kya hai? Rutherford Alpha Scattering #Shorts",
+        "topic": "Rutherford Atomic Model Alpha Scattering",
+        "duration": 28.51,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch3_edu/ch3_edu_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch3_edu/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch3_edu/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch3_edu/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch3_edu/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch3_edu/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-14T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "z3ZklS7GyEU",
+        "shorts_url": "https://youtube.com/shorts/z3ZklS7GyEU",
+        "title": "Golu Haathi Aur Anokha Pyaala Ki Kahani | Panchatantra Fable #Shorts",
+        "topic": "Golu Haathi Aur Anokha Pyaala",
+        "duration": 37.29,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch4_sheru/ch4_sheru_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch4_sheru/thumb_short.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch4_sheru/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch4_sheru/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch4_sheru/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch4_sheru/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-14T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "1tfyRel1dNk",
+        "shorts_url": "https://youtube.com/shorts/1tfyRel1dNk",
+        "title": "Day 32: Vedic Mantra Invite to Indra in Rigveda 1.4.2 | T4G Dharma #Shorts",
+        "topic": "Day 32 Rigveda 1.4.2",
+        "duration": 34.16,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch5_dharma/ch5_dharma_short.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch5_dharma/thumb_short.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch5_dharma/qc_frames/qc_b1.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch5_dharma/qc_frames/qc_b2.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch5_dharma/qc_frames/qc_b3.jpg",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-14_094701/ch5_dharma/qc_frames/qc_b4.jpg"
+        ],
+        "publishAt": "2026-12-14T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-14 04:09 IST",
     "mode": "morning_7am",
     "items": [
@@ -3676,112 +3802,6 @@
           "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-05_0346/ch5_dharma/qc_frames/qc_b4.jpg"
         ],
         "publishAt": "2026-12-05T01:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-04 23:43 IST",
-    "mode": "immediate",
-    "items": [
-      {
-        "ch_key": "ch1_t4g",
-        "channel": "T4G",
-        "status": "uploaded",
-        "video_id": "i-g08wKxNPY",
-        "shorts_url": "https://youtube.com/shorts/i-g08wKxNPY",
-        "title": "Nvidia CEO Par Criminal Case?! US Senate Me Jensen Huang Par Bawaal! 🚨⚖️ #Shorts",
-        "topic": "Jensen Huang Senate Prosecution Threat",
-        "duration": 33.86,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch1_t4g/ch1_t4g_short.mp4",
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch1_t4g/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch1_t4g/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch1_t4g/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch1_t4g/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "immediate",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch2_tools4genz",
-        "channel": "Tools4genz",
-        "status": "uploaded",
-        "video_id": "bfzRFJtmtiQ",
-        "shorts_url": "https://youtube.com/shorts/bfzRFJtmtiQ",
-        "title": "Free VS Code AI Agent! How Devs Bypass Paid Limits #Shorts",
-        "topic": "Free VS Code AI Agent Hack",
-        "duration": 29.55,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch2_tools4genz/ch2_tools4genz_short.mp4",
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch2_tools4genz/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch2_tools4genz/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch2_tools4genz/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch2_tools4genz/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "immediate",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "status": "uploaded",
-        "video_id": "LiNUeSOXgWw",
-        "shorts_url": "https://youtube.com/shorts/LiNUeSOXgWw",
-        "title": "Why Pressure Cookers Cook Faster on Mountains? #Shorts",
-        "topic": "Why Pressure Cooker Cooks Faster at High Altitude",
-        "duration": 29.16,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch3_edu/ch3_edu_short.mp4",
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch3_edu/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch3_edu/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch3_edu/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch3_edu/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "immediate",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch4_sheru",
-        "channel": "The sheru verse",
-        "status": "uploaded",
-        "video_id": "b4UkSuPAqF4",
-        "shorts_url": "https://youtube.com/shorts/b4UkSuPAqF4",
-        "title": "Cheeku Tota Aur Chamchamate Jugnu! 🦜✨ Bedtime Hindi Story #Shorts",
-        "topic": "Cheeku Tota Aur Jugnuon Ka Khoya Raasta (Bedtime Magic)",
-        "duration": 42.33,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch4_sheru/ch4_sheru_short.mp4",
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch4_sheru/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch4_sheru/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch4_sheru/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch4_sheru/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "immediate",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch5_dharma",
-        "channel": "T4G Dharma",
-        "status": "uploaded",
-        "video_id": "bAi2MHzAVrQ",
-        "shorts_url": "https://youtube.com/shorts/bAi2MHzAVrQ",
-        "title": "Day 8: Discovering Agni As The Guardian Of Rta In Rigveda 1.1.8 | T4G Dharma #Shorts",
-        "topic": "Day 8 Rigveda 1.1.8",
-        "duration": 32.49,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch5_dharma/ch5_dharma_short.mp4",
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch5_dharma/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch5_dharma/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch5_dharma/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-04_2323/ch5_dharma/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "immediate",
         "uploadStatus": "processed",
         "processingStatus": "succeeded"
       }
