@@ -2,6 +2,13 @@ secrets/
 .env
 output/
 *.mp4
+!studio_engine/assets/broll/*.mp4
 *.m4a
 __pycache__/
 state/pending_uploads.json
+studio_engine/remotion/node_modules/
+studio_engine/remotion/build/
+studio_engine/remotion/public/fonts/
+studio_engine/remotion/public/broll/
+studio_engine/remotion/public/run-captures/
+studio_runs/

@@ -1,6 +1,11 @@
 name: Daily 5-Channel Shorts Autopilot
 
 on:
+  schedule:
+    # 7:00 AM IST (01:30 UTC), 12:00 PM IST (06:30 UTC), 7:00 PM IST (13:30 UTC)
+    - cron: '30 1 * * *'
+    - cron: '30 6 * * *'
+    - cron: '30 13 * * *'
   workflow_dispatch:
     inputs:
       publish_mode:
@@ -18,7 +23,7 @@ on:
       include_long:
         description: '16:9 Long-Form + Short cross-link mode (auto, always, never)'
         required: false
-        default: 'auto'
+        default: 'never'
       channel_keys:
         description: 'Optional space-separated channel keys. Leave blank for all five.'
         type: string
@@ -39,7 +44,7 @@ permissions:
 jobs:
   produce-and-schedule:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -51,6 +56,22 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Studio Remotion deps & pre-bundle
+        working-directory: studio_engine/remotion
+        run: |
+          mkdir -p public
+          rm -rf public/fonts public/broll
+          ln -s ../../assets/fonts public/fonts
+          ln -s ../../assets/broll public/broll
+          npm install --no-audit --no-fund
+          npx playwright install chromium
+          npx remotion bundle src/index.ts build
 
       - name: Cache Playwright Chromium browser
         id: pw-cache
@@ -117,13 +138,22 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          PUBLISH_MODE: ${{ inputs.publish_mode || 'morning_7am' }}
-          INCLUDE_LONG: ${{ inputs.include_long || 'auto' }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          PUBLISH_MODE: ${{ inputs.publish_mode }}
+          INCLUDE_LONG: ${{ inputs.include_long || 'never' }}
           DRY_RUN: ${{ inputs.dry_run }}
           FORCE_TODAY: ${{ inputs.force_today }}
           CHANNEL_KEYS: ${{ inputs.channel_keys }}
           REVIEW_KEY: ${{ inputs.review_key }}
         run: |
+          if [[ -z "$PUBLISH_MODE" ]]; then
+            case "$SCHEDULE_CRON" in
+              "30 1 * * *") PUBLISH_MODE="morning_7am" ;;
+              "30 6 * * *") PUBLISH_MODE="noon_12pm" ;;
+              "30 13 * * *") PUBLISH_MODE="evening_7pm" ;;
+              *) PUBLISH_MODE="morning_7am" ;;
+            esac
+          fi
           flags=(--publish-mode "$PUBLISH_MODE" --include-long "$INCLUDE_LONG")
           if [[ "$DRY_RUN" == true ]]; then flags+=(--dry-run); fi
           if [[ "$FORCE_TODAY" == true ]]; then flags+=(--force-today); fi

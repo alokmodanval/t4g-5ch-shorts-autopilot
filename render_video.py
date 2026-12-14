@@ -678,7 +678,73 @@ def render_custom_thumbnail(
         return None
 
 
+def _try_render_with_studio_engine(
+    plan: dict,
+    run_tag: str,
+    aspect: str,
+) -> dict | None:
+    """Route renders through portable repo studio_engine (works identically on GitHub Cloud & Windows)."""
+    import importlib.util
+    import sys
+
+    if os.environ.get("USE_STUDIO_ENGINE", "1") == "0":
+        return None
+    local_repo_studio = Path(__file__).resolve().parent / "studio_engine" / "pipeline.py"
+    win_ext_studio = Path(r"E:\ai-video-toolkit\studio_engine\pipeline.py")
+    studio_py = local_repo_studio if local_repo_studio.exists() else win_ext_studio
+    if not studio_py.exists():
+        return None
+
+    venv_py = Path(r"E:\ai-video-toolkit\.venv\Scripts\python.exe")
+    has_audio_deps = all(importlib.util.find_spec(m) is not None for m in ("numpy", "scipy", "soundfile"))
+    runner_py = sys.executable if has_audio_deps else (str(venv_py) if venv_py.exists() else sys.executable)
+
+    ch_key = plan["ch_key"]
+    seed_beats = plan.get("slides") if aspect == "16x9" else plan.get("beats")
+    base_runs = Path(r"E:\ai-video-toolkit\studio_runs") if (os.name == "nt" and Path(r"E:\ai-video-toolkit").exists()) else (OUTPUT_DIR / "studio_runs")
+    out_dir = base_runs / f"{run_tag}_{ch_key}_{aspect}"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    seed_file = out_dir / "seed_beats.json"
+    seed_file.write_text(json.dumps(seed_beats or [], indent=2, ensure_ascii=False), encoding="utf-8")
+
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(studio_py.parent) + os.pathsep + env.get("PYTHONPATH", "")
+    subprocess.run(
+        [
+            runner_py,
+            str(studio_py),
+            "--channel", ch_key,
+            "--format", aspect,
+            "--topic", plan.get("topic_short") or plan.get("yt_title") or "Topic",
+            "--context", plan.get("yt_description") or plan.get("topic_short") or "",
+            "--seed-json", str(seed_file),
+            "--recent-palettes-json", json.dumps(plan.get("recent_palettes") or []),
+            "--recent-openers-json", json.dumps(plan.get("recent_openers") or []),
+            "--out-dir", str(out_dir),
+            "--dry-run",
+        ],
+        check=True,
+        env=env,
+    )
+    summary = json.loads((out_dir / "studio_summary.json").read_text(encoding="utf-8"))
+    return {
+        "mp4": summary["final_mp4"],
+        "clean_mp4": summary.get("clean_mp4"),
+        "hindi_srt": summary.get("hindi_srt"),
+        "hinglish_srt": summary.get("hinglish_srt"),
+        "palette_id": summary.get("palette_id"),
+        "opener_primitive": summary.get("opener_primitive"),
+        "duration": summary["qa_report"]["duration_s"],
+        "qc_frames": summary["qa_report"]["scene_frames"],
+        "thumbnail": summary.get("thumbnail") or "",
+        "new_visual_urls": [],
+    }
+
+
 def render_channel_video(plan: dict, run_tag: str, used_urls: set[str] | None = None) -> dict:
+    studio_res = _try_render_with_studio_engine(plan, run_tag, "9x16")
+    if studio_res is not None:
+        return studio_res
     ch_key = plan["ch_key"]
     cfg = CHANNELS[ch_key]
     ffmpeg = get_ffmpeg()
@@ -773,7 +839,10 @@ def render_channel_video(plan: dict, run_tag: str, used_urls: set[str] | None = 
 
 
 def render_long_video(plan: dict, run_tag: str, used_urls: set[str] | None = None) -> dict:
-    """Render crisp 1920x1080 @ 24fps multi-slide explainer with FFmpeg Ken Burns zoom, captions & ducked BGM."""
+    """Render crisp 1920x1080 @ 30fps explainer via unified Remotion Studio Engine (or slide fallback in CI)."""
+    studio_res = _try_render_with_studio_engine(plan, run_tag, "16x9")
+    if studio_res is not None:
+        return studio_res
     ch_key = plan["ch_key"]
     cfg = CHANNELS[ch_key]
     ffmpeg = get_ffmpeg()

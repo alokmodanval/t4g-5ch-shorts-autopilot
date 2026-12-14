@@ -63,6 +63,14 @@ def record_upload(state: dict, job: dict, result: dict, now: datetime) -> None:
     recent = state.setdefault("recent_topics", {}).setdefault(ch, [])
     recent.insert(0, plan.get("topic_short", ""))
     del recent[60:]
+    if job.get("palette_id"):
+        r_pal = state.setdefault("recent_palettes", {}).setdefault(ch, [])
+        r_pal.append(job["palette_id"])
+        del r_pal[:-8]
+    if job.get("opener_primitive"):
+        r_op = state.setdefault("recent_openers", {}).setdefault(ch, [])
+        r_op.append(job["opener_primitive"])
+        del r_op[:-8]
     if plan.get("source_urls"):
         sources = state.setdefault("recent_sources", {}).setdefault(ch, [])
         sources[:] = list(dict.fromkeys(plan["source_urls"] + sources))[:60]
@@ -133,7 +141,7 @@ def main() -> int:
     parser.add_argument("--wait-net-mins", type=int, default=0)
     parser.add_argument("--force-today", action="store_true")
     parser.add_argument("--review-key", help="Reuse a previous private review's YouTube upload identity")
-    parser.add_argument("--include-long", choices=["auto", "always", "never"], default="auto")
+    parser.add_argument("--include-long", choices=["auto", "always", "never"], default="never")
     args = parser.parse_args()
     mode = args.publish_mode
     review = mode == "private_review"
@@ -213,6 +221,8 @@ def main() -> int:
             try:
                 plan = generate_channel_package(ch, state, run_tag, skip_yt_lookup=not online,
                                                 slot_idx=slot_idx, linked_long=linked, is_review=review)
+                plan["recent_palettes"] = state.get("recent_palettes", {}).get(ch, [])
+                plan["recent_openers"] = state.get("recent_openers", {}).get(ch, [])
                 rendered = render_channel_video(plan, run_tag, used_urls=used_urls)
                 if not args.dry_run and rendered.get("new_visual_urls"):
                     hist_urls = state.get("used_visual_urls", []) + rendered["new_visual_urls"]

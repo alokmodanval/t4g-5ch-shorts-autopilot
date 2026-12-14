@@ -142,6 +142,28 @@ class PipelineTests(unittest.TestCase):
             ass_text = ass_path.read_text(encoding="utf-8")
             self.assertIn("\\fscx", ass_text)
 
+    def test_studio_engine_22_primitives_and_shorts_only_config(self):
+        import sys
+        studio_dir = Path(__file__).resolve().parent.parent / "studio_engine"
+        self.assertTrue((studio_dir / "pipeline.py").is_file())
+        self.assertEqual(len(list((studio_dir / "assets" / "fonts").glob("*.ttf"))), 12)
+        self.assertEqual(len(list((studio_dir / "assets" / "broll").glob("*.mp4"))), 5)
+        self.assertEqual(len(list((studio_dir / "assets" / "sound_effects").glob("c*.wav"))), 24)
+        for ch_key, cfg in CHANNELS.items():
+            self.assertFalse(cfg.get("long_form_enabled", False), f"{ch_key} should be Shorts-only for now")
+        sys.path.insert(0, str(studio_dir))
+        try:
+            from visual_director import ALL_PRIMITIVES, plan_visual_storyboard
+            self.assertEqual(len(ALL_PRIMITIVES), 22)
+            sb1 = plan_visual_storyboard("ch5_dharma", "Rigveda 1.3.1 // Test", "Verified Bhashya", aspect="9x16", allow_llm=False, seed_idx=0)
+            sb2 = plan_visual_storyboard("ch5_dharma", "Rigveda 1.3.2 Test", "Next Mantra", aspect="9x16", allow_llm=False, recent_palettes=[sb1["palette"]["id"]], recent_openers=[sb1["scenes"][0]["primitive"]], seed_idx=1)
+            self.assertNotIn("//", sb1["scenes"][0]["headline"])
+            self.assertNotEqual(sb1["scenes"][0]["primitive"], sb2["scenes"][0]["primitive"])
+            self.assertNotEqual(sb1["palette"]["id"], sb2["palette"]["id"])
+        finally:
+            if str(studio_dir) in sys.path:
+                sys.path.remove(str(studio_dir))
+
 
 if __name__ == "__main__":
     unittest.main()

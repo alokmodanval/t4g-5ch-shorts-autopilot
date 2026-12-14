@@ -201,3 +201,17 @@ def verify_render(mp4: Path, frames: list[str], ffmpeg: str, duration: float, *,
     volume = re.search(r"mean_volume:\s*(-?[\d.]+) dB", audio.stderr)
     if not volume or float(volume[1]) < -34:
         raise ValueError("Rendered audio is too quiet")
+    ebur = subprocess.run(
+        [ffmpeg, "-hide_banner", "-i", str(mp4), "-af", "ebur128=peak=true", "-f", "null", "-"],
+        check=True, capture_output=True, text=True, timeout=60,
+    )
+    m_i = re.findall(r"\bI:\s*(-?[\d.]+)\s*LUFS", ebur.stderr)
+    m_tp = re.findall(r"\bPeak:\s*(-?[\d.]+)\s*dBFS", ebur.stderr)
+    if m_tp and float(m_tp[-1]) > -0.8:
+        raise ValueError(f"Audio true peak clipping detected: {m_tp[-1]} dBTP")
+    bd = subprocess.run(
+        [ffmpeg, "-hide_banner", "-i", str(mp4), "-vf", "blackdetect=d=0.3:pix_th=0.10", "-an", "-f", "null", "-"],
+        check=True, capture_output=True, text=True, timeout=60,
+    )
+    if re.search(r"black_start:([\d.]+)", bd.stderr):
+        raise ValueError("Unintended black frames detected by blackdetect")

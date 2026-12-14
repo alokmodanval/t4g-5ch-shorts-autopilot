@@ -578,7 +578,55 @@ def _synthesize_tts_track(
         _save_pcm_wav(pcm, full_raw)
         return tts_engine
 
-    print(f"  [{ch_key}] All Gemini TTS models exhausted ({str(last_err)[:90]}) -> Devanagari Edge neural fallback")
+    # Automatic failover to gemini-4-live WebSocket audio (24kHz PCM -> stereo WAV, en-in-storyteller-11)
+    try:
+        import asyncio
+        live_voice = str(cfg.get("studio_voice") or "en-in-storyteller-11")
+        print(f"  [{ch_key}] TTS quota/failover -> gemini-4-live WebSocket ({live_voice})...")
+
+        async def _run_live() -> bytes:
+            live_client = genai.Client(api_key=get_gemini_api_key(), http_options={"api_version": "v1alpha"})
+            lcfg = types.LiveConnectConfig(
+                response_modalities=[types.Modality.AUDIO],
+                speech_config=types.SpeechConfig(
+                    voice_config=types.VoiceConfig(
+                        prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=live_voice)
+                    )
+                ),
+                system_instruction=types.Content(
+                    parts=[types.Part.from_text(
+                        text="Read ONLY the exact prompt text aloud in a natural conversational Indian narrator voice. Do not add extra words."
+                    )]
+                ),
+            )
+            chunks_pcm: list[bytes] = []
+            async with live_client.aio.live.connect(model="gemini-4-live", config=lcfg) as sess:
+                await sess.send_client_content(
+                    turns=types.Content(role="user", parts=[types.Part.from_text(text=tts_script)]),
+                    turn_complete=True,
+                )
+                async for msg in sess.receive():
+                    sc = getattr(msg, "server_content", None)
+                    if not sc:
+                        continue
+                    mt = getattr(sc, "model_turn", None)
+                    if mt and mt.parts:
+                        for part in mt.parts:
+                            idata = getattr(part, "inline_data", None)
+                            if idata and getattr(idata, "data", None):
+                                chunks_pcm.append(idata.data)
+                    if getattr(sc, "turn_complete", False):
+                        break
+            return b"".join(chunks_pcm)
+
+        live_pcm = asyncio.run(_run_live())
+        if len(live_pcm) >= 8000:
+            _save_pcm_wav(live_pcm, full_raw)
+            return "gemini-4-live"
+    except Exception as le:
+        print(f"  [{ch_key}] gemini-4-live failover skipped ({str(le)[:90]})")
+
+    print(f"  [{ch_key}] All Gemini TTS/Live engines exhausted ({str(last_err)[:90]}) -> Devanagari Edge neural fallback")
     _edge_tts_fallback(tts_script, full_raw, ffmpeg, ch_key)
     return f"edge:{'Madhur' if ch_key in ('ch1_t4g','ch2_tools4genz','ch5_dharma') else 'Swara'}"
 
@@ -649,10 +697,8 @@ def generate_channel_package(
     tts_engine = _synthesize_tts_track(client, cfg, ch_key, tts_script, full_raw, ffmpeg, slot_idx=slot_idx, label="4 beats")
 
     raw_dur = _probe_dur(ffmpeg, full_raw)
-    tempo = 1.0 if tts_engine.startswith("edge:") else float(cfg["atempo"])
-    # Only speed down gently if total would exceed YouTube Shorts 57s safe limit; never distort clean fallback voice
-    if raw_dur / tempo > 56.0:
-        tempo = min(1.22, round(raw_dur / 54.0, 3))
+    # Zero artificial speed-stretching (natural human phrasing preserved!)
+    tempo = 1.0
 
     subprocess.run([
         ffmpeg, "-y", "-i", str(full_raw),
@@ -822,7 +868,7 @@ CRITICAL: Output EXACTLY 7 slides (s1 Intro -> s2..s6 Deep Concept Breakdown wit
         h_clean = audio_dir / f"half_{h_idx+1}_clean.wav"
         eng = _synthesize_tts_track(client, cfg, ch_key, tts_txt, h_raw, ffmpeg, slot_idx=slot_idx + h_idx, label=f"long-part-{h_idx+1}")
         engines.append(eng)
-        tempo = 1.0 if eng.startswith("edge:") else float(cfg["atempo"])
+        tempo = 1.0
         subprocess.run([
             ffmpeg, "-y", "-i", str(h_raw),
             "-af", (
