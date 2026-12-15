@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 36,
+  "next_dharma_day": 37,
   "completed_days": [
     1,
     2,
@@ -35,12 +35,14 @@
     32,
     33,
     34,
-    35
+    35,
+    36
   ],
-  "edu_topic_index": 36,
-  "sheru_topic_index": 36,
+  "edu_topic_index": 37,
+  "sheru_topic_index": 37,
   "recent_topics": {
     "ch1_t4g": [
+      "Oracle AI Funding Update",
       "Perplexity Ki $35B Valuation",
       "Tetris blocks AI cyberattacks",
       "AI Viking Slop Explained",
@@ -82,6 +84,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "Agent Decision Trace Workflow",
       "AI Browser Translator Build Workflow",
       "GitLab Hidden AI Context Blocks",
       "NeurIPS 2026 Paper Selection Guide",
@@ -123,6 +126,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Tyndall Scattering and Rayleigh Scattering",
       "Brewster's Law Polarization Explained",
       "Stefan Boltzmann Law Heat Radiation",
       "Bohr Atomic Model Energy Levels",
@@ -166,6 +170,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Tara Aur Gravity-Less Chai Ka Raaz",
       "Chhote Sheru Aur Gadbad Ghadi Raaz",
       "Meenu Billi Aur Oas Ka Raaz",
       "Tinku Aur Chandni Phool Ka Raaz",
@@ -208,6 +213,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 36 Rigveda 1.4.6",
       "Day 35 Rigveda 1.4.5",
       "Day 34 Rigveda 1.4.4",
       "Day 33 Rigveda 1.4.3",
@@ -475,6 +481,13 @@
       "ch3_edu": "PKK36swaXxY",
       "ch4_sheru": "gO3DH7jLoCA",
       "ch5_dharma": "1Az47p7d8Ms"
+    },
+    "2026-12-15:noon_12pm": {
+      "ch1_t4g": "cQdWHVBSMag",
+      "ch2_tools4genz": "FxzKxbK8xmc",
+      "ch3_edu": "kIQp_IaTCNc",
+      "ch4_sheru": "jeJJl46uFF0",
+      "ch5_dharma": "70mN5KfQTAg"
     }
   },
   "used_visual_urls": [
@@ -707,6 +720,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
       "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
       "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
       "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/",
@@ -733,6 +747,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/gde/trace-one-agent-decision-back-to-two-independent-events-2loe",
       "https://dev.to/thethirdcup/i-just-wanted-a-browser-translator-that-felt-right-4dki",
       "https://dev.to/axrisi/gitlab-prompt-injection-or-context-the-hidden-ai-block-on-issue-pages-and-how-to-check-your-server-16fe",
       "https://dev.to/amananandrai/neurips-2026-10-papers-worth-your-time-and-what-the-conference-was-really-about-3mmk",
@@ -751,54 +766,64 @@
     "ch1_t4g": [
       "d08_swiss_kinetic_limestone",
       "dark_doc",
-      "d01_braun_swiss_orange"
+      "d01_braun_swiss_orange",
+      "d02_vercel_blueprint_cobalt"
     ],
     "ch2_tools4genz": [
       "d07_emerald_quant_telemetry",
       "d05_neo_brutalist_zine",
-      "d09_macos_ide_indigo"
+      "d09_macos_ide_indigo",
+      "d02_vercel_blueprint_cobalt"
     ],
     "ch3_edu": [
       "d03_warm_editorial_paper",
       "d04_frosted_ice_glass",
-      "d06_cad_cyanotype_light"
+      "d06_cad_cyanotype_light",
+      "dark_doc"
     ],
     "ch4_sheru": [
       "d03_warm_editorial_paper",
       "d04_frosted_ice_glass",
-      "kids_starlight"
+      "kids_starlight",
+      "d05_neo_brutalist_zine"
     ],
     "ch5_dharma": [
       "sacred_obsidian",
       "d03_warm_editorial_paper",
-      "d08_swiss_kinetic_limestone"
+      "d08_swiss_kinetic_limestone",
+      "sacred_obsidian"
     ]
   },
   "recent_openers": {
     "ch1_t4g": [
       "kinetic_hook",
       "kinetic_hook",
+      "kinetic_hook",
       "kinetic_hook"
     ],
     "ch2_tools4genz": [
       "kinetic_hook",
       "kinetic_hook",
-      "code_spotlight"
+      "code_spotlight",
+      "kinetic_hook"
     ],
     "ch3_edu": [
       "orbital_atom",
+      "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook"
     ],
     "ch4_sheru": [
       "storybook_diorama",
       "kinetic_hook",
-      "kinetic_hook"
+      "kinetic_hook",
+      "storybook_diorama"
     ],
     "ch5_dharma": [
       "dharma_mantra",
       "dharma_mantra",
-      "animated_checklist"
+      "animated_checklist",
+      "dharma_mantra"
     ]
   }
 }
