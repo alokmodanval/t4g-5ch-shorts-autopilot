@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 37,
+  "next_dharma_day": 38,
   "completed_days": [
     1,
     2,
@@ -36,7 +36,8 @@
     33,
     34,
     35,
-    36
+    36,
+    37
   ],
   "edu_topic_index": 38,
   "sheru_topic_index": 38,
@@ -217,6 +218,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 37 Rigveda 1.4.7",
       "Day 36 Rigveda 1.4.6",
       "Day 35 Rigveda 1.4.5",
       "Day 34 Rigveda 1.4.4",
@@ -497,7 +499,8 @@
       "ch1_t4g": "4MLvlEWH1Ss",
       "ch2_tools4genz": "K4hV-fK8dk4",
       "ch3_edu": "PbEhHYSSUQY",
-      "ch4_sheru": "_QAUf3z_JU0"
+      "ch4_sheru": "_QAUf3z_JU0",
+      "ch5_dharma": "Ir0DcR-wrKI"
     }
   },
   "used_visual_urls": [
@@ -807,7 +810,8 @@
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
-      "sacred_obsidian"
+      "sacred_obsidian",
+      "d03_warm_editorial_paper"
     ]
   },
   "recent_openers": {
@@ -843,6 +847,7 @@
       "dharma_mantra",
       "dharma_mantra",
       "animated_checklist",
+      "dharma_mantra",
       "dharma_mantra"
     ]
   }
