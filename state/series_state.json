@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 38,
+  "next_dharma_day": 39,
   "completed_days": [
     1,
     2,
@@ -37,12 +37,14 @@
     34,
     35,
     36,
-    37
+    37,
+    38
   ],
-  "edu_topic_index": 38,
-  "sheru_topic_index": 38,
+  "edu_topic_index": 39,
+  "sheru_topic_index": 39,
   "recent_topics": {
     "ch1_t4g": [
+      "Tuesday Labs Cute Home Robots",
       "OpenAI Skydive Voice Computer Control",
       "Oracle AI Funding Update",
       "Perplexity Ki $35B Valuation",
@@ -86,6 +88,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "AI SRE Prompt Injection Fix",
       "AI Dashboard Narrative Monitoring Workflow",
       "Agent Decision Trace Workflow",
       "AI Browser Translator Build Workflow",
@@ -129,6 +132,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Gravitational Lensing Light Bending",
       "Light Wave Interference YDSE Physics",
       "Tyndall Scattering and Rayleigh Scattering",
       "Brewster's Law Polarization Explained",
@@ -174,6 +178,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Cheeku Aur Gupt Sangeet Pathshala",
       "Rocky Robot Aur Pyaasi Ghati",
       "Tara Aur Gravity-Less Chai Ka Raaz",
       "Chhote Sheru Aur Gadbad Ghadi Raaz",
@@ -218,6 +223,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 38 Rigveda 1.4.8",
       "Day 37 Rigveda 1.4.7",
       "Day 36 Rigveda 1.4.6",
       "Day 35 Rigveda 1.4.5",
@@ -258,33 +264,13 @@
     ]
   },
   "last_success_date_ist": {
-    "ch1_t4g": "2026-12-15",
-    "ch2_tools4genz": "2026-12-15",
-    "ch3_edu": "2026-12-15",
-    "ch4_sheru": "2026-12-15",
-    "ch5_dharma": "2026-12-15"
+    "ch1_t4g": "2026-12-16",
+    "ch2_tools4genz": "2026-12-16",
+    "ch3_edu": "2026-12-16",
+    "ch4_sheru": "2026-12-16",
+    "ch5_dharma": "2026-12-16"
   },
   "last_success_slot_ist": {
-    "2026-12-05:morning_7am": {
-      "ch1_t4g": "03:49 IST",
-      "ch2_tools4genz": "03:51 IST",
-      "ch3_edu": "03:53 IST",
-      "ch4_sheru": "03:55 IST",
-      "ch5_dharma": "03:57 IST"
-    },
-    "2026-12-05:noon_12pm": {
-      "ch1_t4g": "09:49 IST",
-      "ch2_tools4genz": "09:52 IST",
-      "ch3_edu": "09:55 IST",
-      "ch4_sheru": "09:57 IST",
-      "ch5_dharma": "10:01 IST"
-    },
-    "2026-12-05:evening_7pm": {
-      "ch1_t4g": "16:49 IST",
-      "ch2_tools4genz": "16:52 IST",
-      "ch4_sheru": "16:57 IST",
-      "ch5_dharma": "17:01 IST"
-    },
     "2026-12-06:morning_7am": {
       "ch1_t4g": "03:49 IST",
       "ch2_tools4genz": "03:51 IST",
@@ -501,6 +487,13 @@
       "ch3_edu": "PbEhHYSSUQY",
       "ch4_sheru": "_QAUf3z_JU0",
       "ch5_dharma": "Ir0DcR-wrKI"
+    },
+    "2026-12-16:morning_7am": {
+      "ch1_t4g": "_NEBSgYun08",
+      "ch2_tools4genz": "9sfx9pcMbsM",
+      "ch3_edu": "G1opGafCD2c",
+      "ch4_sheru": "W5cAXYWIsWs",
+      "ch5_dharma": "3_Y7bvSlx4I"
     }
   },
   "used_visual_urls": [
@@ -733,6 +726,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
       "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
       "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
       "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
@@ -761,6 +755,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
       "https://dev.to/thethirdcup/something-new-is-brewing-ai-ego-the-art-of-war-992",
       "https://dev.to/gde/trace-one-agent-decision-back-to-two-independent-events-2loe",
       "https://dev.to/thethirdcup/i-just-wanted-a-browser-translator-that-felt-right-4dki",
@@ -783,35 +778,40 @@
       "dark_doc",
       "d01_braun_swiss_orange",
       "d02_vercel_blueprint_cobalt",
-      "d08_swiss_kinetic_limestone"
+      "d08_swiss_kinetic_limestone",
+      "dark_doc"
     ],
     "ch2_tools4genz": [
       "d07_emerald_quant_telemetry",
       "d05_neo_brutalist_zine",
       "d09_macos_ide_indigo",
       "d02_vercel_blueprint_cobalt",
-      "dark_doc"
+      "dark_doc",
+      "d05_neo_brutalist_zine"
     ],
     "ch3_edu": [
       "d03_warm_editorial_paper",
       "d04_frosted_ice_glass",
       "d06_cad_cyanotype_light",
       "dark_doc",
-      "d04_frosted_ice_glass"
+      "d04_frosted_ice_glass",
+      "d06_cad_cyanotype_light"
     ],
     "ch4_sheru": [
       "d03_warm_editorial_paper",
       "d04_frosted_ice_glass",
       "kids_starlight",
       "d05_neo_brutalist_zine",
-      "d04_frosted_ice_glass"
+      "d04_frosted_ice_glass",
+      "d03_warm_editorial_paper"
     ],
     "ch5_dharma": [
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
-      "d03_warm_editorial_paper"
+      "d03_warm_editorial_paper",
+      "d08_swiss_kinetic_limestone"
     ]
   },
   "recent_openers": {
@@ -820,12 +820,14 @@
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
-      "kinetic_hook"
+      "kinetic_hook",
+      "split_vs"
     ],
     "ch2_tools4genz": [
       "kinetic_hook",
       "kinetic_hook",
       "code_spotlight",
+      "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook"
     ],
@@ -834,21 +836,24 @@
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
-      "split_vs"
+      "split_vs",
+      "kinetic_hook"
     ],
     "ch4_sheru": [
       "storybook_diorama",
       "kinetic_hook",
       "kinetic_hook",
       "storybook_diorama",
-      "kinetic_hook"
+      "kinetic_hook",
+      "nested_funnel"
     ],
     "ch5_dharma": [
       "dharma_mantra",
       "dharma_mantra",
       "animated_checklist",
       "dharma_mantra",
-      "dharma_mantra"
+      "dharma_mantra",
+      "animated_checklist"
     ]
   }
 }
