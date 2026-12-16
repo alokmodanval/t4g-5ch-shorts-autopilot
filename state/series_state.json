@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 40,
+  "next_dharma_day": 41,
   "completed_days": [
     1,
     2,
@@ -39,12 +39,14 @@
     36,
     37,
     38,
-    39
+    39,
+    40
   ],
-  "edu_topic_index": 40,
-  "sheru_topic_index": 40,
+  "edu_topic_index": 41,
+  "sheru_topic_index": 41,
   "recent_topics": {
     "ch1_t4g": [
+      "Meta Muse App India Launch",
       "Allstate AI Cyberattack Outage",
       "Tuesday Labs Cute Home Robots",
       "OpenAI Skydive Voice Computer Control",
@@ -90,6 +92,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "CSS Rule Discard Bug",
       "8 Claude Code Terminal Mods",
       "AI SRE Prompt Injection Fix",
       "AI Dashboard Narrative Monitoring Workflow",
@@ -135,6 +138,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Length Contraction Relativity Explained",
       "Radioactive Decay Law",
       "Gravitational Lensing Light Bending",
       "Light Wave Interference YDSE Physics",
@@ -182,6 +186,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Tinku Kachhua Aur Patthar Ka Raaz",
       "Golu Haathi Aur Neeli Lori Ka Raaz",
       "Cheeku Aur Gupt Sangeet Pathshala",
       "Rocky Robot Aur Pyaasi Ghati",
@@ -228,6 +233,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 40 Rigveda 1.4.10",
       "Day 39 Rigveda 1.4.9",
       "Day 38 Rigveda 1.4.8",
       "Day 37 Rigveda 1.4.7",
@@ -507,6 +513,13 @@
       "ch3_edu": "PQqDR1WUHfg",
       "ch4_sheru": "g2ZiziYAt28",
       "ch5_dharma": "99hMTEdJmis"
+    },
+    "2026-12-16:evening_7pm": {
+      "ch1_t4g": "EdNif9k5KM8",
+      "ch2_tools4genz": "eGE9Hu2mLH4",
+      "ch3_edu": "YdDAgEnf4Dc",
+      "ch4_sheru": "Ow0bI235Vd0",
+      "ch5_dharma": "EOoNXkqK4N8"
     }
   },
   "used_visual_urls": [
@@ -739,6 +752,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
       "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
       "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
       "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
@@ -769,6 +783,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/ingosteinke/works-as-designed-discarding-too-much-of-a-css-rule-3e3o",
       "https://dev.to/playfulprogramming/the-8-claude-code-mods-im-using-right-now-1fg5",
       "https://dev.to/aws-builders/i-tested-40-prompt-injection-attacks-on-my-aws-ai-sre-12-worked-then-i-fixed-it-1ojl",
       "https://dev.to/thethirdcup/something-new-is-brewing-ai-ego-the-art-of-war-992",
@@ -795,7 +810,8 @@
       "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
       "dark_doc",
-      "d02_vercel_blueprint_cobalt"
+      "d02_vercel_blueprint_cobalt",
+      "d08_swiss_kinetic_limestone"
     ],
     "ch2_tools4genz": [
       "d07_emerald_quant_telemetry",
@@ -804,7 +820,8 @@
       "d02_vercel_blueprint_cobalt",
       "dark_doc",
       "d05_neo_brutalist_zine",
-      "d07_emerald_quant_telemetry"
+      "d07_emerald_quant_telemetry",
+      "dark_doc"
     ],
     "ch3_edu": [
       "d03_warm_editorial_paper",
@@ -813,7 +830,8 @@
       "dark_doc",
       "d04_frosted_ice_glass",
       "d06_cad_cyanotype_light",
-      "d03_warm_editorial_paper"
+      "d03_warm_editorial_paper",
+      "d04_frosted_ice_glass"
     ],
     "ch4_sheru": [
       "d03_warm_editorial_paper",
@@ -822,7 +840,8 @@
       "d05_neo_brutalist_zine",
       "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
-      "d05_neo_brutalist_zine"
+      "d05_neo_brutalist_zine",
+      "kids_starlight"
     ],
     "ch5_dharma": [
       "sacred_obsidian",
@@ -831,7 +850,8 @@
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
-      "sacred_obsidian"
+      "sacred_obsidian",
+      "d03_warm_editorial_paper"
     ]
   },
   "recent_openers": {
@@ -842,6 +862,7 @@
       "kinetic_hook",
       "kinetic_hook",
       "split_vs",
+      "kinetic_hook",
       "kinetic_hook"
     ],
     "ch2_tools4genz": [
@@ -851,7 +872,8 @@
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
-      "packet_flow"
+      "packet_flow",
+      "kinetic_hook"
     ],
     "ch3_edu": [
       "orbital_atom",
@@ -860,7 +882,8 @@
       "kinetic_hook",
       "split_vs",
       "kinetic_hook",
-      "orbital_atom"
+      "orbital_atom",
+      "nested_funnel"
     ],
     "ch4_sheru": [
       "storybook_diorama",
@@ -869,7 +892,8 @@
       "storybook_diorama",
       "kinetic_hook",
       "nested_funnel",
-      "quote_spotlight"
+      "quote_spotlight",
+      "vision_scanner"
     ],
     "ch5_dharma": [
       "dharma_mantra",
@@ -878,6 +902,7 @@
       "dharma_mantra",
       "dharma_mantra",
       "animated_checklist",
+      "sacred_mandala",
       "sacred_mandala"
     ]
   }
