@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 43,
+  "next_dharma_day": 44,
   "completed_days": [
     1,
     2,
@@ -42,12 +42,14 @@
     39,
     40,
     41,
-    42
+    42,
+    43
   ],
-  "edu_topic_index": 43,
-  "sheru_topic_index": 43,
+  "edu_topic_index": 44,
+  "sheru_topic_index": 44,
   "recent_topics": {
     "ch1_t4g": [
+      "State AGs Target Frontier AI",
       "Ramp Valuation Doubles $78B Raise",
       "Goodfire AI Safety Funding News",
       "Meta Muse App India Launch",
@@ -96,6 +98,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "Gemini Decision 2 Workflow",
       "AI System Understanding Workflow",
       "MCP Apps vs Web Browsers",
       "CSS Rule Discard Bug",
@@ -144,6 +147,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Heisenberg Uncertainty Principle Explained",
       "Photoelectric Effect Physics Explained",
       "De Broglie Matter Waves",
       "Length Contraction Relativity Explained",
@@ -194,6 +198,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Tara Aur Magnetic Gufa Ka Raaz",
       "Chhote Sheru Aur Meteorite Chime Ka Raaz",
       "Meenu Aur Parchayi Wali Kitaab",
       "Tinku Kachhua Aur Patthar Ka Raaz",
@@ -243,6 +248,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 43 Rigveda 1.5.3",
       "Day 42 Rigveda 1.5.2",
       "Day 41 Rigveda 1.5.1",
       "Day 40 Rigveda 1.4.10",
@@ -295,34 +301,6 @@
     "ch5_dharma": "2026-12-17"
   },
   "last_success_slot_ist": {
-    "2026-12-06:morning_7am": {
-      "ch1_t4g": "03:49 IST",
-      "ch2_tools4genz": "03:51 IST",
-      "ch3_edu": "03:53 IST",
-      "ch4_sheru": "03:55 IST",
-      "ch5_dharma": "03:58 IST"
-    },
-    "2026-12-06:noon_12pm": {
-      "ch1_t4g": "09:49 IST",
-      "ch2_tools4genz": "09:52 IST",
-      "ch3_edu": "09:55 IST",
-      "ch4_sheru": "09:57 IST",
-      "ch5_dharma": "10:00 IST"
-    },
-    "2026-12-06:evening_7pm": {
-      "ch1_t4g": "16:49 IST",
-      "ch2_tools4genz": "16:51 IST",
-      "ch3_edu": "16:53 IST",
-      "ch4_sheru": "16:55 IST",
-      "ch5_dharma": "16:57 IST"
-    },
-    "2026-12-06:immediate": {
-      "ch1_t4g": "22:56 IST",
-      "ch2_tools4genz": "23:02 IST",
-      "ch3_edu": "23:06 IST",
-      "ch4_sheru": "23:10 IST",
-      "ch5_dharma": "23:30 IST"
-    },
     "2026-12-07:morning_7am": {
       "ch1_t4g": "03:49 IST",
       "ch2_tools4genz": "03:54 IST",
@@ -546,6 +524,13 @@
       "ch3_edu": "RrTZ0ZLcVAU",
       "ch4_sheru": "beM_v6v34T0",
       "ch5_dharma": "sTYXs1Ys_Is"
+    },
+    "2026-12-17:evening_7pm": {
+      "ch1_t4g": "iQCwyIqc9nI",
+      "ch2_tools4genz": "TX0N31pJnvM",
+      "ch3_edu": "4xnclXMZWcc",
+      "ch4_sheru": "pwifhayGbek",
+      "ch5_dharma": "uVUdUR9wz0s"
     }
   },
   "used_visual_urls": [
@@ -778,6 +763,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
       "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/",
       "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
       "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
@@ -813,6 +799,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/googleai/exploring-decision-models-part-2-testing-gemini-decision-2-j47",
       "https://dev.to/marcosomma/i-ask-this-question-1-year-ago-and-still-no-one-is-able-to-answer-it-we-automated-writing-code-4cgb",
       "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
       "https://dev.to/ingosteinke/works-as-designed-discarding-too-much-of-a-css-rule-3e3o",
@@ -836,106 +823,106 @@
   },
   "recent_palettes": {
     "ch1_t4g": [
-      "d01_braun_swiss_orange",
       "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
       "dark_doc",
-      "d02_vercel_blueprint_cobalt"
+      "d02_vercel_blueprint_cobalt",
+      "d01_braun_swiss_orange"
     ],
     "ch2_tools4genz": [
-      "d09_macos_ide_indigo",
       "d02_vercel_blueprint_cobalt",
       "dark_doc",
       "d05_neo_brutalist_zine",
       "d07_emerald_quant_telemetry",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
-      "d05_neo_brutalist_zine"
+      "d05_neo_brutalist_zine",
+      "dark_doc"
     ],
     "ch3_edu": [
-      "d06_cad_cyanotype_light",
       "dark_doc",
       "d04_frosted_ice_glass",
       "d06_cad_cyanotype_light",
       "d03_warm_editorial_paper",
       "d04_frosted_ice_glass",
       "dark_doc",
-      "d03_warm_editorial_paper"
+      "d03_warm_editorial_paper",
+      "d04_frosted_ice_glass"
     ],
     "ch4_sheru": [
-      "kids_starlight",
       "d05_neo_brutalist_zine",
       "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
       "d05_neo_brutalist_zine",
       "kids_starlight",
       "d03_warm_editorial_paper",
-      "d05_neo_brutalist_zine"
+      "d05_neo_brutalist_zine",
+      "kids_starlight"
     ],
     "ch5_dharma": [
-      "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
-      "sacred_obsidian"
+      "sacred_obsidian",
+      "d03_warm_editorial_paper"
     ]
   },
   "recent_openers": {
     "ch1_t4g": [
       "kinetic_hook",
       "kinetic_hook",
-      "kinetic_hook",
       "split_vs",
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
-      "line_chart_anim"
+      "line_chart_anim",
+      "kinetic_hook"
     ],
     "ch2_tools4genz": [
-      "code_spotlight",
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
       "packet_flow",
       "kinetic_hook",
       "kinetic_hook",
-      "attention_matrix"
+      "attention_matrix",
+      "kinetic_hook"
     ],
     "ch3_edu": [
-      "kinetic_hook",
       "kinetic_hook",
       "split_vs",
       "kinetic_hook",
       "orbital_atom",
       "nested_funnel",
       "wave_interference",
-      "kinetic_hook"
+      "kinetic_hook",
+      "orbital_atom"
     ],
     "ch4_sheru": [
-      "kinetic_hook",
       "storybook_diorama",
       "kinetic_hook",
       "nested_funnel",
       "quote_spotlight",
       "vision_scanner",
       "kinetic_hook",
-      "kinetic_hook"
+      "kinetic_hook",
+      "storybook_diorama"
     ],
     "ch5_dharma": [
-      "animated_checklist",
       "dharma_mantra",
       "dharma_mantra",
       "animated_checklist",
       "sacred_mandala",
       "sacred_mandala",
       "dharma_mantra",
-      "sacred_mandala"
+      "sacred_mandala",
+      "dharma_mantra"
     ]
   }
 }
