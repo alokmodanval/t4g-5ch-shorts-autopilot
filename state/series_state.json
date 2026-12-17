@@ -48,7 +48,7 @@
     45,
     46
   ],
-  "edu_topic_index": 46,
+  "edu_topic_index": 47,
   "sheru_topic_index": 47,
   "recent_topics": {
     "ch1_t4g": [
@@ -156,6 +156,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Pascal Law Fluid Mechanics",
       "Kepler's Third Law Explained",
       "Einstein's Time Dilation Law",
       "Heisenberg Uncertainty Principle Explained",
@@ -532,7 +533,8 @@
       "ch1_t4g": "NmzNVYudc68",
       "ch2_tools4genz": "PO10D7ef2xk",
       "ch4_sheru": "tt1zMYncKbY",
-      "ch5_dharma": "ppNCHMResmQ"
+      "ch5_dharma": "ppNCHMResmQ",
+      "ch3_edu": "IdDZShLr37s"
     },
     "2026-12-18:noon_12pm": {
       "ch1_t4g": "LFXYYGE5Ktg",
@@ -865,14 +867,14 @@
       "dark_doc"
     ],
     "ch3_edu": [
-      "d06_cad_cyanotype_light",
       "d03_warm_editorial_paper",
       "d04_frosted_ice_glass",
       "dark_doc",
       "d03_warm_editorial_paper",
       "d04_frosted_ice_glass",
       "d06_cad_cyanotype_light",
-      "d03_warm_editorial_paper"
+      "d03_warm_editorial_paper",
+      "dark_doc"
     ],
     "ch4_sheru": [
       "d05_neo_brutalist_zine",
@@ -917,14 +919,14 @@
       "kinetic_hook"
     ],
     "ch3_edu": [
-      "kinetic_hook",
       "orbital_atom",
       "nested_funnel",
       "wave_interference",
       "kinetic_hook",
       "orbital_atom",
       "split_vs",
-      "broll_plate"
+      "broll_plate",
+      "kinetic_hook"
     ],
     "ch4_sheru": [
       "quote_spotlight",
