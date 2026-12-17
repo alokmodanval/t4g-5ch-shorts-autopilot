@@ -1,5 +1,131 @@
 [
   {
+    "timestamp_ist": "2026-12-18 00:28 IST",
+    "mode": "evening_7pm",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "qFOJkNDzNGg",
+        "shorts_url": "https://youtube.com/shorts/qFOJkNDzNGg",
+        "title": "Mistral Ka China Ko Challenge! 🇫🇷🤖 #Shorts",
+        "topic": "Mistral Challenges China AI Dominance",
+        "duration": 26.666,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch1_t4g_9x16/01_ch1_t4g_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch1_t4g_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch1_t4g_9x16/qa/scene_01_split_vs.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch1_t4g_9x16/qa/scene_02_benchmark_race.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch1_t4g_9x16/qa/scene_03_line_chart_anim.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch1_t4g_9x16/qa/scene_04_donut_telemetry.png"
+        ],
+        "publishAt": "2026-12-18T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "3nLSUTdyMkc",
+        "shorts_url": "https://youtube.com/shorts/3nLSUTdyMkc",
+        "title": "API Empty Result ya Source Timeout? Kaise Pehchanein! ✈️ #Shorts",
+        "topic": "Debug API Empty Result Issues",
+        "duration": 21.866,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch2_tools4genz_9x16/01_ch2_tools4genz_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch2_tools4genz_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch2_tools4genz_9x16/qa/scene_01_kinetic_hook.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch2_tools4genz_9x16/qa/scene_02_attention_matrix.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch2_tools4genz_9x16/qa/scene_03_packet_flow.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch2_tools4genz_9x16/qa/scene_04_git_diff_refactor.png"
+        ],
+        "publishAt": "2026-12-18T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "DL79wrLsneQ",
+        "shorts_url": "https://youtube.com/shorts/DL79wrLsneQ",
+        "title": "Planet ka Saal itna lamba kyun? Kepler's 3rd Law! #Shorts",
+        "topic": "Kepler's Third Law Explained",
+        "duration": 28.5,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch3_edu_9x16/01_ch3_edu_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch3_edu_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch3_edu_9x16/qa/scene_01_broll_plate.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch3_edu_9x16/qa/scene_02_math_derivation.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch3_edu_9x16/qa/scene_03_split_vs.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch3_edu_9x16/qa/scene_04_animated_checklist.png"
+        ],
+        "publishAt": "2026-12-18T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "PfeWGn3DyoY",
+        "shorts_url": "https://youtube.com/shorts/PfeWGn3DyoY",
+        "title": "Golu Haathi Aur Sookhi Ghati Ka Chamatkar! 🐘🌸 Eco Discovery #Shorts",
+        "topic": "Golu Haathi Aur Sahyogi Phool",
+        "duration": 27.933,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch4_sheru_9x16/01_ch4_sheru_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch4_sheru_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch4_sheru_9x16/qa/scene_01_kinetic_hook.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch4_sheru_9x16/qa/scene_02_vision_scanner.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch4_sheru_9x16/qa/scene_03_storybook_diorama.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch4_sheru_9x16/qa/scene_04_animated_checklist.png"
+        ],
+        "publishAt": "2026-12-18T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "SEDnDguEmK8",
+        "shorts_url": "https://youtube.com/shorts/SEDnDguEmK8",
+        "title": "Day 46: Instant Strength & Preeminence in Rigveda 1.5.6 | T4G Dharma #Shorts",
+        "topic": "Day 46 Rigveda 1.5.6",
+        "duration": 31.733,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch5_dharma_9x16/01_ch5_dharma_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch5_dharma_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch5_dharma_9x16/qa/scene_01_dharma_mantra.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch5_dharma_9x16/qa/scene_02_animated_checklist.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch5_dharma_9x16/qa/scene_03_quote_spotlight.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-18_000808_ch5_dharma_9x16/qa/scene_04_kinetic_word_stack.png"
+        ],
+        "publishAt": "2026-12-18T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-17 19:31 IST",
     "mode": "noon_12pm",
     "items": [
@@ -3429,132 +3555,6 @@
           "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_164652/ch5_dharma/qc_frames/qc_b4.jpg"
         ],
         "publishAt": "2026-12-10T13:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-10 09:57 IST",
-    "mode": "noon_12pm",
-    "items": [
-      {
-        "ch_key": "ch1_t4g",
-        "channel": "T4G",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "4TINB6pJ94Y",
-        "shorts_url": "https://youtube.com/shorts/4TINB6pJ94Y",
-        "title": "Nothing AI Wearables Ka Naya Plan! #Shorts",
-        "topic": "Nothing AI Wearables Strategy",
-        "duration": 26.96,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch1_t4g/ch1_t4g_short.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch1_t4g/thumb_short.jpg",
-        "thumbnail_uploaded": false,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch1_t4g/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch1_t4g/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch1_t4g/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch1_t4g/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "2026-12-10T06:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch2_tools4genz",
-        "channel": "Tools4genz",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "VkNxwXW6TzI",
-        "shorts_url": "https://youtube.com/shorts/VkNxwXW6TzI",
-        "title": "2026 mein kitna Code AI ne likha? London Meetup Reality Check! #Shorts",
-        "topic": "2026 AI Code Ownership Audit",
-        "duration": 32.06,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch2_tools4genz/ch2_tools4genz_short.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch2_tools4genz/thumb_short.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch2_tools4genz/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch2_tools4genz/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch2_tools4genz/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch2_tools4genz/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "2026-12-10T06:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "WtBODZAemdo",
-        "shorts_url": "https://youtube.com/shorts/WtBODZAemdo",
-        "title": "Radioactive Decay Half Life Explained | NCERT Physics Class 12 #Shorts",
-        "topic": "Radioactive Decay Half Life Physics",
-        "duration": 28.25,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch3_edu/ch3_edu_short.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch3_edu/thumb_short.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch3_edu/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch3_edu/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch3_edu/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch3_edu/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "2026-12-10T06:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch4_sheru",
-        "channel": "T4G Kids",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "COZ7fc31n_U",
-        "shorts_url": "https://youtube.com/shorts/COZ7fc31n_U",
-        "title": "Meenu Billi Aur Rang Badalte Patte Ka Raaz! 🐱🍂 Clever Moral Story #Shorts",
-        "topic": "Meenu Billi Aur Rang Badalte Patte",
-        "duration": 30.47,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch4_sheru/ch4_sheru_short.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch4_sheru/thumb_short.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch4_sheru/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch4_sheru/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch4_sheru/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch4_sheru/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "2026-12-10T06:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch5_dharma",
-        "channel": "T4G Dharma",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "H95O7nyzUIY",
-        "shorts_url": "https://youtube.com/shorts/H95O7nyzUIY",
-        "title": "Day 20: Rigveda 1.3.2 mantra explanation with Griffith commentary #Shorts",
-        "topic": "Day 20 Rigveda 1.3.2",
-        "duration": 29.33,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch5_dharma/ch5_dharma_short.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch5_dharma/thumb_short.jpg",
-        "thumbnail_uploaded": false,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch5_dharma/qc_frames/qc_b1.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch5_dharma/qc_frames/qc_b2.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch5_dharma/qc_frames/qc_b3.jpg",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/2026-12-10_094652/ch5_dharma/qc_frames/qc_b4.jpg"
-        ],
-        "publishAt": "2026-12-10T06:30:00Z",
         "uploadStatus": "processed",
         "processingStatus": "succeeded"
       }

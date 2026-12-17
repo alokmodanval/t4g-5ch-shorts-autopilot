@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 46,
+  "next_dharma_day": 47,
   "completed_days": [
     1,
     2,
@@ -45,12 +45,14 @@
     42,
     43,
     44,
-    45
+    45,
+    46
   ],
-  "edu_topic_index": 45,
-  "sheru_topic_index": 46,
+  "edu_topic_index": 46,
+  "sheru_topic_index": 47,
   "recent_topics": {
     "ch1_t4g": [
+      "Mistral Challenges China AI Dominance",
       "Meta Muse Adds Media Gen",
       "Higgsfield AI Video Growth Strategy",
       "State AGs Target Frontier AI",
@@ -102,6 +104,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "Debug API Empty Result Issues",
       "AI Code Understanding Debt",
       "CSS Rule Cleanup Strategy",
       "Gemini Decision 2 Workflow",
@@ -153,6 +156,7 @@
       "BYOK + NVIDIA OpenShell CNCF Sandbox"
     ],
     "ch3_edu": [
+      "Kepler's Third Law Explained",
       "Einstein's Time Dilation Law",
       "Heisenberg Uncertainty Principle Explained",
       "Photoelectric Effect Physics Explained",
@@ -205,6 +209,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Golu Haathi Aur Sahyogi Phool",
       "Cheeku Tota Aur Naachti Parchaiyan",
       "Rocky Robot Aur Shart Ka Raaz",
       "Tara Aur Magnetic Gufa Ka Raaz",
@@ -257,6 +262,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 46 Rigveda 1.5.6",
       "Day 45 Rigveda 1.5.5",
       "Day 44 Rigveda 1.5.4",
       "Day 43 Rigveda 1.5.3",
@@ -312,27 +318,6 @@
     "ch5_dharma": "2026-12-18"
   },
   "last_success_slot_ist": {
-    "2026-12-07:morning_7am": {
-      "ch1_t4g": "03:49 IST",
-      "ch2_tools4genz": "03:54 IST",
-      "ch3_edu": "03:59 IST",
-      "ch4_sheru": "04:02 IST",
-      "ch5_dharma": "04:05 IST"
-    },
-    "2026-12-07:noon_12pm": {
-      "ch1_t4g": "09:50 IST",
-      "ch2_tools4genz": "09:53 IST",
-      "ch3_edu": "09:55 IST",
-      "ch4_sheru": "09:59 IST",
-      "ch5_dharma": "10:03 IST"
-    },
-    "2026-12-07:evening_7pm": {
-      "ch1_t4g": "16:50 IST",
-      "ch2_tools4genz": "16:52 IST",
-      "ch3_edu": "16:55 IST",
-      "ch4_sheru": "16:58 IST",
-      "ch5_dharma": "17:02 IST"
-    },
     "2026-12-08:morning_7am": {
       "ch1_t4g": "03:50 IST",
       "ch2_tools4genz": "03:59 IST",
@@ -555,6 +540,13 @@
       "ch3_edu": "wydYgw5mb-o",
       "ch4_sheru": "nAtV96I1wus",
       "ch5_dharma": "vDqyVrPDONI"
+    },
+    "2026-12-18:evening_7pm": {
+      "ch1_t4g": "qFOJkNDzNGg",
+      "ch2_tools4genz": "3nLSUTdyMkc",
+      "ch3_edu": "DL79wrLsneQ",
+      "ch4_sheru": "PfeWGn3DyoY",
+      "ch5_dharma": "SEDnDguEmK8"
     }
   },
   "used_visual_urls": [
@@ -787,6 +779,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
       "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
       "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
       "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
@@ -825,6 +818,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/gde/no-flights-found-or-did-one-search-source-never-answer-3ne2",
       "https://dev.to/dhaval_agrvat_6e65394a83/understanding-debt-are-we-shipping-faster-than-we-understand-4p3h",
       "https://dev.to/thethirdcup/the-third-cup-less-is-more-2005",
       "https://dev.to/googleai/exploring-decision-models-part-2-testing-gemini-decision-2-j47",
@@ -851,105 +845,105 @@
   },
   "recent_palettes": {
     "ch1_t4g": [
-      "dark_doc",
       "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
       "d01_braun_swiss_orange",
       "dark_doc",
-      "d08_swiss_kinetic_limestone"
+      "d08_swiss_kinetic_limestone",
+      "d01_braun_swiss_orange"
     ],
     "ch2_tools4genz": [
-      "d05_neo_brutalist_zine",
       "d07_emerald_quant_telemetry",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
       "d05_neo_brutalist_zine",
       "dark_doc",
       "d07_emerald_quant_telemetry",
-      "d09_macos_ide_indigo"
+      "d09_macos_ide_indigo",
+      "dark_doc"
     ],
     "ch3_edu": [
-      "d04_frosted_ice_glass",
       "d06_cad_cyanotype_light",
       "d03_warm_editorial_paper",
       "d04_frosted_ice_glass",
       "dark_doc",
       "d03_warm_editorial_paper",
       "d04_frosted_ice_glass",
-      "d06_cad_cyanotype_light"
+      "d06_cad_cyanotype_light",
+      "d03_warm_editorial_paper"
     ],
     "ch4_sheru": [
-      "d03_warm_editorial_paper",
       "d05_neo_brutalist_zine",
       "kids_starlight",
       "d03_warm_editorial_paper",
       "d05_neo_brutalist_zine",
       "kids_starlight",
       "d03_warm_editorial_paper",
-      "d05_neo_brutalist_zine"
+      "d05_neo_brutalist_zine",
+      "d04_frosted_ice_glass"
     ],
     "ch5_dharma": [
-      "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
-      "sacred_obsidian"
+      "sacred_obsidian",
+      "d03_warm_editorial_paper"
     ]
   },
   "recent_openers": {
     "ch1_t4g": [
-      "split_vs",
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
       "line_chart_anim",
       "kinetic_hook",
       "vision_scanner",
-      "kinetic_hook"
+      "kinetic_hook",
+      "split_vs"
     ],
     "ch2_tools4genz": [
-      "kinetic_hook",
       "packet_flow",
       "kinetic_hook",
       "kinetic_hook",
       "attention_matrix",
       "kinetic_hook",
       "git_diff_refactor",
+      "kinetic_hook",
       "kinetic_hook"
     ],
     "ch3_edu": [
-      "split_vs",
       "kinetic_hook",
       "orbital_atom",
       "nested_funnel",
       "wave_interference",
       "kinetic_hook",
       "orbital_atom",
-      "split_vs"
+      "split_vs",
+      "broll_plate"
     ],
     "ch4_sheru": [
-      "nested_funnel",
       "quote_spotlight",
       "vision_scanner",
       "kinetic_hook",
       "kinetic_hook",
       "storybook_diorama",
       "storybook_diorama",
+      "kinetic_hook",
       "kinetic_hook"
     ],
     "ch5_dharma": [
-      "animated_checklist",
       "sacred_mandala",
       "sacred_mandala",
       "dharma_mantra",
       "sacred_mandala",
       "dharma_mantra",
       "kinetic_word_stack",
+      "dharma_mantra",
       "dharma_mantra"
     ]
   }
