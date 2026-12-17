@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 44,
+  "next_dharma_day": 45,
   "completed_days": [
     1,
     2,
@@ -43,12 +43,14 @@
     40,
     41,
     42,
-    43
+    43,
+    44
   ],
   "edu_topic_index": 44,
-  "sheru_topic_index": 44,
+  "sheru_topic_index": 45,
   "recent_topics": {
     "ch1_t4g": [
+      "Higgsfield AI Video Growth Strategy",
       "State AGs Target Frontier AI",
       "Ramp Valuation Doubles $78B Raise",
       "Goodfire AI Safety Funding News",
@@ -98,6 +100,7 @@
       "Switzerland BACS Autonomous AI Agent Cyberattacks"
     ],
     "ch2_tools4genz": [
+      "CSS Rule Cleanup Strategy",
       "Gemini Decision 2 Workflow",
       "AI System Understanding Workflow",
       "MCP Apps vs Web Browsers",
@@ -198,6 +201,7 @@
       "Moon Escape Velocity"
     ],
     "ch4_sheru": [
+      "Rocky Robot Aur Shart Ka Raaz",
       "Tara Aur Magnetic Gufa Ka Raaz",
       "Chhote Sheru Aur Meteorite Chime Ka Raaz",
       "Meenu Aur Parchayi Wali Kitaab",
@@ -248,6 +252,7 @@
       "Chhote Sheru Suraj Dada Wake Up Early"
     ],
     "ch5_dharma": [
+      "Day 44 Rigveda 1.5.4",
       "Day 43 Rigveda 1.5.3",
       "Day 42 Rigveda 1.5.2",
       "Day 41 Rigveda 1.5.1",
@@ -294,11 +299,11 @@
     ]
   },
   "last_success_date_ist": {
-    "ch1_t4g": "2026-12-17",
-    "ch2_tools4genz": "2026-12-17",
+    "ch1_t4g": "2026-12-18",
+    "ch2_tools4genz": "2026-12-18",
     "ch3_edu": "2026-12-17",
-    "ch4_sheru": "2026-12-17",
-    "ch5_dharma": "2026-12-17"
+    "ch4_sheru": "2026-12-18",
+    "ch5_dharma": "2026-12-18"
   },
   "last_success_slot_ist": {
     "2026-12-07:morning_7am": {
@@ -531,6 +536,12 @@
       "ch3_edu": "4xnclXMZWcc",
       "ch4_sheru": "pwifhayGbek",
       "ch5_dharma": "uVUdUR9wz0s"
+    },
+    "2026-12-18:morning_7am": {
+      "ch1_t4g": "NmzNVYudc68",
+      "ch2_tools4genz": "PO10D7ef2xk",
+      "ch4_sheru": "tt1zMYncKbY",
+      "ch5_dharma": "ppNCHMResmQ"
     }
   },
   "used_visual_urls": [
@@ -763,6 +774,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
       "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
       "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/",
       "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
@@ -799,6 +811,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/thethirdcup/the-third-cup-less-is-more-2005",
       "https://dev.to/googleai/exploring-decision-models-part-2-testing-gemini-decision-2-j47",
       "https://dev.to/marcosomma/i-ask-this-question-1-year-ago-and-still-no-one-is-able-to-answer-it-we-automated-writing-code-4cgb",
       "https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2",
@@ -823,24 +836,24 @@
   },
   "recent_palettes": {
     "ch1_t4g": [
-      "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
-      "d01_braun_swiss_orange"
+      "d01_braun_swiss_orange",
+      "dark_doc"
     ],
     "ch2_tools4genz": [
-      "d02_vercel_blueprint_cobalt",
       "dark_doc",
       "d05_neo_brutalist_zine",
       "d07_emerald_quant_telemetry",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
       "d05_neo_brutalist_zine",
-      "dark_doc"
+      "dark_doc",
+      "d07_emerald_quant_telemetry"
     ],
     "ch3_edu": [
       "dark_doc",
@@ -853,46 +866,46 @@
       "d04_frosted_ice_glass"
     ],
     "ch4_sheru": [
-      "d05_neo_brutalist_zine",
       "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
       "d05_neo_brutalist_zine",
       "kids_starlight",
       "d03_warm_editorial_paper",
       "d05_neo_brutalist_zine",
-      "kids_starlight"
+      "kids_starlight",
+      "d03_warm_editorial_paper"
     ],
     "ch5_dharma": [
-      "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
-      "d03_warm_editorial_paper"
+      "d03_warm_editorial_paper",
+      "d08_swiss_kinetic_limestone"
     ]
   },
   "recent_openers": {
     "ch1_t4g": [
-      "kinetic_hook",
       "kinetic_hook",
       "split_vs",
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
       "line_chart_anim",
-      "kinetic_hook"
+      "kinetic_hook",
+      "vision_scanner"
     ],
     "ch2_tools4genz": [
-      "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
       "packet_flow",
       "kinetic_hook",
       "kinetic_hook",
       "attention_matrix",
-      "kinetic_hook"
+      "kinetic_hook",
+      "git_diff_refactor"
     ],
     "ch3_edu": [
       "kinetic_hook",
@@ -905,24 +918,24 @@
       "orbital_atom"
     ],
     "ch4_sheru": [
-      "storybook_diorama",
       "kinetic_hook",
       "nested_funnel",
       "quote_spotlight",
       "vision_scanner",
       "kinetic_hook",
       "kinetic_hook",
+      "storybook_diorama",
       "storybook_diorama"
     ],
     "ch5_dharma": [
-      "dharma_mantra",
       "dharma_mantra",
       "animated_checklist",
       "sacred_mandala",
       "sacred_mandala",
       "dharma_mantra",
       "sacred_mandala",
-      "dharma_mantra"
+      "dharma_mantra",
+      "kinetic_word_stack"
     ]
   }
 }
