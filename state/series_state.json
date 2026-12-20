@@ -59,6 +59,7 @@
   "sheru_topic_index": 54,
   "recent_topics": {
     "ch1_t4g": [
+      "Anthropic Limits AI Research Access",
       "FAA AI SMART System Issues",
       "EFF Launches AI Removal Tool",
       "Martin Casado AI cybersecurity safety",
@@ -353,7 +354,7 @@
     ]
   },
   "last_success_date_ist": {
-    "ch1_t4g": "2026-12-21",
+    "ch1_t4g": "2026-12-20",
     "ch2_tools4genz": "2026-12-21",
     "ch3_edu": "2026-12-21",
     "ch4_sheru": "2026-12-21",
@@ -595,7 +596,8 @@
       "ch2_tools4genz": "aMyyVaEapdc",
       "ch3_edu": "LRS-A22HBHA",
       "ch4_sheru": "_pIfJNuxIRA",
-      "ch5_dharma": "7vpJrz5Tm-I"
+      "ch5_dharma": "7vpJrz5Tm-I",
+      "ch1_t4g": "kWMkgQeja1Q"
     },
     "2026-12-21:morning_7am": {
       "ch1_t4g": "uovVYhi8t84",
@@ -835,6 +837,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
       "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
       "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
       "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
@@ -916,14 +919,14 @@
   },
   "recent_palettes": {
     "ch1_t4g": [
-      "d08_swiss_kinetic_limestone",
       "d01_braun_swiss_orange",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
-      "d01_braun_swiss_orange"
+      "d01_braun_swiss_orange",
+      "d08_swiss_kinetic_limestone"
     ],
     "ch2_tools4genz": [
       "dark_doc",
@@ -968,14 +971,14 @@
   },
   "recent_openers": {
     "ch1_t4g": [
-      "kinetic_hook",
       "split_vs",
       "kinetic_hook",
       "donut_telemetry",
       "kinetic_hook",
       "vision_scanner",
       "split_vs",
-      "benchmark_race"
+      "benchmark_race",
+      "vision_scanner"
     ],
     "ch2_tools4genz": [
       "kinetic_hook",

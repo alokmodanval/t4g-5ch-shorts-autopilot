@@ -1,5 +1,55 @@
 [
   {
+    "timestamp_ist": "2026-12-20 16:51 IST",
+    "mode": "evening_7pm",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "kWMkgQeja1Q",
+        "shorts_url": "https://youtube.com/shorts/kWMkgQeja1Q",
+        "title": "Anthropic Ne AI Research Par Lagayi Rok! 🛡️🤖 #Shorts",
+        "topic": "Anthropic Limits AI Research Access",
+        "duration": 24.933,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-20_164739_ch1_t4g_9x16/01_ch1_t4g_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-20_164739_ch1_t4g_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-20_164739_ch1_t4g_9x16/qa/scene_01_vision_scanner.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-20_164739_ch1_t4g_9x16/qa/scene_02_donut_telemetry.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-20_164739_ch1_t4g_9x16/qa/scene_03_split_vs.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-20_164739_ch1_t4g_9x16/qa/scene_04_kinetic_word_stack.png"
+        ],
+        "publishAt": "2026-12-20T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "status": "skipped_already_done_slot"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-20 12:36 IST",
     "mode": "morning_7am",
     "items": [
@@ -2497,132 +2547,6 @@
         "format": "short_9x16",
         "status": "failed",
         "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/studio_engine/pipeline.py', '--channel', 'ch5_dharma', '--format', '9x16', '--topic', 'Day 37 Rigveda 1.4.7', '--context', 'T4G Dharma Day 37. Rigveda 1.4.7. Rishi: Madhucchandas Vaiśvāmitra. Devata: Indra. Chhandas: Gāyatrī. Devanagari: एमाशुमाशवे भर यज्ञश्रियं नृमादनम् । पतयन्मन्दयत्सखम् ॥७॥ Source attribution: Griffith translation.\\n\\nSources:\\nhttps://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%AA\\nhttps://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_4', '--seed-json', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_162846_ch5_dharma_9x16/seed_beats.json', '--recent-palettes-json', '[\"sacred_obsidian\", \"d03_warm_editorial_paper\", \"d08_swiss_kinetic_limestone\", \"sacred_obsidian\"]', '--recent-openers-json', '[\"dharma_mantra\", \"dharma_mantra\", \"animated_checklist\", \"dharma_mantra\"]', '--out-dir', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_162846_ch5_dharma_9x16', '--dry-run']' returned non-zero exit status 1."
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-15 10:10 IST",
-    "mode": "noon_12pm",
-    "items": [
-      {
-        "ch_key": "ch1_t4g",
-        "channel": "T4G",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "cQdWHVBSMag",
-        "shorts_url": "https://youtube.com/shorts/cQdWHVBSMag",
-        "title": "Oracle Ka Bada ऐलान! AI Build-Out 2030 Tak Fully Funded #Shorts",
-        "topic": "Oracle AI Funding Update",
-        "duration": 26.133,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch1_t4g_9x16/01_ch1_t4g_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch1_t4g_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": false,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch1_t4g_9x16/qa/scene_01_kinetic_hook.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch1_t4g_9x16/qa/scene_02_benchmark_race.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch1_t4g_9x16/qa/scene_03_split_vs.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch1_t4g_9x16/qa/scene_04_donut_telemetry.png"
-        ],
-        "publishAt": "2026-12-15T06:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch2_tools4genz",
-        "channel": "Tools4genz",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "FxzKxbK8xmc",
-        "shorts_url": "https://youtube.com/shorts/FxzKxbK8xmc",
-        "title": "Trace One Agent Decision Back to Two Independent Events #Shorts",
-        "topic": "Agent Decision Trace Workflow",
-        "duration": 23.133,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch2_tools4genz_9x16/01_ch2_tools4genz_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch2_tools4genz_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch2_tools4genz_9x16/qa/scene_01_kinetic_hook.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch2_tools4genz_9x16/qa/scene_02_code_spotlight.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch2_tools4genz_9x16/qa/scene_03_animated_checklist.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch2_tools4genz_9x16/qa/scene_04_packet_flow.png"
-        ],
-        "publishAt": "2026-12-15T06:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "kIQp_IaTCNc",
-        "shorts_url": "https://youtube.com/shorts/kIQp_IaTCNc",
-        "title": "Aasman Neela Aur Subah Lal Kyon? Rayleigh Scattering! #Shorts",
-        "topic": "Tyndall Scattering and Rayleigh Scattering",
-        "duration": 25.3,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch3_edu_9x16/01_ch3_edu_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch3_edu_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch3_edu_9x16/qa/scene_01_kinetic_hook.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch3_edu_9x16/qa/scene_02_math_derivation.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch3_edu_9x16/qa/scene_03_split_vs.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch3_edu_9x16/qa/scene_04_animated_checklist.png"
-        ],
-        "publishAt": "2026-12-15T06:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch4_sheru",
-        "channel": "T4G Kids",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "jeJJl46uFF0",
-        "shorts_url": "https://youtube.com/shorts/jeJJl46uFF0",
-        "title": "Tara Aur Zero Gravity Chai Ka Raaz! Space Science Mystery #Shorts",
-        "topic": "Tara Aur Gravity-Less Chai Ka Raaz",
-        "duration": 28.733,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch4_sheru_9x16/01_ch4_sheru_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch4_sheru_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch4_sheru_9x16/qa/scene_01_storybook_diorama.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch4_sheru_9x16/qa/scene_02_vision_scanner.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch4_sheru_9x16/qa/scene_03_animated_checklist.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch4_sheru_9x16/qa/scene_04_kinetic_hook.png"
-        ],
-        "publishAt": "2026-12-15T06:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch5_dharma",
-        "channel": "T4G Dharma",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "70mN5KfQTAg",
-        "shorts_url": "https://youtube.com/shorts/70mN5KfQTAg",
-        "title": "Divine Protection & Social Grace | Day 36 Rigveda 1.4.6 | T4G Dharma #Shorts",
-        "topic": "Day 36 Rigveda 1.4.6",
-        "duration": 31.5,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch5_dharma_9x16/01_ch5_dharma_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch5_dharma_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": false,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch5_dharma_9x16/qa/scene_01_dharma_mantra.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch5_dharma_9x16/qa/scene_02_kinetic_word_stack.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch5_dharma_9x16/qa/scene_03_split_vs.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-15_094751_ch5_dharma_9x16/qa/scene_04_animated_checklist.png"
-        ],
-        "publishAt": "2026-12-15T06:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
       }
     ]
   }
