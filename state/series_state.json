@@ -59,7 +59,7 @@
     56
   ],
   "edu_topic_index": 56,
-  "sheru_topic_index": 57,
+  "sheru_topic_index": 58,
   "recent_topics": {
     "ch1_t4g": [
       "Astrology Apps Beat Dating Apps",
@@ -248,6 +248,7 @@
       "Bernoulli Fast Train Suction"
     ],
     "ch4_sheru": [
+      "Tara Aur Hawa Mein Udta Pul",
       "Chhote Sheru Aur Sunehra Pata",
       "Meenu Billi Aur Chhupe Hue Footprints",
       "Tinku Kachhua Aur Antariksh Ka Bageecha",
@@ -306,8 +307,7 @@
       "Chhote Sheru Aur Guddu Bandar Ka Sabr (Jungle Adventure)",
       "Tara Aur Rocky Robot Ki Chaand Yatra (Space Wonder)",
       "Chhote Sheru and Chintu Gilahari Teamwork Broken Swing",
-      "Chhote Sheru and Cheeku Tota Honesty Story",
-      "Chhote Sheru Pyasa Paudha Save Water"
+      "Chhote Sheru and Cheeku Tota Honesty Story"
     ],
     "ch5_dharma": [
       "Day 56 Rigveda 1.6.6",
@@ -619,6 +619,9 @@
       "ch2_tools4genz": "bZPc0CYMBd0",
       "ch4_sheru": "CT-5L-Su78M",
       "ch5_dharma": "96GfuptMLdE"
+    },
+    "2026-12-22:noon_12pm": {
+      "ch4_sheru": "4AbfR0dp-FA"
     }
   },
   "used_visual_urls": [
@@ -969,14 +972,14 @@
       "dark_doc"
     ],
     "ch4_sheru": [
-      "d04_frosted_ice_glass",
       "kids_starlight",
       "d03_warm_editorial_paper",
       "d05_neo_brutalist_zine",
       "kids_starlight",
       "d04_frosted_ice_glass",
       "d05_neo_brutalist_zine",
-      "kids_starlight"
+      "kids_starlight",
+      "d03_warm_editorial_paper"
     ],
     "ch5_dharma": [
       "d03_warm_editorial_paper",
@@ -1021,13 +1024,13 @@
       "kinetic_hook"
     ],
     "ch4_sheru": [
-      "kinetic_hook",
       "storybook_diorama",
       "storybook_diorama",
       "kinetic_hook",
       "storybook_diorama",
       "storybook_diorama",
       "kinetic_hook",
+      "storybook_diorama",
       "storybook_diorama"
     ],
     "ch5_dharma": [
