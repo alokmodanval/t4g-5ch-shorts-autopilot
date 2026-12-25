@@ -1,5 +1,114 @@
 [
   {
+    "timestamp_ist": "2026-12-25 13:37 IST",
+    "mode": "morning_7am",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "mx_xPUF2pAg",
+        "shorts_url": "https://youtube.com/shorts/mx_xPUF2pAg",
+        "title": "Sam Altman Ka Naya Proposal! AI Safety Ke Liye Federal Agency! 🤖🇮🇳 #Shorts",
+        "topic": "Sam Altman AI Federal Agency",
+        "duration": 28.433,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch1_t4g_9x16/01_ch1_t4g_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch1_t4g_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch1_t4g_9x16/qa/scene_01_kinetic_hook.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch1_t4g_9x16/qa/scene_02_benchmark_race.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch1_t4g_9x16/qa/scene_03_split_vs.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch1_t4g_9x16/qa/scene_04_donut_telemetry.png"
+        ],
+        "publishAt": "2026-12-26T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "xEKZbytbEMQ",
+        "shorts_url": "https://youtube.com/shorts/xEKZbytbEMQ",
+        "title": "Apne hi tool ne account suspend kara diya? 😢 #Shorts",
+        "topic": "Dev Tool Account Ban",
+        "duration": 24.966,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch2_tools4genz_9x16/01_ch2_tools4genz_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch2_tools4genz_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch2_tools4genz_9x16/qa/scene_01_kinetic_hook.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch2_tools4genz_9x16/qa/scene_02_code_spotlight.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch2_tools4genz_9x16/qa/scene_03_attention_matrix.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch2_tools4genz_9x16/qa/scene_04_animated_checklist.png"
+        ],
+        "publishAt": "2026-12-26T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "short_9x16",
+        "status": "failed",
+        "error": "All text planning models failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "yY3PsMFVJ9s",
+        "shorts_url": "https://youtube.com/shorts/yY3PsMFVJ9s",
+        "title": "Meenu Billi Aur Anokhi Mirror Gufa Ka Raaz! #Shorts",
+        "topic": "Meenu Billi Aur Anokhi Mirror Gufa",
+        "duration": 33.8,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch4_sheru_9x16/01_ch4_sheru_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch4_sheru_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch4_sheru_9x16/qa/scene_01_storybook_diorama.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch4_sheru_9x16/qa/scene_02_vision_scanner.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch4_sheru_9x16/qa/scene_03_split_vs.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch4_sheru_9x16/qa/scene_04_kinetic_hook.png"
+        ],
+        "publishAt": "2026-12-26T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "LqytZ3F6IdU",
+        "shorts_url": "https://youtube.com/shorts/LqytZ3F6IdU",
+        "title": "Why Everyone Praises Indra? Rigveda 1.7.1 Explained | T4G Dharma #Shorts",
+        "topic": "Day 61 Rigveda 1.7.1",
+        "duration": 35.633,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch5_dharma_9x16/01_ch5_dharma_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch5_dharma_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch5_dharma_9x16/qa/scene_01_dharma_mantra.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch5_dharma_9x16/qa/scene_02_kinetic_word_stack.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch5_dharma_9x16/qa/scene_03_quote_spotlight.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-25_131856_ch5_dharma_9x16/qa/scene_04_nested_funnel.png"
+        ],
+        "publishAt": "2026-12-26T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-25 10:05 IST",
     "mode": "noon_12pm",
     "items": [
@@ -2446,37 +2555,6 @@
         "publishAt": "2026-12-18T06:30:00Z",
         "uploadStatus": "processed",
         "processingStatus": "succeeded"
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-17 16:48 IST",
-    "mode": "evening_7pm",
-    "items": [
-      {
-        "ch_key": "ch1_t4g",
-        "channel": "T4G",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch2_tools4genz",
-        "channel": "Tools4genz",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch4_sheru",
-        "channel": "T4G Kids",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch5_dharma",
-        "channel": "T4G Dharma",
-        "status": "skipped_already_done_slot"
       }
     ]
   }
