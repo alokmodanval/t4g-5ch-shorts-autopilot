@@ -65,7 +65,7 @@
     62,
     63
   ],
-  "edu_topic_index": 62,
+  "edu_topic_index": 63,
   "sheru_topic_index": 65,
   "recent_topics": {
     "ch1_t4g": [
@@ -193,6 +193,7 @@
       "Catbots Job Hunting Tool"
     ],
     "ch3_edu": [
+      "Radioactive Decay Law Explained",
       "Bernoulli's Principle Fluid Dynamics",
       "Einstein Mass Energy Equivalence Law",
       "Snell's Law of Refraction",
@@ -251,8 +252,7 @@
       "Why Boiling Point Drops On Mountains",
       "Mirage Formation Total Internal Reflection",
       "Why Stars Twinkle But Planets Do Not",
-      "Why Pressure Cooker Cooks Faster at High Altitude",
-      "Total Internal Reflection in Optical Fiber & Diamonds"
+      "Why Pressure Cooker Cooks Faster at High Altitude"
     ],
     "ch4_sheru": [
       "Tara Aur Chamakti Jheel Ka Raaz",
@@ -554,7 +554,8 @@
       "ch1_t4g": "mx_xPUF2pAg",
       "ch2_tools4genz": "xEKZbytbEMQ",
       "ch4_sheru": "yY3PsMFVJ9s",
-      "ch5_dharma": "LqytZ3F6IdU"
+      "ch5_dharma": "LqytZ3F6IdU",
+      "ch3_edu": "_NHszV71-WU"
     },
     "2026-12-26:noon_12pm": {
       "ch1_t4g": "jbGNad3ghKU",
@@ -925,14 +926,14 @@
       "d07_emerald_quant_telemetry"
     ],
     "ch3_edu": [
-      "d06_cad_cyanotype_light",
       "dark_doc",
       "d03_warm_editorial_paper",
       "d04_frosted_ice_glass",
       "d06_cad_cyanotype_light",
       "dark_doc",
       "d03_warm_editorial_paper",
-      "d06_cad_cyanotype_light"
+      "d06_cad_cyanotype_light",
+      "d04_frosted_ice_glass"
     ],
     "ch4_sheru": [
       "d03_warm_editorial_paper",
@@ -977,14 +978,14 @@
       "kinetic_hook"
     ],
     "ch3_edu": [
-      "split_vs",
       "kinetic_hook",
       "broll_plate",
       "split_vs",
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
-      "kinetic_hook"
+      "kinetic_hook",
+      "orbital_atom"
     ],
     "ch4_sheru": [
       "storybook_diorama",
