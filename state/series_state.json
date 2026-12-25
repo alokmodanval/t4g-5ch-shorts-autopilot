@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 62,
+  "next_dharma_day": 63,
   "completed_days": [
     1,
     2,
@@ -61,12 +61,14 @@
     58,
     59,
     60,
-    61
+    61,
+    62
   ],
-  "edu_topic_index": 60,
-  "sheru_topic_index": 63,
+  "edu_topic_index": 61,
+  "sheru_topic_index": 64,
   "recent_topics": {
     "ch1_t4g": [
+      "Anthropic Run By AI Agents",
       "Sam Altman AI Federal Agency",
       "OpenAI Poet AI Agents Drift",
       "Things App AI Integration",
@@ -125,10 +127,10 @@
       "YouTube blocks AI tracks payouts",
       "OpenAI restricts independent safety evaluators",
       "OpenAI revenue hits $50B annualized",
-      "TSMC Arizona Factory Expansion",
-      "Jensen Huang Senate Prosecution Threat"
+      "TSMC Arizona Factory Expansion"
     ],
     "ch2_tools4genz": [
+      "AI Agent Instruction Injection Fix",
       "Dev Tool Account Ban",
       "Human-AI Long-Term Trust Workflow",
       "AWS AI Agent Prod Error",
@@ -187,10 +189,10 @@
       "WebMCP Descriptions Tool Evaluation",
       "Gemma 4 E2B Low RAM",
       "Catbots Job Hunting Tool",
-      "Gemini Neon Video Pipeline",
-      "Free VS Code AI Agent Hack"
+      "Gemini Neon Video Pipeline"
     ],
     "ch3_edu": [
+      "Einstein Mass Energy Equivalence Law",
       "Snell's Law of Refraction",
       "Tyndall Effect Colloid Scattering",
       "Mass Defect Binding Energy",
@@ -249,10 +251,10 @@
       "Why Stars Twinkle But Planets Do Not",
       "Why Pressure Cooker Cooks Faster at High Altitude",
       "Total Internal Reflection in Optical Fiber & Diamonds",
-      "Why Ice Floats on Water (Anomalous Expansion)",
-      "Lightning Flash vs Thunder Sound Delay"
+      "Why Ice Floats on Water (Anomalous Expansion)"
     ],
     "ch4_sheru": [
+      "Chhote Sheru Aur Udas Sitara",
       "Meenu Billi Aur Anokhi Mirror Gufa",
       "Tinku Kachhua Aur Sangeet Patte Ka Raaz",
       "Golu Haathi Aur Tara Ka Zero Gravity Samosa",
@@ -311,10 +313,10 @@
       "Chhote Sheru Aur Sangeetmay Gufa",
       "Rocky Robot Aur Paani Bachao Mission (Teamwork & Kindness)",
       "Meenu Billi Aur Ghumte Taaron Ka Sawaal (Science Mystery)",
-      "Golu Haathi Ka Jadoo Beej Aur Baarish (Eco Mystery)",
-      "Cheeku Tota Aur Jugnuon Ka Khoya Raasta (Bedtime Magic)"
+      "Golu Haathi Ka Jadoo Beej Aur Baarish (Eco Mystery)"
     ],
     "ch5_dharma": [
+      "Day 62 Rigveda 1.7.2",
       "Day 61 Rigveda 1.7.1",
       "Day 60 Rigveda 1.6.10",
       "Day 59 Rigveda 1.6.9",
@@ -373,14 +375,13 @@
       "Day 6 Rigveda 1.1.6",
       "Day 5 Rigveda 1.1.5",
       "Rigveda 1.1.1",
-      "Rigveda 1.1.2",
-      "Rigveda 1.1.3"
+      "Rigveda 1.1.2"
     ]
   },
   "last_success_date_ist": {
     "ch1_t4g": "2026-12-26",
     "ch2_tools4genz": "2026-12-26",
-    "ch3_edu": "2026-12-25",
+    "ch3_edu": "2026-12-26",
     "ch4_sheru": "2026-12-26",
     "ch5_dharma": "2026-12-26"
   },
@@ -574,6 +575,13 @@
       "ch2_tools4genz": "xEKZbytbEMQ",
       "ch4_sheru": "yY3PsMFVJ9s",
       "ch5_dharma": "LqytZ3F6IdU"
+    },
+    "2026-12-26:noon_12pm": {
+      "ch1_t4g": "jbGNad3ghKU",
+      "ch2_tools4genz": "EIK0IgHE9X4",
+      "ch3_edu": "uQkyWa5TmQc",
+      "ch4_sheru": "phvzwf-JZBM",
+      "ch5_dharma": "NT57G5NvXoo"
     }
   },
   "used_visual_urls": [
@@ -806,6 +814,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
       "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
       "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
       "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
@@ -864,6 +873,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/johnnylemonny/your-ai-gift-agent-trusts-the-product-page-thats-the-vulnerability-5f0o",
       "https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7",
       "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m",
       "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
@@ -906,100 +916,100 @@
   },
   "recent_palettes": {
     "ch1_t4g": [
-      "dark_doc",
       "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
       "d01_braun_swiss_orange",
       "dark_doc",
-      "d02_vercel_blueprint_cobalt"
+      "d02_vercel_blueprint_cobalt",
+      "d01_braun_swiss_orange"
     ],
     "ch2_tools4genz": [
-      "d09_macos_ide_indigo",
       "d02_vercel_blueprint_cobalt",
       "d05_neo_brutalist_zine",
       "d09_macos_ide_indigo",
       "d02_vercel_blueprint_cobalt",
       "d05_neo_brutalist_zine",
       "d07_emerald_quant_telemetry",
-      "d02_vercel_blueprint_cobalt"
+      "d02_vercel_blueprint_cobalt",
+      "d09_macos_ide_indigo"
     ],
     "ch3_edu": [
-      "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
       "d06_cad_cyanotype_light",
       "dark_doc",
       "d03_warm_editorial_paper",
       "d04_frosted_ice_glass",
       "d06_cad_cyanotype_light",
-      "dark_doc"
+      "dark_doc",
+      "d03_warm_editorial_paper"
     ],
     "ch4_sheru": [
-      "d05_neo_brutalist_zine",
       "kids_starlight",
       "d03_warm_editorial_paper",
       "d04_frosted_ice_glass",
       "kids_starlight",
       "d03_warm_editorial_paper",
       "d05_neo_brutalist_zine",
-      "d04_frosted_ice_glass"
+      "d04_frosted_ice_glass",
+      "d03_warm_editorial_paper"
     ],
     "ch5_dharma": [
-      "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
-      "d03_warm_editorial_paper"
+      "d03_warm_editorial_paper",
+      "d08_swiss_kinetic_limestone"
     ]
   },
   "recent_openers": {
     "ch1_t4g": [
-      "line_chart_anim",
       "kinetic_hook",
       "split_vs",
       "vision_scanner",
       "kinetic_word_stack",
       "kinetic_hook",
       "split_vs",
-      "kinetic_hook"
+      "kinetic_hook",
+      "vision_scanner"
     ],
     "ch2_tools4genz": [
-      "kinetic_hook",
       "attention_matrix",
       "packet_flow",
       "odometer_caliper",
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
+      "kinetic_hook",
       "kinetic_hook"
     ],
     "ch3_edu": [
-      "split_vs",
       "orbital_atom",
       "split_vs",
       "kinetic_hook",
       "broll_plate",
       "split_vs",
       "kinetic_hook",
+      "kinetic_hook",
       "kinetic_hook"
     ],
     "ch4_sheru": [
-      "kinetic_hook",
       "storybook_diorama",
       "storybook_diorama",
       "kinetic_word_stack",
       "kinetic_hook",
       "storybook_diorama",
       "animated_checklist",
+      "storybook_diorama",
       "storybook_diorama"
     ],
     "ch5_dharma": [
-      "dharma_mantra",
       "sacred_mandala",
+      "dharma_mantra",
       "dharma_mantra",
       "dharma_mantra",
       "dharma_mantra",
