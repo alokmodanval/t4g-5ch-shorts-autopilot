@@ -1,5 +1,55 @@
 [
   {
+    "timestamp_ist": "2026-12-27 04:52 IST",
+    "mode": "morning_7am",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "rKV_IdP_jPg",
+        "shorts_url": "https://youtube.com/shorts/rKV_IdP_jPg",
+        "title": "Electric Field me Atom ke Spectrum ka kya hota hai? Stark Effect! #Shorts",
+        "topic": "Stark Effect Atomic Physics",
+        "duration": 41.366,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-27_044733_ch3_edu_9x16/01_ch3_edu_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-27_044733_ch3_edu_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-27_044733_ch3_edu_9x16/qa/scene_01_orbital_atom.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-27_044733_ch3_edu_9x16/qa/scene_02_math_derivation.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-27_044733_ch3_edu_9x16/qa/scene_03_line_chart_anim.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-27_044733_ch3_edu_9x16/qa/scene_04_animated_checklist.png"
+        ],
+        "publishAt": "2026-12-27T01:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "status": "skipped_already_done_slot"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-27 03:50 IST",
     "mode": "morning_7am",
     "items": [
@@ -2414,132 +2464,6 @@
         "ch_key": "ch5_dharma",
         "channel": "T4G Dharma",
         "status": "skipped_already_done_slot"
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-19 12:27 IST",
-    "mode": "morning_7am",
-    "items": [
-      {
-        "ch_key": "ch1_t4g",
-        "channel": "T4G",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "fY14rUhAdJM",
-        "shorts_url": "https://youtube.com/shorts/fY14rUhAdJM",
-        "title": "AI Cyber Apocalypse Se Kyun Nahi Darte Martin Casado? 🛡️🤖 #Shorts",
-        "topic": "Martin Casado AI cybersecurity safety",
-        "duration": 29.133,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch1_t4g_9x16/01_ch1_t4g_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch1_t4g_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": false,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch1_t4g_9x16/qa/scene_01_vision_scanner.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch1_t4g_9x16/qa/scene_02_benchmark_race.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch1_t4g_9x16/qa/scene_03_donut_telemetry.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch1_t4g_9x16/qa/scene_04_kinetic_word_stack.png"
-        ],
-        "publishAt": "2026-12-20T01:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch2_tools4genz",
-        "channel": "Tools4genz",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "CQofSSq4G2U",
-        "shorts_url": "https://youtube.com/shorts/CQofSSq4G2U",
-        "title": "AI Productivity Ka Naya Trap: Execution vs Attention #Shorts",
-        "topic": "AI Productivity Context Switching",
-        "duration": 32.366,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch2_tools4genz_9x16/01_ch2_tools4genz_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch2_tools4genz_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch2_tools4genz_9x16/qa/scene_01_kinetic_hook.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch2_tools4genz_9x16/qa/scene_02_benchmark_race.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch2_tools4genz_9x16/qa/scene_03_attention_matrix.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch2_tools4genz_9x16/qa/scene_04_odometer_caliper.png"
-        ],
-        "publishAt": "2026-12-20T01:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "ThHMirjMG8c",
-        "shorts_url": "https://youtube.com/shorts/ThHMirjMG8c",
-        "title": "Light Modti Nahi, Reflect Hoti Hai? Total Internal Reflection Explained! #Shorts",
-        "topic": "Total Internal Reflection Law",
-        "duration": 32.733,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch3_edu_9x16/01_ch3_edu_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch3_edu_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch3_edu_9x16/qa/scene_01_kinetic_hook.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch3_edu_9x16/qa/scene_02_nested_funnel.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch3_edu_9x16/qa/scene_03_line_chart_anim.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch3_edu_9x16/qa/scene_04_split_vs.png"
-        ],
-        "publishAt": "2026-12-20T01:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch4_sheru",
-        "channel": "T4G Kids",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "8BZa4I0GlZc",
-        "shorts_url": "https://youtube.com/shorts/8BZa4I0GlZc",
-        "title": "Tara Aur Khamosh Crystal Ka Raaz! 💎✨ Science Moral Story #Shorts",
-        "topic": "Tara Aur Khamosh Crystal Ka Raaz",
-        "duration": 20.2,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch4_sheru_9x16/01_ch4_sheru_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch4_sheru_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch4_sheru_9x16/qa/scene_01_storybook_diorama.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch4_sheru_9x16/qa/scene_02_split_vs.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch4_sheru_9x16/qa/scene_03_vision_scanner.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch4_sheru_9x16/qa/scene_04_quote_spotlight.png"
-        ],
-        "publishAt": "2026-12-20T01:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch5_dharma",
-        "channel": "T4G Dharma",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "pWRedrxVE28",
-        "shorts_url": "https://youtube.com/shorts/pWRedrxVE28",
-        "title": "Day 50: Keep Harm Away With Rigveda 1.5.10 | T4G Dharma #Shorts",
-        "topic": "Day 50 Rigveda 1.5.10",
-        "duration": 30.633,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch5_dharma_9x16/01_ch5_dharma_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch5_dharma_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": false,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch5_dharma_9x16/qa/scene_01_sacred_mandala.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch5_dharma_9x16/qa/scene_02_quote_spotlight.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch5_dharma_9x16/qa/scene_03_split_vs.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_120631_ch5_dharma_9x16/qa/scene_04_kinetic_word_stack.png"
-        ],
-        "publishAt": "2026-12-20T01:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
       }
     ]
   }

@@ -68,7 +68,7 @@
     65,
     66
   ],
-  "edu_topic_index": 65,
+  "edu_topic_index": 66,
   "sheru_topic_index": 68,
   "recent_topics": {
     "ch1_t4g": [
@@ -196,6 +196,7 @@
       "NestJS AsyncLocalStorage AI Requests"
     ],
     "ch3_edu": [
+      "Stark Effect Atomic Physics",
       "Rydberg Formula Hydrogen Spectrum Explained",
       "Biot Savart Law Magnetism Explained",
       "Radioactive Decay Law Explained",
@@ -254,8 +255,7 @@
       "Thermal Conductivity Metal vs Wood",
       "Cloud Formation Latent Heat",
       "Microwave Oven Water Heating Physics",
-      "Why Boiling Point Drops On Mountains",
-      "Mirage Formation Total Internal Reflection"
+      "Why Boiling Point Drops On Mountains"
     ],
     "ch4_sheru": [
       "Golu Haathi Aur Aawaz Wali Mitti",
@@ -390,27 +390,6 @@
     "ch5_dharma": "2026-12-27"
   },
   "last_success_slot_ist": {
-    "2026-12-16:morning_7am": {
-      "ch1_t4g": "_NEBSgYun08",
-      "ch2_tools4genz": "9sfx9pcMbsM",
-      "ch3_edu": "G1opGafCD2c",
-      "ch4_sheru": "W5cAXYWIsWs",
-      "ch5_dharma": "3_Y7bvSlx4I"
-    },
-    "2026-12-16:noon_12pm": {
-      "ch1_t4g": "B3AUUkC5Usc",
-      "ch2_tools4genz": "HqahHrjNfUw",
-      "ch3_edu": "PQqDR1WUHfg",
-      "ch4_sheru": "g2ZiziYAt28",
-      "ch5_dharma": "99hMTEdJmis"
-    },
-    "2026-12-16:evening_7pm": {
-      "ch1_t4g": "EdNif9k5KM8",
-      "ch2_tools4genz": "eGE9Hu2mLH4",
-      "ch3_edu": "YdDAgEnf4Dc",
-      "ch4_sheru": "Ow0bI235Vd0",
-      "ch5_dharma": "EOoNXkqK4N8"
-    },
     "2026-12-17:morning_7am": {
       "ch1_t4g": "7LTApP1cD6A",
       "ch2_tools4genz": "Fnxj8_2sVDE",
@@ -578,7 +557,8 @@
       "ch1_t4g": "fo3fzwaTDwA",
       "ch2_tools4genz": "YVoKs6U5ej4",
       "ch4_sheru": "Jp7jshdt1EY",
-      "ch5_dharma": "hCmEetjyQb8"
+      "ch5_dharma": "hCmEetjyQb8",
+      "ch3_edu": "rKV_IdP_jPg"
     },
     "2026-12-27:noon_12pm": {
       "ch1_t4g": "US4KeiajQcc",
@@ -955,14 +935,14 @@
       "d05_neo_brutalist_zine"
     ],
     "ch3_edu": [
-      "d04_frosted_ice_glass",
       "d06_cad_cyanotype_light",
       "dark_doc",
       "d03_warm_editorial_paper",
       "d06_cad_cyanotype_light",
       "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
-      "d06_cad_cyanotype_light"
+      "d06_cad_cyanotype_light",
+      "d04_frosted_ice_glass"
     ],
     "ch4_sheru": [
       "d03_warm_editorial_paper",
@@ -1007,13 +987,13 @@
       "kinetic_hook"
     ],
     "ch3_edu": [
-      "split_vs",
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
       "orbital_atom",
       "broll_plate",
+      "orbital_atom",
       "orbital_atom"
     ],
     "ch4_sheru": [
