@@ -1,5 +1,38 @@
 [
   {
+    "timestamp_ist": "2026-12-27 03:50 IST",
+    "mode": "morning_7am",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "short_9x16",
+        "status": "failed",
+        "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/studio_engine/pipeline.py', '--channel', 'ch3_edu', '--format', '9x16', '--topic', 'Stefan Boltzmann Law Physics', '--context', 'Understand why radiation power depends on T to the power 4. Formula: P = sigma * A * T^4. Sigma = 5.67e-8 W/m2K4. Subscribe T4G Education.', '--seed-json', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-27_034725_ch3_edu_9x16/seed_beats.json', '--recent-palettes-json', '[\"d04_frosted_ice_glass\", \"d06_cad_cyanotype_light\", \"dark_doc\", \"d03_warm_editorial_paper\", \"d06_cad_cyanotype_light\", \"d04_frosted_ice_glass\", \"d03_warm_editorial_paper\", \"d06_cad_cyanotype_light\"]', '--recent-openers-json', '[\"split_vs\", \"kinetic_hook\", \"kinetic_hook\", \"kinetic_hook\", \"kinetic_hook\", \"orbital_atom\", \"broll_plate\", \"orbital_atom\"]', '--out-dir', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-27_034725_ch3_edu_9x16', '--dry-run']' returned non-zero exit status 1."
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "status": "skipped_already_done_slot"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-27 00:05 IST",
     "mode": "evening_7pm",
     "items": [
@@ -2507,37 +2540,6 @@
         "publishAt": "2026-12-20T01:30:00Z",
         "uploadStatus": "processed",
         "processingStatus": "succeeded"
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-19 09:47 IST",
-    "mode": "noon_12pm",
-    "items": [
-      {
-        "ch_key": "ch1_t4g",
-        "channel": "T4G",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch2_tools4genz",
-        "channel": "Tools4genz",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch4_sheru",
-        "channel": "T4G Kids",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch5_dharma",
-        "channel": "T4G Dharma",
-        "status": "skipped_already_done_slot"
       }
     ]
   }
