@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 64,
+  "next_dharma_day": 65,
   "completed_days": [
     1,
     2,
@@ -63,12 +63,14 @@
     60,
     61,
     62,
-    63
+    63,
+    64
   ],
   "edu_topic_index": 63,
-  "sheru_topic_index": 65,
+  "sheru_topic_index": 66,
   "recent_topics": {
     "ch1_t4g": [
+      "AI Researchers Pace-Quitting",
       "Palo Alto Acquires Terra Security",
       "Anthropic Run By AI Agents",
       "Sam Altman AI Federal Agency",
@@ -127,10 +129,10 @@
       "Nvidia SEC Filing Bosses Probe",
       "Nvidia boss congressional testimony mess",
       "YouTube blocks AI tracks payouts",
-      "OpenAI restricts independent safety evaluators",
-      "OpenAI revenue hits $50B annualized"
+      "OpenAI restricts independent safety evaluators"
     ],
     "ch2_tools4genz": [
+      "Late Night Coding Coffee Logic",
       "Comment Reply Workflow Shift",
       "AI Agent Instruction Injection Fix",
       "Dev Tool Account Ban",
@@ -189,8 +191,7 @@
       "AGENTS.md Context Rot Prevention",
       "NestJS AsyncLocalStorage AI Requests",
       "WebMCP Descriptions Tool Evaluation",
-      "Gemma 4 E2B Low RAM",
-      "Catbots Job Hunting Tool"
+      "Gemma 4 E2B Low RAM"
     ],
     "ch3_edu": [
       "Radioactive Decay Law Explained",
@@ -255,6 +256,7 @@
       "Why Pressure Cooker Cooks Faster at High Altitude"
     ],
     "ch4_sheru": [
+      "Rocky Robot Aur Ulte Bell Ka Raaz",
       "Tara Aur Chamakti Jheel Ka Raaz",
       "Chhote Sheru Aur Udas Sitara",
       "Meenu Billi Aur Anokhi Mirror Gufa",
@@ -313,10 +315,10 @@
       "Rocky Robot Aur Sapno Ki Ghadi",
       "Tara Aur Meethe Taaron Ka Raaz",
       "Chhote Sheru Aur Sangeetmay Gufa",
-      "Rocky Robot Aur Paani Bachao Mission (Teamwork & Kindness)",
-      "Meenu Billi Aur Ghumte Taaron Ka Sawaal (Science Mystery)"
+      "Rocky Robot Aur Paani Bachao Mission (Teamwork & Kindness)"
     ],
     "ch5_dharma": [
+      "Day 64 Rigveda 1.7.4",
       "Day 63 Rigveda 1.7.3",
       "Day 62 Rigveda 1.7.2",
       "Day 61 Rigveda 1.7.1",
@@ -375,16 +377,15 @@
       "Day 8 Rigveda 1.1.8",
       "Day 7 Rigveda 1.1.7",
       "Day 6 Rigveda 1.1.6",
-      "Day 5 Rigveda 1.1.5",
-      "Rigveda 1.1.1"
+      "Day 5 Rigveda 1.1.5"
     ]
   },
   "last_success_date_ist": {
-    "ch1_t4g": "2026-12-26",
-    "ch2_tools4genz": "2026-12-26",
+    "ch1_t4g": "2026-12-27",
+    "ch2_tools4genz": "2026-12-27",
     "ch3_edu": "2026-12-26",
-    "ch4_sheru": "2026-12-26",
-    "ch5_dharma": "2026-12-26"
+    "ch4_sheru": "2026-12-27",
+    "ch5_dharma": "2026-12-27"
   },
   "last_success_slot_ist": {
     "2026-12-16:morning_7am": {
@@ -570,6 +571,12 @@
       "ch3_edu": "NB3bPpxHAxs",
       "ch4_sheru": "I1Ik7JDVM98",
       "ch5_dharma": "yvF5agFDc_c"
+    },
+    "2026-12-27:morning_7am": {
+      "ch1_t4g": "fo3fzwaTDwA",
+      "ch2_tools4genz": "YVoKs6U5ej4",
+      "ch4_sheru": "Jp7jshdt1EY",
+      "ch5_dharma": "hCmEetjyQb8"
     }
   },
   "used_visual_urls": [
@@ -802,6 +809,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
       "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
       "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
       "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
@@ -862,6 +870,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/thethirdcup/free-coffee-for-anyone-who-doesnt-ask-2d1e",
       "https://dev.to/thethirdcup/replying-to-a-comment-is-much-harder-now-pfe",
       "https://dev.to/johnnylemonny/your-ai-gift-agent-trusts-the-product-page-thats-the-vulnerability-5f0o",
       "https://dev.to/thethirdcup/my-account-got-suspended-because-of-my-own-tool-18j7",
@@ -906,24 +915,24 @@
   },
   "recent_palettes": {
     "ch1_t4g": [
+      "dark_doc",
+      "d02_vercel_blueprint_cobalt",
+      "d01_braun_swiss_orange",
+      "dark_doc",
+      "d02_vercel_blueprint_cobalt",
+      "d01_braun_swiss_orange",
       "d08_swiss_kinetic_limestone",
-      "dark_doc",
-      "d02_vercel_blueprint_cobalt",
-      "d01_braun_swiss_orange",
-      "dark_doc",
-      "d02_vercel_blueprint_cobalt",
-      "d01_braun_swiss_orange",
-      "d08_swiss_kinetic_limestone"
+      "d02_vercel_blueprint_cobalt"
     ],
     "ch2_tools4genz": [
-      "d05_neo_brutalist_zine",
       "d09_macos_ide_indigo",
       "d02_vercel_blueprint_cobalt",
       "d05_neo_brutalist_zine",
       "d07_emerald_quant_telemetry",
       "d02_vercel_blueprint_cobalt",
       "d09_macos_ide_indigo",
-      "d07_emerald_quant_telemetry"
+      "d07_emerald_quant_telemetry",
+      "dark_doc"
     ],
     "ch3_edu": [
       "dark_doc",
@@ -936,40 +945,40 @@
       "d04_frosted_ice_glass"
     ],
     "ch4_sheru": [
-      "d03_warm_editorial_paper",
       "d04_frosted_ice_glass",
       "kids_starlight",
       "d03_warm_editorial_paper",
       "d05_neo_brutalist_zine",
       "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
-      "d05_neo_brutalist_zine"
+      "d05_neo_brutalist_zine",
+      "d04_frosted_ice_glass"
     ],
     "ch5_dharma": [
-      "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
-      "sacred_obsidian"
+      "sacred_obsidian",
+      "d03_warm_editorial_paper"
     ]
   },
   "recent_openers": {
     "ch1_t4g": [
-      "split_vs",
       "vision_scanner",
       "kinetic_word_stack",
       "kinetic_hook",
       "split_vs",
       "kinetic_hook",
       "vision_scanner",
-      "kinetic_hook"
+      "kinetic_hook",
+      "kinetic_word_stack"
     ],
     "ch2_tools4genz": [
-      "packet_flow",
       "odometer_caliper",
+      "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
@@ -988,14 +997,14 @@
       "orbital_atom"
     ],
     "ch4_sheru": [
-      "storybook_diorama",
       "kinetic_word_stack",
       "kinetic_hook",
       "storybook_diorama",
       "animated_checklist",
       "storybook_diorama",
       "storybook_diorama",
-      "storybook_diorama"
+      "storybook_diorama",
+      "kinetic_hook"
     ],
     "ch5_dharma": [
       "dharma_mantra",
@@ -1004,8 +1013,8 @@
       "dharma_mantra",
       "dharma_mantra",
       "dharma_mantra",
-      "dharma_mantra",
-      "sacred_mandala"
+      "sacred_mandala",
+      "dharma_mantra"
     ]
   }
 }
