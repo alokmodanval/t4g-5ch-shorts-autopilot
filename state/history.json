@@ -1,5 +1,36 @@
 [
   {
+    "timestamp_ist": "2026-12-27 16:47 IST",
+    "mode": "evening_7pm",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "status": "skipped_already_done_slot"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-27 13:47 IST",
     "mode": "morning_7am",
     "items": [
@@ -2355,115 +2386,6 @@
         "ch_key": "ch5_dharma",
         "channel": "T4G Dharma",
         "status": "skipped_already_done_slot"
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-19 23:42 IST",
-    "mode": "evening_7pm",
-    "items": [
-      {
-        "ch_key": "ch1_t4g",
-        "channel": "T4G",
-        "format": "short_9x16",
-        "status": "failed",
-        "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/studio_engine/pipeline.py', '--channel', 'ch1_t4g', '--format', '9x16', '--topic', 'Anthropic Safety vs Wall Street', '--context', 'Wall Street Anthropic se trillion-dollar revenue expect kar raha hai.\\nAnthropic aur lawmakers AI ki raftar ko control karna chahte hain.\\nSafety researchers powerful models par restrictions ki maang kar rahe hain.\\nInvestment vs Ethics ki badi behas shuru.\\nSubscribe @t4g_tech_news for tech insights. #Anthropic #AI #WallStreet #TechNews\\n\\nSources:\\nhttps://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/', '--seed-json', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch1_t4g_9x16/seed_beats.json', '--recent-palettes-json', '[\"dark_doc\", \"d08_swiss_kinetic_limestone\", \"d01_braun_swiss_orange\", \"dark_doc\", \"d02_vercel_blueprint_cobalt\", \"d08_swiss_kinetic_limestone\", \"dark_doc\", \"d02_vercel_blueprint_cobalt\"]', '--recent-openers-json', '[\"vision_scanner\", \"kinetic_hook\", \"split_vs\", \"kinetic_hook\", \"donut_telemetry\", \"kinetic_hook\", \"vision_scanner\", \"split_vs\"]', '--out-dir', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch1_t4g_9x16', '--dry-run']' returned non-zero exit status 1."
-      },
-      {
-        "ch_key": "ch2_tools4genz",
-        "channel": "Tools4genz",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "aMyyVaEapdc",
-        "shorts_url": "https://youtube.com/shorts/aMyyVaEapdc",
-        "title": "Type System != Your Contract? Devs ki sabse badi mistake! #Shorts",
-        "topic": "Type vs Contract Difference",
-        "duration": 27.4,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch2_tools4genz_9x16/01_ch2_tools4genz_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch2_tools4genz_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch2_tools4genz_9x16/qa/scene_01_code_spotlight.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch2_tools4genz_9x16/qa/scene_02_attention_matrix.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch2_tools4genz_9x16/qa/scene_03_animated_checklist.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch2_tools4genz_9x16/qa/scene_04_git_diff_refactor.png"
-        ],
-        "publishAt": "2026-12-20T13:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "LRS-A22HBHA",
-        "shorts_url": "https://youtube.com/shorts/LRS-A22HBHA",
-        "title": "Magnet ko coil ke paas laane par current kyun ulta banta hai? Lenz's Law #Shorts",
-        "topic": "Lenz Law Electromagnetic Induction",
-        "duration": 14.4,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch3_edu_9x16/01_ch3_edu_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch3_edu_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch3_edu_9x16/qa/scene_01_split_vs.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch3_edu_9x16/qa/scene_02_math_derivation.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch3_edu_9x16/qa/scene_03_line_chart_anim.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch3_edu_9x16/qa/scene_04_animated_checklist.png"
-        ],
-        "publishAt": "2026-12-20T13:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch4_sheru",
-        "channel": "T4G Kids",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "_pIfJNuxIRA",
-        "shorts_url": "https://youtube.com/shorts/_pIfJNuxIRA",
-        "title": "Cheeku Tota Aur Mitti Ke Jadui Gole! 🦜🌱 Eco Mystery #Shorts",
-        "topic": "Cheeku Tota Aur Mitti Ka Raaz",
-        "duration": 26.366,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch4_sheru_9x16/01_ch4_sheru_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch4_sheru_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch4_sheru_9x16/qa/scene_01_kinetic_hook.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch4_sheru_9x16/qa/scene_02_vision_scanner.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch4_sheru_9x16/qa/scene_03_animated_checklist.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch4_sheru_9x16/qa/scene_04_quote_spotlight.png"
-        ],
-        "publishAt": "2026-12-20T13:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch5_dharma",
-        "channel": "T4G Dharma",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "7vpJrz5Tm-I",
-        "shorts_url": "https://youtube.com/shorts/7vpJrz5Tm-I",
-        "title": "Day 52: Yoking Indra's Chariot | Rigveda 1.6.2 | T4G Dharma #Shorts",
-        "topic": "Day 52 Rigveda 1.6.2",
-        "duration": 31.5,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch5_dharma_9x16/01_ch5_dharma_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch5_dharma_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": false,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch5_dharma_9x16/qa/scene_01_sacred_mandala.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch5_dharma_9x16/qa/scene_02_kinetic_word_stack.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch5_dharma_9x16/qa/scene_03_quote_spotlight.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-19_232003_ch5_dharma_9x16/qa/scene_04_animated_checklist.png"
-        ],
-        "publishAt": "2026-12-20T13:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
       }
     ]
   }
