@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 68,
+  "next_dharma_day": 69,
   "completed_days": [
     1,
     2,
@@ -67,12 +67,14 @@
     64,
     65,
     66,
-    67
+    67,
+    68
   ],
-  "edu_topic_index": 67,
-  "sheru_topic_index": 69,
+  "edu_topic_index": 68,
+  "sheru_topic_index": 70,
   "recent_topics": {
     "ch1_t4g": [
+      "AI Chatbot Medical Advice Risk",
       "NK Hackers Target Binance Staff",
       "Nexi Payment Data Breach",
       "Cloudflare AI Hacking Surge Report",
@@ -131,10 +133,10 @@
       "Pangram CEO AI Detector Admission",
       "OpenAI Anthropic Joint Security Warning",
       "Anything AI Startup Shutdown",
-      "Amazon AI Agent Office Suite",
-      "Nvidia SEC Filing Bosses Probe"
+      "Amazon AI Agent Office Suite"
     ],
     "ch2_tools4genz": [
+      "AI Spec vs Structured Process",
       "Health SDK Signal Mapping",
       "Playing Card Logic Experiment",
       "Smalltalk StoreString Agent Checkpoints",
@@ -193,10 +195,10 @@
       "BULX AI Agent Legal Simulation",
       "Ninja Game Learns From You",
       "AI and Post-Quantum Cryptography",
-      "Autonomous Coding Agent Decision Audit",
-      "AGENTS.md Context Rot Prevention"
+      "Autonomous Coding Agent Decision Audit"
     ],
     "ch3_edu": [
+      "Stefan-Boltzmann Radiation Law",
       "Bohr Angular Momentum Quantization Rule",
       "Stark Effect Atomic Physics",
       "Rydberg Formula Hydrogen Spectrum Explained",
@@ -255,10 +257,10 @@
       "Einstein Photoelectric Effect Threshold Frequency",
       "De Broglie Matter Wave Secret",
       "Thermal Conductivity Metal vs Wood",
-      "Cloud Formation Latent Heat",
-      "Microwave Oven Water Heating Physics"
+      "Cloud Formation Latent Heat"
     ],
     "ch4_sheru": [
+      "Meenu Billi Ka Naram Baadal Raaz",
       "Tinku Kachhua Aur Sunehra Bulbula",
       "Golu Haathi Aur Aawaz Wali Mitti",
       "Cheeku Tota Aur Dheemi Roshni",
@@ -317,10 +319,10 @@
       "Meenu Billi Aur Anokha Aaina",
       "Tinku Aur Magnetic Moon Ka Raaz",
       "Golu Haathi Aur Gayab Naksha",
-      "Cheeku Tota Aur Mitti Ke Kisan",
-      "Rocky Robot Aur Sapno Ki Ghadi"
+      "Cheeku Tota Aur Mitti Ke Kisan"
     ],
     "ch5_dharma": [
+      "Day 68 Rigveda 1.7.8",
       "Day 67 Rigveda 1.7.7",
       "Day 66 Rigveda 1.7.6",
       "Day 65 Rigveda 1.7.5",
@@ -379,8 +381,7 @@
       "Day 12 Rigveda 1.2.3",
       "Day 11 Rigveda 1.2.2",
       "Day 10 Rigveda 1.2.1",
-      "Day 9 Rigveda 1.1.9",
-      "Day 8 Rigveda 1.1.8"
+      "Day 9 Rigveda 1.1.9"
     ]
   },
   "last_success_date_ist": {
@@ -581,6 +582,13 @@
       "ch3_edu": "h--DP66lUZM",
       "ch4_sheru": "KnDB4IYC0yc",
       "ch5_dharma": "C-MjBKHiMEU"
+    },
+    "2026-12-28:noon_12pm": {
+      "ch1_t4g": "y0EYejVu-dg",
+      "ch2_tools4genz": "iG0zF6BMr8w",
+      "ch3_edu": "vS4_Xwig_ns",
+      "ch4_sheru": "1H56-vIsMAc",
+      "ch5_dharma": "1FzjeLT7g2g"
     }
   },
   "used_visual_urls": [
@@ -813,6 +821,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
       "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
       "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
       "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
@@ -877,6 +886,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/maximsaplin/ai-dev-specs-dont-work-4n5d",
       "https://dev.to/ujja/connecting-womens-health-signals-with-presage-smartspectra-333e",
       "https://dev.to/thethirdcup/it-looks-like-a-game-but-its-an-experiment-interviewing-my-playing-cards-26ff",
       "https://dev.to/gde/were-using-storestring-on-the-wire-here-1051",
@@ -925,65 +935,65 @@
   },
   "recent_palettes": {
     "ch1_t4g": [
-      "dark_doc",
       "d02_vercel_blueprint_cobalt",
       "d01_braun_swiss_orange",
       "d08_swiss_kinetic_limestone",
       "d02_vercel_blueprint_cobalt",
       "dark_doc",
       "d01_braun_swiss_orange",
-      "d08_swiss_kinetic_limestone"
+      "d08_swiss_kinetic_limestone",
+      "d02_vercel_blueprint_cobalt"
     ],
     "ch2_tools4genz": [
-      "d07_emerald_quant_telemetry",
       "d02_vercel_blueprint_cobalt",
       "d09_macos_ide_indigo",
       "d07_emerald_quant_telemetry",
       "dark_doc",
       "d09_macos_ide_indigo",
       "d05_neo_brutalist_zine",
-      "dark_doc"
+      "dark_doc",
+      "d09_macos_ide_indigo"
     ],
     "ch3_edu": [
-      "dark_doc",
       "d03_warm_editorial_paper",
       "d06_cad_cyanotype_light",
       "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
       "d06_cad_cyanotype_light",
       "d04_frosted_ice_glass",
-      "d03_warm_editorial_paper"
+      "d03_warm_editorial_paper",
+      "d06_cad_cyanotype_light"
     ],
     "ch4_sheru": [
-      "d05_neo_brutalist_zine",
       "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
       "d05_neo_brutalist_zine",
       "d04_frosted_ice_glass",
       "kids_starlight",
       "d05_neo_brutalist_zine",
-      "d04_frosted_ice_glass"
+      "d04_frosted_ice_glass",
+      "kids_starlight"
     ],
     "ch5_dharma": [
-      "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
-      "d03_warm_editorial_paper"
+      "d03_warm_editorial_paper",
+      "d08_swiss_kinetic_limestone"
     ]
   },
   "recent_openers": {
     "ch1_t4g": [
-      "split_vs",
       "kinetic_hook",
       "vision_scanner",
       "kinetic_hook",
       "kinetic_word_stack",
       "line_chart_anim",
       "kinetic_hook",
+      "vision_scanner",
       "vision_scanner"
     ],
     "ch2_tools4genz": [
@@ -999,32 +1009,32 @@
     "ch3_edu": [
       "kinetic_hook",
       "kinetic_hook",
-      "kinetic_hook",
       "orbital_atom",
       "broll_plate",
       "orbital_atom",
       "orbital_atom",
-      "orbital_atom"
+      "orbital_atom",
+      "kinetic_hook"
     ],
     "ch4_sheru": [
-      "animated_checklist",
       "storybook_diorama",
       "storybook_diorama",
       "storybook_diorama",
       "kinetic_hook",
       "kinetic_hook",
       "storybook_diorama",
-      "kinetic_hook"
+      "kinetic_hook",
+      "storybook_diorama"
     ],
     "ch5_dharma": [
       "dharma_mantra",
       "dharma_mantra",
-      "dharma_mantra",
       "sacred_mandala",
       "dharma_mantra",
       "dharma_mantra",
       "sacred_mandala",
-      "dharma_mantra"
+      "dharma_mantra",
+      "broll_plate"
     ]
   }
 }
