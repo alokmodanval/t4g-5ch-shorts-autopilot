@@ -1,5 +1,131 @@
 [
   {
+    "timestamp_ist": "2026-12-29 05:19 IST",
+    "mode": "evening_7pm",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "NAVhQ_2O3Go",
+        "shorts_url": "https://youtube.com/shorts/NAVhQ_2O3Go",
+        "title": "AI Se Junior Programmers Ki Jobs Khatre Mein? 🛡️🤖 #Shorts",
+        "topic": "AI Job Market 2027 Shift",
+        "duration": 18.6,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch1_t4g_9x16/01_ch1_t4g_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch1_t4g_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch1_t4g_9x16/qa/scene_01_packet_flow.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch1_t4g_9x16/qa/scene_02_vision_scanner.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch1_t4g_9x16/qa/scene_03_line_chart_anim.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch1_t4g_9x16/qa/scene_04_kinetic_hook.png"
+        ],
+        "publishAt": "2026-12-29T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "nMYeCWXKpxw",
+        "shorts_url": "https://youtube.com/shorts/nMYeCWXKpxw",
+        "title": "AI Decision 6 Months Baad Explain Kaise Karein? 🛠️ #Shorts",
+        "topic": "AI Decision Audit Log Workflow",
+        "duration": 88.333,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch2_tools4genz_9x16/01_ch2_tools4genz_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch2_tools4genz_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch2_tools4genz_9x16/qa/scene_01_odometer_caliper.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch2_tools4genz_9x16/qa/scene_02_benchmark_race.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch2_tools4genz_9x16/qa/scene_03_code_spotlight.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch2_tools4genz_9x16/qa/scene_04_animated_checklist.png"
+        ],
+        "publishAt": "2026-12-29T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "e5WQ-t-6WUg",
+        "shorts_url": "https://youtube.com/shorts/e5WQ-t-6WUg",
+        "title": "Halki gas tezi se kyun bhaagti hai? Graham's Law! #Shorts",
+        "topic": "Graham's Law of Effusion",
+        "duration": 24.6,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch3_edu_9x16/01_ch3_edu_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch3_edu_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch3_edu_9x16/qa/scene_01_kinetic_hook.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch3_edu_9x16/qa/scene_02_math_derivation.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch3_edu_9x16/qa/scene_03_line_chart_anim.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch3_edu_9x16/qa/scene_04_animated_checklist.png"
+        ],
+        "publishAt": "2026-12-29T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "mQ9DSrfORgg",
+        "shorts_url": "https://youtube.com/shorts/mQ9DSrfORgg",
+        "title": "Cheeku Tota Aur Khushbuon Ka Raaz! 🦜🍓 Jungle Mystery #Shorts",
+        "topic": "Cheeku Tota Aur Khushbuon Ka Naksha",
+        "duration": 25.133,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch4_sheru_9x16/01_ch4_sheru_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch4_sheru_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch4_sheru_9x16/qa/scene_01_kinetic_hook.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch4_sheru_9x16/qa/scene_02_vision_scanner.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch4_sheru_9x16/qa/scene_03_nested_funnel.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch4_sheru_9x16/qa/scene_04_split_vs.png"
+        ],
+        "publishAt": "2026-12-29T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "K_DvRpDSink",
+        "shorts_url": "https://youtube.com/shorts/K_DvRpDSink",
+        "title": "Day 72: Conquering Life’s Battles Rigveda 1.8.2 | T4G Dharma #Shorts",
+        "topic": "Day 72 Rigveda 1.8.2",
+        "duration": 30.167,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch5_dharma_9x16/01_ch5_dharma_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch5_dharma_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch5_dharma_9x16/qa/scene_01_dharma_mantra.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch5_dharma_9x16/qa/scene_02_split_vs.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch5_dharma_9x16/qa/scene_03_quote_spotlight.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-29_050042_ch5_dharma_9x16/qa/scene_04_animated_checklist.png"
+        ],
+        "publishAt": "2026-12-29T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-29 03:47 IST",
     "mode": "morning_7am",
     "items": [
@@ -2353,115 +2479,6 @@
         "ch_key": "ch5_dharma",
         "channel": "T4G Dharma",
         "status": "skipped_already_done_slot"
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-21 13:18 IST",
-    "mode": "morning_7am",
-    "items": [
-      {
-        "ch_key": "ch1_t4g",
-        "channel": "T4G",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "73FJ8gBprws",
-        "shorts_url": "https://youtube.com/shorts/73FJ8gBprws",
-        "title": "India Mein Dating Apps Fail? AI Astrology Ka Jalwa! 🔮🤖 #Shorts",
-        "topic": "Astrology Apps Beat Dating Apps",
-        "duration": 23.566,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch1_t4g_9x16/01_ch1_t4g_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch1_t4g_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": false,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch1_t4g_9x16/qa/scene_01_split_vs.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch1_t4g_9x16/qa/scene_02_benchmark_race.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch1_t4g_9x16/qa/scene_03_vision_scanner.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch1_t4g_9x16/qa/scene_04_kinetic_word_stack.png"
-        ],
-        "publishAt": "2026-12-22T01:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch2_tools4genz",
-        "channel": "Tools4genz",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "bZPc0CYMBd0",
-        "shorts_url": "https://youtube.com/shorts/bZPc0CYMBd0",
-        "title": "SMS Samjhna Hua Asaan: Offline AI Buddy Build Workflow! 📱 #Shorts",
-        "topic": "Offline SMS AI Explanation Buddy",
-        "duration": 30.9,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch2_tools4genz_9x16/01_ch2_tools4genz_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch2_tools4genz_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch2_tools4genz_9x16/qa/scene_01_packet_flow.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch2_tools4genz_9x16/qa/scene_02_benchmark_race.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch2_tools4genz_9x16/qa/scene_03_attention_matrix.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch2_tools4genz_9x16/qa/scene_04_animated_checklist.png"
-        ],
-        "publishAt": "2026-12-22T01:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "format": "short_9x16",
-        "status": "failed",
-        "error": "All text planning models failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
-      },
-      {
-        "ch_key": "ch4_sheru",
-        "channel": "T4G Kids",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "CT-5L-Su78M",
-        "shorts_url": "https://youtube.com/shorts/CT-5L-Su78M",
-        "title": "Chhote Sheru Aur Sunehra Pata Ka Raaz! Moral Story #Shorts",
-        "topic": "Chhote Sheru Aur Sunehra Pata",
-        "duration": 36.733,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch4_sheru_9x16/01_ch4_sheru_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch4_sheru_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch4_sheru_9x16/qa/scene_01_storybook_diorama.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch4_sheru_9x16/qa/scene_02_quote_spotlight.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch4_sheru_9x16/qa/scene_03_vision_scanner.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch4_sheru_9x16/qa/scene_04_kinetic_word_stack.png"
-        ],
-        "publishAt": "2026-12-22T01:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch5_dharma",
-        "channel": "T4G Dharma",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "96GfuptMLdE",
-        "shorts_url": "https://youtube.com/shorts/96GfuptMLdE",
-        "title": "Day 56: Decoding Rigveda 1.6.6 | T4G Dharma #Shorts",
-        "topic": "Day 56 Rigveda 1.6.6",
-        "duration": 29.066,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch5_dharma_9x16/01_ch5_dharma_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch5_dharma_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": false,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch5_dharma_9x16/qa/scene_01_dharma_mantra.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch5_dharma_9x16/qa/scene_02_animated_checklist.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch5_dharma_9x16/qa/scene_03_quote_spotlight.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-21_130012_ch5_dharma_9x16/qa/scene_04_kinetic_word_stack.png"
-        ],
-        "publishAt": "2026-12-22T01:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
       }
     ]
   }
