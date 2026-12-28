@@ -1,5 +1,36 @@
 [
   {
+    "timestamp_ist": "2026-12-28 09:47 IST",
+    "mode": "noon_12pm",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "status": "skipped_already_done_slot"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "status": "skipped_already_done_slot"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-28 03:47 IST",
     "mode": "morning_7am",
     "items": [
@@ -2431,56 +2462,6 @@
         "publishAt": "2026-12-21T06:30:00Z",
         "uploadStatus": "processed",
         "processingStatus": "succeeded"
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-20 16:51 IST",
-    "mode": "evening_7pm",
-    "items": [
-      {
-        "ch_key": "ch1_t4g",
-        "channel": "T4G",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "kWMkgQeja1Q",
-        "shorts_url": "https://youtube.com/shorts/kWMkgQeja1Q",
-        "title": "Anthropic Ne AI Research Par Lagayi Rok! 🛡️🤖 #Shorts",
-        "topic": "Anthropic Limits AI Research Access",
-        "duration": 24.933,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-20_164739_ch1_t4g_9x16/01_ch1_t4g_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-20_164739_ch1_t4g_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": false,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-20_164739_ch1_t4g_9x16/qa/scene_01_vision_scanner.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-20_164739_ch1_t4g_9x16/qa/scene_02_donut_telemetry.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-20_164739_ch1_t4g_9x16/qa/scene_03_split_vs.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-20_164739_ch1_t4g_9x16/qa/scene_04_kinetic_word_stack.png"
-        ],
-        "publishAt": "2026-12-20T13:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch2_tools4genz",
-        "channel": "Tools4genz",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch4_sheru",
-        "channel": "T4G Kids",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch5_dharma",
-        "channel": "T4G Dharma",
-        "status": "skipped_already_done_slot"
       }
     ]
   }
