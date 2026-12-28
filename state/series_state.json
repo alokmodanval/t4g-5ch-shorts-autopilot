@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 70,
+  "next_dharma_day": 71,
   "completed_days": [
     1,
     2,
@@ -69,12 +69,14 @@
     66,
     67,
     68,
-    69
+    69,
+    70
   ],
-  "edu_topic_index": 69,
-  "sheru_topic_index": 71,
+  "edu_topic_index": 70,
+  "sheru_topic_index": 72,
   "recent_topics": {
     "ch1_t4g": [
+      "Trump warns Chip Bill risks WWIII",
       "China AI Payment Sector Attack",
       "AI Chatbot Medical Advice Risk",
       "NK Hackers Target Binance Staff",
@@ -133,10 +135,10 @@
       "Instinct DoorDash Agent Delivery",
       "Nvidia's Secret Beijing Deal Exposed",
       "Pangram CEO AI Detector Admission",
-      "OpenAI Anthropic Joint Security Warning",
-      "Anything AI Startup Shutdown"
+      "OpenAI Anthropic Joint Security Warning"
     ],
     "ch2_tools4genz": [
+      "Agent Loop Optimization Limit",
       "AI Tutorial Quality Check Workflow",
       "AI Spec vs Structured Process",
       "Health SDK Signal Mapping",
@@ -195,10 +197,10 @@
       "Browser AI Task Session Isolation",
       "AI Zero-Code Bug Hunting",
       "BULX AI Agent Legal Simulation",
-      "Ninja Game Learns From You",
-      "AI and Post-Quantum Cryptography"
+      "Ninja Game Learns From You"
     ],
     "ch3_edu": [
+      "Gauss Law Electric Flux",
       "Tyndall Effect Colloid Scattering",
       "Stefan-Boltzmann Radiation Law",
       "Bohr Angular Momentum Quantization Rule",
@@ -257,10 +259,10 @@
       "Einstein's Time Dilation Physics",
       "Heisenberg Uncertainty Principle Explained",
       "Einstein Photoelectric Effect Threshold Frequency",
-      "De Broglie Matter Wave Secret",
-      "Thermal Conductivity Metal vs Wood"
+      "De Broglie Matter Wave Secret"
     ],
     "ch4_sheru": [
+      "Tara Aur Neon Shadow Ka Raaz",
       "Chhote Sheru Aur Kaanch Ke Ped",
       "Meenu Billi Ka Naram Baadal Raaz",
       "Tinku Kachhua Aur Sunehra Bulbula",
@@ -319,10 +321,10 @@
       "Tara Aur Jaadui Sapno Ka Badal",
       "Chhote Sheru Aur Sunehri Chabi",
       "Meenu Billi Aur Anokha Aaina",
-      "Tinku Aur Magnetic Moon Ka Raaz",
-      "Golu Haathi Aur Gayab Naksha"
+      "Tinku Aur Magnetic Moon Ka Raaz"
     ],
     "ch5_dharma": [
+      "Day 70 Rigveda 1.7.10",
       "Day 69 Rigveda 1.7.9",
       "Day 68 Rigveda 1.7.8",
       "Day 67 Rigveda 1.7.7",
@@ -381,16 +383,15 @@
       "Day 14 Rigveda 1.2.5",
       "Day 13 Rigveda 1.2.4",
       "Day 12 Rigveda 1.2.3",
-      "Day 11 Rigveda 1.2.2",
-      "Day 10 Rigveda 1.2.1"
+      "Day 11 Rigveda 1.2.2"
     ]
   },
   "last_success_date_ist": {
-    "ch1_t4g": "2026-12-28",
-    "ch2_tools4genz": "2026-12-28",
-    "ch3_edu": "2026-12-28",
-    "ch4_sheru": "2026-12-28",
-    "ch5_dharma": "2026-12-28"
+    "ch1_t4g": "2026-12-29",
+    "ch2_tools4genz": "2026-12-29",
+    "ch3_edu": "2026-12-29",
+    "ch4_sheru": "2026-12-29",
+    "ch5_dharma": "2026-12-29"
   },
   "last_success_slot_ist": {
     "2026-12-18:morning_7am": {
@@ -576,6 +577,13 @@
       "ch3_edu": "H-jZ6LOuAuo",
       "ch4_sheru": "e6YOy_mvUq0",
       "ch5_dharma": "rG-u9xsbq_A"
+    },
+    "2026-12-29:morning_7am": {
+      "ch1_t4g": "SamRJOgHwn4",
+      "ch2_tools4genz": "uOUBZViSI0Y",
+      "ch3_edu": "b-zVsM-ff34",
+      "ch4_sheru": "oiTCsNOo72E",
+      "ch5_dharma": "X5hRxikrLt8"
     }
   },
   "used_visual_urls": [
@@ -808,6 +816,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
       "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
       "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
       "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
@@ -874,6 +883,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/gde/how-many-times-should-an-ai-agent-loop-run-two-rounds-and-stop-5bb4",
       "https://dev.to/embedded/my-ai-wrote-a-tutorial-i-trashed-it-and-started-over-4i48",
       "https://dev.to/maximsaplin/ai-dev-specs-dont-work-4n5d",
       "https://dev.to/ujja/connecting-womens-health-signals-with-presage-smartspectra-333e",
@@ -924,65 +934,65 @@
   },
   "recent_palettes": {
     "ch1_t4g": [
-      "d01_braun_swiss_orange",
       "d08_swiss_kinetic_limestone",
       "d02_vercel_blueprint_cobalt",
       "dark_doc",
       "d01_braun_swiss_orange",
       "d08_swiss_kinetic_limestone",
       "d02_vercel_blueprint_cobalt",
-      "d01_braun_swiss_orange"
+      "d01_braun_swiss_orange",
+      "d08_swiss_kinetic_limestone"
     ],
     "ch2_tools4genz": [
-      "d09_macos_ide_indigo",
       "d07_emerald_quant_telemetry",
       "dark_doc",
       "d09_macos_ide_indigo",
       "d05_neo_brutalist_zine",
       "dark_doc",
       "d09_macos_ide_indigo",
-      "d02_vercel_blueprint_cobalt"
-    ],
-    "ch3_edu": [
-      "d06_cad_cyanotype_light",
-      "d04_frosted_ice_glass",
-      "d03_warm_editorial_paper",
-      "d06_cad_cyanotype_light",
-      "d04_frosted_ice_glass",
-      "d03_warm_editorial_paper",
-      "d06_cad_cyanotype_light",
-      "dark_doc"
-    ],
-    "ch4_sheru": [
-      "d03_warm_editorial_paper",
-      "d05_neo_brutalist_zine",
-      "d04_frosted_ice_glass",
-      "kids_starlight",
-      "d05_neo_brutalist_zine",
-      "d04_frosted_ice_glass",
-      "kids_starlight",
+      "d02_vercel_blueprint_cobalt",
       "d05_neo_brutalist_zine"
     ],
+    "ch3_edu": [
+      "d04_frosted_ice_glass",
+      "d03_warm_editorial_paper",
+      "d06_cad_cyanotype_light",
+      "d04_frosted_ice_glass",
+      "d03_warm_editorial_paper",
+      "d06_cad_cyanotype_light",
+      "dark_doc",
+      "d03_warm_editorial_paper"
+    ],
+    "ch4_sheru": [
+      "d05_neo_brutalist_zine",
+      "d04_frosted_ice_glass",
+      "kids_starlight",
+      "d05_neo_brutalist_zine",
+      "d04_frosted_ice_glass",
+      "kids_starlight",
+      "d05_neo_brutalist_zine",
+      "d04_frosted_ice_glass"
+    ],
     "ch5_dharma": [
-      "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
-      "sacred_obsidian"
+      "sacred_obsidian",
+      "d03_warm_editorial_paper"
     ]
   },
   "recent_openers": {
     "ch1_t4g": [
-      "vision_scanner",
       "kinetic_hook",
       "kinetic_word_stack",
       "line_chart_anim",
       "kinetic_hook",
       "vision_scanner",
       "vision_scanner",
+      "kinetic_hook",
       "kinetic_hook"
     ],
     "ch2_tools4genz": [
@@ -992,38 +1002,38 @@
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
-      "kinetic_hook",
-      "odometer_caliper"
+      "odometer_caliper",
+      "kinetic_hook"
     ],
     "ch3_edu": [
-      "kinetic_hook",
       "orbital_atom",
       "broll_plate",
       "orbital_atom",
       "orbital_atom",
       "orbital_atom",
       "kinetic_hook",
-      "odometer_caliper"
+      "odometer_caliper",
+      "split_vs"
     ],
     "ch4_sheru": [
       "storybook_diorama",
-      "storybook_diorama",
       "kinetic_hook",
       "kinetic_hook",
       "storybook_diorama",
       "kinetic_hook",
       "storybook_diorama",
-      "storybook_diorama"
+      "storybook_diorama",
+      "vision_scanner"
     ],
     "ch5_dharma": [
-      "dharma_mantra",
       "sacred_mandala",
       "dharma_mantra",
       "dharma_mantra",
       "sacred_mandala",
       "dharma_mantra",
       "broll_plate",
-      "sacred_mandala"
+      "sacred_mandala",
+      "dharma_mantra"
     ]
   }
 }
