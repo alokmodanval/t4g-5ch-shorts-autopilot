@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 74,
+  "next_dharma_day": 75,
   "completed_days": [
     1,
     2,
@@ -73,12 +73,14 @@
     70,
     71,
     72,
-    73
+    73,
+    74
   ],
-  "edu_topic_index": 73,
-  "sheru_topic_index": 75,
+  "edu_topic_index": 74,
+  "sheru_topic_index": 76,
   "recent_topics": {
     "ch1_t4g": [
+      "AI Founder Survival Tips 2027",
       "Perplexity AI Capability Test",
       "AI Job Market 2027 Shift",
       "Google Gemini Cryptography Guardrails",
@@ -137,10 +139,10 @@
       "Canva Launches Cora AI Assistant",
       "Microsoft Warns AI Secret Language",
       "Nvidia GPU Smuggling Ring Busted",
-      "Tesla-SpaceX Merger Cancelled",
-      "Instinct DoorDash Agent Delivery"
+      "Tesla-SpaceX Merger Cancelled"
     ],
     "ch2_tools4genz": [
+      "AI Agent Memory Conflict Logic",
       "Dev Community Badge Bot Workflow",
       "AI Decision Audit Log Workflow",
       "AI Era Dev Hiring Strategy",
@@ -199,10 +201,10 @@
       "AI Agent No-Test Workflow",
       "Build Production E-Commerce AI Agent",
       "Hybrid AI Coding Workflow Hack",
-      "Open Source Test Quality Analyzer",
-      "Browser AI Task Session Isolation"
+      "Open Source Test Quality Analyzer"
     ],
     "ch3_edu": [
+      "Photoelectric effect and photon energy",
       "Einstein's Length Contraction Law",
       "Graham's Law of Effusion",
       "Radioactive Carbon Dating Explained",
@@ -261,10 +263,10 @@
       "Mass Defect & Binding Energy",
       "Trigonometric Compound Angle Formulas",
       "Doppler Effect Sound Frequency Shift",
-      "Lenz's Law Energy Conservation",
-      "Einstein's Time Dilation Physics"
+      "Lenz's Law Energy Conservation"
     ],
     "ch4_sheru": [
+      "Tinku Kachhua Aur Sone Ki Dhoop Ka Raaz",
       "Golu Haathi Aur Jhukti Patti",
       "Cheeku Tota Aur Khushbuon Ka Naksha",
       "Rocky Robot Aur Antariksh Lens Raaz",
@@ -323,10 +325,10 @@
       "Tinku Kachhua Aur Sunkhen Raaste Ka Raaz",
       "Golu Haathi Aur Antariksh Phool",
       "Cheeku Tota Aur Gayab Akshar",
-      "Rocky Robot and the Singing Stone",
-      "Tara Aur Jaadui Sapno Ka Badal"
+      "Rocky Robot and the Singing Stone"
     ],
     "ch5_dharma": [
+      "Day 74 Rigveda 1.8.4",
       "Day 73 Rigveda 1.8.3",
       "Day 72 Rigveda 1.8.2",
       "Day 71 Rigveda 1.8.1",
@@ -385,8 +387,7 @@
       "Day 18 Rigveda 1.2.9",
       "Day 17 Rigveda 1.2.8",
       "Day 16 Rigveda 1.2.7",
-      "Day 15 Rigveda 1.2.6",
-      "Day 14 Rigveda 1.2.5"
+      "Day 15 Rigveda 1.2.6"
     ]
   },
   "last_success_date_ist": {
@@ -587,6 +588,13 @@
       "ch3_edu": "DL542xt505Y",
       "ch4_sheru": "FnXY_5QeOTU",
       "ch5_dharma": "Zigpe8xO80A"
+    },
+    "2026-12-30:noon_12pm": {
+      "ch1_t4g": "ICMSO_Xn9ys",
+      "ch2_tools4genz": "B1LFsROnCuE",
+      "ch3_edu": "hBRDDQ4dRHA",
+      "ch4_sheru": "x8xu2-ZXle4",
+      "ch5_dharma": "3fiJhJ9yVtc"
     }
   },
   "used_visual_urls": [
@@ -819,6 +827,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
       "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
       "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
       "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
@@ -891,6 +900,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/amananandrai/pip-and-the-two-truths-what-an-ai-agent-should-do-when-its-memories-disagree-2c8g",
       "https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7",
       "https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7",
       "https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7",
@@ -945,106 +955,106 @@
   },
   "recent_palettes": {
     "ch1_t4g": [
-      "d01_braun_swiss_orange",
       "d08_swiss_kinetic_limestone",
       "d02_vercel_blueprint_cobalt",
       "d01_braun_swiss_orange",
       "d08_swiss_kinetic_limestone",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
-      "d08_swiss_kinetic_limestone"
+      "d08_swiss_kinetic_limestone",
+      "d01_braun_swiss_orange"
     ],
     "ch2_tools4genz": [
-      "d05_neo_brutalist_zine",
       "dark_doc",
       "d09_macos_ide_indigo",
       "d02_vercel_blueprint_cobalt",
       "d05_neo_brutalist_zine",
       "d09_macos_ide_indigo",
       "d02_vercel_blueprint_cobalt",
-      "d07_emerald_quant_telemetry"
+      "d07_emerald_quant_telemetry",
+      "d09_macos_ide_indigo"
     ],
     "ch3_edu": [
-      "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
       "d06_cad_cyanotype_light",
       "dark_doc",
       "d03_warm_editorial_paper",
       "d06_cad_cyanotype_light",
       "d04_frosted_ice_glass",
-      "dark_doc"
+      "dark_doc",
+      "d06_cad_cyanotype_light"
     ],
     "ch4_sheru": [
-      "d05_neo_brutalist_zine",
       "d04_frosted_ice_glass",
       "kids_starlight",
       "d05_neo_brutalist_zine",
       "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
       "d05_neo_brutalist_zine",
-      "d04_frosted_ice_glass"
+      "d04_frosted_ice_glass",
+      "d03_warm_editorial_paper"
     ],
     "ch5_dharma": [
-      "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
-      "d03_warm_editorial_paper"
+      "d03_warm_editorial_paper",
+      "d08_swiss_kinetic_limestone"
     ]
   },
   "recent_openers": {
     "ch1_t4g": [
-      "kinetic_hook",
       "vision_scanner",
       "vision_scanner",
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
       "packet_flow",
+      "kinetic_hook",
       "kinetic_hook"
     ],
     "ch2_tools4genz": [
       "kinetic_hook",
       "kinetic_hook",
-      "kinetic_hook",
       "odometer_caliper",
       "kinetic_hook",
       "kinetic_hook",
       "odometer_caliper",
+      "kinetic_hook",
       "kinetic_hook"
     ],
     "ch3_edu": [
-      "orbital_atom",
       "orbital_atom",
       "kinetic_hook",
       "odometer_caliper",
       "split_vs",
       "kinetic_hook",
       "kinetic_hook",
+      "kinetic_hook",
       "kinetic_hook"
     ],
     "ch4_sheru": [
-      "storybook_diorama",
       "kinetic_hook",
       "storybook_diorama",
       "storybook_diorama",
       "vision_scanner",
       "storybook_diorama",
       "kinetic_hook",
-      "vision_scanner"
+      "vision_scanner",
+      "storybook_diorama"
     ],
     "ch5_dharma": [
-      "sacred_mandala",
       "dharma_mantra",
       "broll_plate",
       "sacred_mandala",
       "dharma_mantra",
       "dharma_mantra",
       "dharma_mantra",
-      "dharma_mantra"
+      "dharma_mantra",
+      "animated_checklist"
     ]
   }
 }
