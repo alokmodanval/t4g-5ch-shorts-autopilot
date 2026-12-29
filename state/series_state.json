@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 75,
+  "next_dharma_day": 76,
   "completed_days": [
     1,
     2,
@@ -74,12 +74,14 @@
     71,
     72,
     73,
-    74
+    74,
+    75
   ],
   "edu_topic_index": 74,
-  "sheru_topic_index": 76,
+  "sheru_topic_index": 77,
   "recent_topics": {
     "ch1_t4g": [
+      "XPeng Humanoid Robots Profit Shift",
       "AI Founder Survival Tips 2027",
       "Perplexity AI Capability Test",
       "AI Job Market 2027 Shift",
@@ -138,10 +140,10 @@
       "Jensen Huang Salary $1 Now",
       "Canva Launches Cora AI Assistant",
       "Microsoft Warns AI Secret Language",
-      "Nvidia GPU Smuggling Ring Busted",
-      "Tesla-SpaceX Merger Cancelled"
+      "Nvidia GPU Smuggling Ring Busted"
     ],
     "ch2_tools4genz": [
+      "Prompt Evolution Cost Check",
       "AI Agent Memory Conflict Logic",
       "Dev Community Badge Bot Workflow",
       "AI Decision Audit Log Workflow",
@@ -200,8 +202,7 @@
       "RAG & Vector DB Architecture",
       "AI Agent No-Test Workflow",
       "Build Production E-Commerce AI Agent",
-      "Hybrid AI Coding Workflow Hack",
-      "Open Source Test Quality Analyzer"
+      "Hybrid AI Coding Workflow Hack"
     ],
     "ch3_edu": [
       "Photoelectric effect and photon energy",
@@ -266,6 +267,7 @@
       "Lenz's Law Energy Conservation"
     ],
     "ch4_sheru": [
+      "Meenu Billi Aur Chamakti Ghans Phool",
       "Tinku Kachhua Aur Sone Ki Dhoop Ka Raaz",
       "Golu Haathi Aur Jhukti Patti",
       "Cheeku Tota Aur Khushbuon Ka Naksha",
@@ -324,10 +326,10 @@
       "Meenu Billi Aur Rang Badalte Patte",
       "Tinku Kachhua Aur Sunkhen Raaste Ka Raaz",
       "Golu Haathi Aur Antariksh Phool",
-      "Cheeku Tota Aur Gayab Akshar",
-      "Rocky Robot and the Singing Stone"
+      "Cheeku Tota Aur Gayab Akshar"
     ],
     "ch5_dharma": [
+      "Day 75 Rigveda 1.8.5",
       "Day 74 Rigveda 1.8.4",
       "Day 73 Rigveda 1.8.3",
       "Day 72 Rigveda 1.8.2",
@@ -386,8 +388,7 @@
       "Day 19 Rigveda 1.3.1",
       "Day 18 Rigveda 1.2.9",
       "Day 17 Rigveda 1.2.8",
-      "Day 16 Rigveda 1.2.7",
-      "Day 15 Rigveda 1.2.6"
+      "Day 16 Rigveda 1.2.7"
     ]
   },
   "last_success_date_ist": {
@@ -398,27 +399,6 @@
     "ch5_dharma": "2026-12-30"
   },
   "last_success_slot_ist": {
-    "2026-12-19:morning_7am": {
-      "ch1_t4g": "LKg-7gtYOFo",
-      "ch2_tools4genz": "rnevOxpcOJw",
-      "ch3_edu": "swnZIINg9q4",
-      "ch4_sheru": "zb4JOeRHc8o",
-      "ch5_dharma": "bnxoXBAIUZ8"
-    },
-    "2026-12-19:noon_12pm": {
-      "ch1_t4g": "Wnl7cK26o-c",
-      "ch2_tools4genz": "lRUxmiQ91R4",
-      "ch3_edu": "z2Ea8Ike88A",
-      "ch4_sheru": "alvOOsEk7P4",
-      "ch5_dharma": "qSKujYiBUEI"
-    },
-    "2026-12-19:evening_7pm": {
-      "ch1_t4g": "mKXYbMC1OMU",
-      "ch2_tools4genz": "AU3zPm4YEHM",
-      "ch3_edu": "AM-jXHk17Po",
-      "ch4_sheru": "epzWn8wPLuQ",
-      "ch5_dharma": "mVZ-K9bH2GY"
-    },
     "2026-12-20:morning_7am": {
       "ch1_t4g": "fY14rUhAdJM",
       "ch2_tools4genz": "CQofSSq4G2U",
@@ -595,6 +575,12 @@
       "ch3_edu": "hBRDDQ4dRHA",
       "ch4_sheru": "x8xu2-ZXle4",
       "ch5_dharma": "3fiJhJ9yVtc"
+    },
+    "2026-12-30:evening_7pm": {
+      "ch1_t4g": "wZkS8jj7rMI",
+      "ch2_tools4genz": "Q_wJ-7bKU_w",
+      "ch4_sheru": "KtoYB-36iyk",
+      "ch5_dharma": "8ej3RKuuBNw"
     }
   },
   "used_visual_urls": [
@@ -827,6 +813,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
       "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
       "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
       "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
@@ -900,6 +887,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/gde/i-evolved-prompts-on-google-cloud-and-a-single-reflection-did-just-as-well-3mb5",
       "https://dev.to/amananandrai/pip-and-the-two-truths-what-an-ai-agent-should-do-when-its-memories-disagree-2c8g",
       "https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7",
       "https://dev.to/startupcafe/over-400-comments-fixed-my-ai-audit-record-2en7",
@@ -955,24 +943,24 @@
   },
   "recent_palettes": {
     "ch1_t4g": [
-      "d08_swiss_kinetic_limestone",
       "d02_vercel_blueprint_cobalt",
       "d01_braun_swiss_orange",
       "d08_swiss_kinetic_limestone",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
-      "d01_braun_swiss_orange"
+      "d01_braun_swiss_orange",
+      "d02_vercel_blueprint_cobalt"
     ],
     "ch2_tools4genz": [
-      "dark_doc",
       "d09_macos_ide_indigo",
       "d02_vercel_blueprint_cobalt",
       "d05_neo_brutalist_zine",
       "d09_macos_ide_indigo",
       "d02_vercel_blueprint_cobalt",
       "d07_emerald_quant_telemetry",
-      "d09_macos_ide_indigo"
+      "d09_macos_ide_indigo",
+      "dark_doc"
     ],
     "ch3_edu": [
       "d03_warm_editorial_paper",
@@ -985,46 +973,46 @@
       "d06_cad_cyanotype_light"
     ],
     "ch4_sheru": [
-      "d04_frosted_ice_glass",
       "kids_starlight",
       "d05_neo_brutalist_zine",
       "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
       "d05_neo_brutalist_zine",
       "d04_frosted_ice_glass",
-      "d03_warm_editorial_paper"
+      "d03_warm_editorial_paper",
+      "kids_starlight"
     ],
     "ch5_dharma": [
-      "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
-      "d08_swiss_kinetic_limestone"
+      "d08_swiss_kinetic_limestone",
+      "sacred_obsidian"
     ]
   },
   "recent_openers": {
     "ch1_t4g": [
-      "vision_scanner",
       "vision_scanner",
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
       "packet_flow",
       "kinetic_hook",
-      "kinetic_hook"
+      "kinetic_hook",
+      "vision_scanner"
     ],
     "ch2_tools4genz": [
       "kinetic_hook",
-      "kinetic_hook",
       "odometer_caliper",
       "kinetic_hook",
       "kinetic_hook",
       "odometer_caliper",
       "kinetic_hook",
-      "kinetic_hook"
+      "kinetic_hook",
+      "packet_flow"
     ],
     "ch3_edu": [
       "orbital_atom",
@@ -1037,24 +1025,24 @@
       "kinetic_hook"
     ],
     "ch4_sheru": [
-      "kinetic_hook",
       "storybook_diorama",
       "storybook_diorama",
       "vision_scanner",
       "storybook_diorama",
       "kinetic_hook",
       "vision_scanner",
+      "storybook_diorama",
       "storybook_diorama"
     ],
     "ch5_dharma": [
-      "dharma_mantra",
       "broll_plate",
       "sacred_mandala",
       "dharma_mantra",
       "dharma_mantra",
       "dharma_mantra",
       "dharma_mantra",
-      "animated_checklist"
+      "animated_checklist",
+      "dharma_mantra"
     ]
   }
 }
