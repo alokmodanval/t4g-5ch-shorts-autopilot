@@ -1,5 +1,131 @@
 [
   {
+    "timestamp_ist": "2026-12-31 02:14 IST",
+    "mode": "evening_7pm",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "Biqa4a9n6dk",
+        "shorts_url": "https://youtube.com/shorts/Biqa4a9n6dk",
+        "title": "Google Docs Gemini Pop-ups Kaise Band Karein? 🚫📝 #Shorts",
+        "topic": "Stop Google Docs AI Pop-ups",
+        "duration": 25.8,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch1_t4g_9x16/01_ch1_t4g_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch1_t4g_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch1_t4g_9x16/qa/scene_01_kinetic_hook.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch1_t4g_9x16/qa/scene_02_git_diff_refactor.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch1_t4g_9x16/qa/scene_03_donut_telemetry.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch1_t4g_9x16/qa/scene_04_kinetic_word_stack.png"
+        ],
+        "publishAt": "2026-12-31T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "9dSUJm5yZ3s",
+        "shorts_url": "https://youtube.com/shorts/9dSUJm5yZ3s",
+        "title": "1 Year ka Safar: Changelog Bot v1.0.0 Released! 🤖🚀 #Shorts",
+        "topic": "Changelog Bot v1.0.0 Launch",
+        "duration": 22.333,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch2_tools4genz_9x16/01_ch2_tools4genz_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch2_tools4genz_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch2_tools4genz_9x16/qa/scene_01_kinetic_hook.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch2_tools4genz_9x16/qa/scene_02_line_chart_anim.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch2_tools4genz_9x16/qa/scene_03_code_spotlight.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch2_tools4genz_9x16/qa/scene_04_animated_checklist.png"
+        ],
+        "publishAt": "2026-12-31T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "qguoI3EFx7w",
+        "shorts_url": "https://youtube.com/shorts/qguoI3EFx7w",
+        "title": "Battery se kitna Metal Jama hoga? Faraday's Electrolysis Law! #Shorts",
+        "topic": "Faraday's Law of Electrolysis",
+        "duration": 34.666,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch3_edu_9x16/01_ch3_edu_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch3_edu_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch3_edu_9x16/qa/scene_01_nested_funnel.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch3_edu_9x16/qa/scene_02_math_derivation.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch3_edu_9x16/qa/scene_03_animated_checklist.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch3_edu_9x16/qa/scene_04_broll_plate.png"
+        ],
+        "publishAt": "2026-12-31T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "NKAiaiq5Cpg",
+        "shorts_url": "https://youtube.com/shorts/NKAiaiq5Cpg",
+        "title": "Rocky Robot Aur Magnetic Ped Ka Raaz! 🤖🌳 Jungle Adventure #Shorts",
+        "topic": "Rocky Robot Aur Magnetic Ped Raaz",
+        "duration": 27.833,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch4_sheru_9x16/01_ch4_sheru_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch4_sheru_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch4_sheru_9x16/qa/scene_01_kinetic_hook.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch4_sheru_9x16/qa/scene_02_vision_scanner.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch4_sheru_9x16/qa/scene_03_nested_funnel.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch4_sheru_9x16/qa/scene_04_quote_spotlight.png"
+        ],
+        "publishAt": "2026-12-31T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "6-pmOrvV0-0",
+        "shorts_url": "https://youtube.com/shorts/6-pmOrvV0-0",
+        "title": "Divine Abundance: The Ripe Branch | Day 78 Rigveda 1.8.8 | T4G Dharma #Shorts",
+        "topic": "Day 78 Rigveda 1.8.8",
+        "duration": 31.2,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch5_dharma_9x16/01_ch5_dharma_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch5_dharma_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch5_dharma_9x16/qa/scene_01_sacred_mandala.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch5_dharma_9x16/qa/scene_02_kinetic_word_stack.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch5_dharma_9x16/qa/scene_03_quote_spotlight.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_015539_ch5_dharma_9x16/qa/scene_04_animated_checklist.png"
+        ],
+        "publishAt": "2026-12-31T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-30 20:29 IST",
     "mode": "noon_12pm",
     "items": [
@@ -2221,56 +2347,6 @@
         "ch_key": "ch3_edu",
         "channel": "T4G Education",
         "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch4_sheru",
-        "channel": "T4G Kids",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch5_dharma",
-        "channel": "T4G Dharma",
-        "status": "skipped_already_done_slot"
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-26 03:51 IST",
-    "mode": "morning_7am",
-    "items": [
-      {
-        "ch_key": "ch1_t4g",
-        "channel": "T4G",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch2_tools4genz",
-        "channel": "Tools4genz",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "_NHszV71-WU",
-        "shorts_url": "https://youtube.com/shorts/_NHszV71-WU",
-        "title": "Nucleus khud-b-khud tootkar decay kyun hota hai? Radioactive Decay Law! #Shorts",
-        "topic": "Radioactive Decay Law Explained",
-        "duration": 34.9,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_034718_ch3_edu_9x16/01_ch3_edu_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_034718_ch3_edu_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_034718_ch3_edu_9x16/qa/scene_01_orbital_atom.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_034718_ch3_edu_9x16/qa/scene_02_math_derivation.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_034718_ch3_edu_9x16/qa/scene_03_line_chart_anim.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_034718_ch3_edu_9x16/qa/scene_04_animated_checklist.png"
-        ],
-        "publishAt": "2026-12-26T01:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
       },
       {
         "ch_key": "ch4_sheru",
