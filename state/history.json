@@ -1,5 +1,97 @@
 [
   {
+    "timestamp_ist": "2027-01-01 02:25 IST",
+    "mode": "evening_7pm",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "jXQrssGb0t4",
+        "shorts_url": "https://youtube.com/shorts/jXQrssGb0t4",
+        "title": "AI Ne Banaya Ajeeb O Gareeb Naya Math! 🧮🤖 #Shorts",
+        "topic": "AI Invents Strange New Math",
+        "duration": 25.967,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch1_t4g_9x16/01_ch1_t4g_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch1_t4g_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch1_t4g_9x16/qa/scene_01_vision_scanner.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch1_t4g_9x16/qa/scene_02_benchmark_race.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch1_t4g_9x16/qa/scene_03_donut_telemetry.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch1_t4g_9x16/qa/scene_04_kinetic_word_stack.png"
+        ],
+        "publishAt": "2027-01-01T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "B2wEI7hhI-w",
+        "shorts_url": "https://youtube.com/shorts/B2wEI7hhI-w",
+        "title": "Claude Opus 5.6: 3D Monuments with Weather Effects! 🏛️⛈️ #Shorts",
+        "topic": "Claude 5.6 Three.js Weather",
+        "duration": 21.8,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch2_tools4genz_9x16/01_ch2_tools4genz_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch2_tools4genz_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch2_tools4genz_9x16/qa/scene_01_kinetic_hook.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch2_tools4genz_9x16/qa/scene_02_code_spotlight.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch2_tools4genz_9x16/qa/scene_03_packet_flow.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch2_tools4genz_9x16/qa/scene_04_animated_checklist.png"
+        ],
+        "publishAt": "2027-01-01T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "short_9x16",
+        "status": "failed",
+        "error": "All text planning models failed: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "format": "short_9x16",
+        "status": "failed",
+        "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/studio_engine/pipeline.py', '--channel', 'ch4_sheru', '--format', '9x16', '--topic', 'Tinku Aur Bolte Sookhe Ped Ka Raaz', '--context', 'Tinku shows Rocky why a dry, old tree is actually a bustling nursery of life! Discover the secret of forest recycling. LIKE & SUBSCRIBE T4G Kids', '--seed-json', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch4_sheru_9x16/seed_beats.json', '--recent-palettes-json', '[\"d04_frosted_ice_glass\", \"d03_warm_editorial_paper\", \"kids_starlight\", \"d05_neo_brutalist_zine\", \"d03_warm_editorial_paper\", \"kids_starlight\", \"d05_neo_brutalist_zine\", \"d04_frosted_ice_glass\"]', '--recent-openers-json', '[\"vision_scanner\", \"storybook_diorama\", \"storybook_diorama\", \"vision_scanner\", \"vision_scanner\", \"kinetic_hook\", \"kinetic_hook\", \"quote_spotlight\"]', '--out-dir', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch4_sheru_9x16', '--dry-run']' returned non-zero exit status 1."
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "nYgZaBG428M",
+        "shorts_url": "https://youtube.com/shorts/nYgZaBG428M",
+        "title": "Indra's Mighty Presence! ⚡ Rigveda 1.9.1 | Day 81 T4G Dharma #Shorts",
+        "topic": "Day 81 Rigveda 1.9.1",
+        "duration": 38.0,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch5_dharma_9x16/01_ch5_dharma_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch5_dharma_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch5_dharma_9x16/qa/scene_01_dharma_mantra.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch5_dharma_9x16/qa/scene_02_kinetic_word_stack.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch5_dharma_9x16/qa/scene_03_quote_spotlight.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2027-01-01_021110_ch5_dharma_9x16/qa/scene_04_animated_checklist.png"
+        ],
+        "publishAt": "2027-01-01T13:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-31 20:38 IST",
     "mode": "noon_12pm",
     "items": [
@@ -2236,39 +2328,6 @@
         "publishAt": "2026-12-27T01:30:00Z",
         "uploadStatus": "processed",
         "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch4_sheru",
-        "channel": "T4G Kids",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch5_dharma",
-        "channel": "T4G Dharma",
-        "status": "skipped_already_done_slot"
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-27 03:50 IST",
-    "mode": "morning_7am",
-    "items": [
-      {
-        "ch_key": "ch1_t4g",
-        "channel": "T4G",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch2_tools4genz",
-        "channel": "Tools4genz",
-        "status": "skipped_already_done_slot"
-      },
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "format": "short_9x16",
-        "status": "failed",
-        "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/studio_engine/pipeline.py', '--channel', 'ch3_edu', '--format', '9x16', '--topic', 'Stefan Boltzmann Law Physics', '--context', 'Understand why radiation power depends on T to the power 4. Formula: P = sigma * A * T^4. Sigma = 5.67e-8 W/m2K4. Subscribe T4G Education.', '--seed-json', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-27_034725_ch3_edu_9x16/seed_beats.json', '--recent-palettes-json', '[\"d04_frosted_ice_glass\", \"d06_cad_cyanotype_light\", \"dark_doc\", \"d03_warm_editorial_paper\", \"d06_cad_cyanotype_light\", \"d04_frosted_ice_glass\", \"d03_warm_editorial_paper\", \"d06_cad_cyanotype_light\"]', '--recent-openers-json', '[\"split_vs\", \"kinetic_hook\", \"kinetic_hook\", \"kinetic_hook\", \"kinetic_hook\", \"orbital_atom\", \"broll_plate\", \"orbital_atom\"]', '--out-dir', '/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-27_034725_ch3_edu_9x16', '--dry-run']' returned non-zero exit status 1."
       },
       {
         "ch_key": "ch4_sheru",
