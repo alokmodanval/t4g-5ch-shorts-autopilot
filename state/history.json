@@ -1,5 +1,131 @@
 [
   {
+    "timestamp_ist": "2026-12-31 20:38 IST",
+    "mode": "noon_12pm",
+    "items": [
+      {
+        "ch_key": "ch1_t4g",
+        "channel": "T4G",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "HYoUfztkZ64",
+        "shorts_url": "https://youtube.com/shorts/HYoUfztkZ64",
+        "title": "2027 Mein AI Hoga Sasta? 🤖📉 Build Karna Hoga Mehenga! #Shorts",
+        "topic": "2027 AI Cost Prediction",
+        "duration": 22.766,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch1_t4g_9x16/01_ch1_t4g_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch1_t4g_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch1_t4g_9x16/qa/scene_01_split_vs.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch1_t4g_9x16/qa/scene_02_donut_telemetry.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch1_t4g_9x16/qa/scene_03_benchmark_race.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch1_t4g_9x16/qa/scene_04_kinetic_word_stack.png"
+        ],
+        "publishAt": "2027-01-01T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch2_tools4genz",
+        "channel": "Tools4genz",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "Gh7nyeGNSE4",
+        "shorts_url": "https://youtube.com/shorts/Gh7nyeGNSE4",
+        "title": "Claude 5.6 on Amazon Bedrock: Data Residency Workflow! 🚀 #Shorts",
+        "topic": "Claude 5.6 on AWS Bedrock",
+        "duration": 25.066,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch2_tools4genz_9x16/01_ch2_tools4genz_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch2_tools4genz_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch2_tools4genz_9x16/qa/scene_01_kinetic_hook.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch2_tools4genz_9x16/qa/scene_02_animated_checklist.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch2_tools4genz_9x16/qa/scene_03_code_spotlight.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch2_tools4genz_9x16/qa/scene_04_odometer_caliper.png"
+        ],
+        "publishAt": "2027-01-01T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch3_edu",
+        "channel": "T4G Education",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "v9EQ8MsBHjQ",
+        "shorts_url": "https://youtube.com/shorts/v9EQ8MsBHjQ",
+        "title": "Garam Cheez ka Rang Kyun Badalta Hai? Wien's Law! #Shorts",
+        "topic": "Wien's Displacement Law Explained",
+        "duration": 28.4,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch3_edu_9x16/01_ch3_edu_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch3_edu_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch3_edu_9x16/qa/scene_01_kinetic_hook.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch3_edu_9x16/qa/scene_02_math_derivation.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch3_edu_9x16/qa/scene_03_split_vs.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch3_edu_9x16/qa/scene_04_line_chart_anim.png"
+        ],
+        "publishAt": "2027-01-01T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch4_sheru",
+        "channel": "T4G Kids",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "Ioo_aoAnoIM",
+        "shorts_url": "https://youtube.com/shorts/Ioo_aoAnoIM",
+        "title": "Golu Haathi Aur Sapno Ke Ghunghru Ka Raaz! 🐘✨ Bedtime Magic #Shorts",
+        "topic": "Golu Haathi Aur Sapno Ke Ghunghru Ka Raaz",
+        "duration": 34.6,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch4_sheru_9x16/01_ch4_sheru_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch4_sheru_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": true,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch4_sheru_9x16/qa/scene_01_quote_spotlight.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch4_sheru_9x16/qa/scene_02_kinetic_word_stack.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch4_sheru_9x16/qa/scene_03_kinetic_hook.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch4_sheru_9x16/qa/scene_04_vision_scanner.png"
+        ],
+        "publishAt": "2027-01-01T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      },
+      {
+        "ch_key": "ch5_dharma",
+        "channel": "T4G Dharma",
+        "format": "short_9x16",
+        "status": "uploaded",
+        "privacy": "private",
+        "video_id": "MUgEnKbgks8",
+        "shorts_url": "https://youtube.com/shorts/MUgEnKbgks8",
+        "title": "Day 80: Why Praises Flow to Indra in Rigveda 1.8.10 | T4G Dharma #Shorts",
+        "topic": "Day 80 Rigveda 1.8.10",
+        "duration": 37.6,
+        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch5_dharma_9x16/01_ch5_dharma_9x16_Final.mp4",
+        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch5_dharma_9x16/thumbnail_1280x720.jpg",
+        "thumbnail_uploaded": false,
+        "qc_frames": [
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch5_dharma_9x16/qa/scene_01_dharma_mantra.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch5_dharma_9x16/qa/scene_02_kinetic_word_stack.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch5_dharma_9x16/qa/scene_03_quote_spotlight.png",
+          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-31_202148_ch5_dharma_9x16/qa/scene_04_animated_checklist.png"
+        ],
+        "publishAt": "2027-01-01T06:30:00Z",
+        "uploadStatus": "processed",
+        "processingStatus": "succeeded"
+      }
+    ]
+  },
+  {
     "timestamp_ist": "2026-12-31 16:46 IST",
     "mode": "evening_7pm",
     "items": [
@@ -2153,132 +2279,6 @@
         "ch_key": "ch5_dharma",
         "channel": "T4G Dharma",
         "status": "skipped_already_done_slot"
-      }
-    ]
-  },
-  {
-    "timestamp_ist": "2026-12-27 00:05 IST",
-    "mode": "evening_7pm",
-    "items": [
-      {
-        "ch_key": "ch1_t4g",
-        "channel": "T4G",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "cYaLqXt8uRM",
-        "shorts_url": "https://youtube.com/shorts/cYaLqXt8uRM",
-        "title": "Nexi Payment Breach! 42,000 Card Transactions Leak 💳🛡️ #Shorts",
-        "topic": "Nexi Payment Data Breach",
-        "duration": 25.633,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch1_t4g_9x16/01_ch1_t4g_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch1_t4g_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": false,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch1_t4g_9x16/qa/scene_01_kinetic_hook.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch1_t4g_9x16/qa/scene_02_vision_scanner.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch1_t4g_9x16/qa/scene_03_line_chart_anim.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch1_t4g_9x16/qa/scene_04_donut_telemetry.png"
-        ],
-        "publishAt": "2026-12-27T13:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch2_tools4genz",
-        "channel": "Tools4genz",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "bq5Q5ELv1j0",
-        "shorts_url": "https://youtube.com/shorts/bq5Q5ELv1j0",
-        "title": "Playing Cards se Code Logic Interview? 🃏 #Shorts",
-        "topic": "Playing Card Logic Experiment",
-        "duration": 29.0,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch2_tools4genz_9x16/01_ch2_tools4genz_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch2_tools4genz_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch2_tools4genz_9x16/qa/scene_01_kinetic_hook.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch2_tools4genz_9x16/qa/scene_02_packet_flow.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch2_tools4genz_9x16/qa/scene_03_animated_checklist.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch2_tools4genz_9x16/qa/scene_04_line_chart_anim.png"
-        ],
-        "publishAt": "2026-12-27T13:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch3_edu",
-        "channel": "T4G Education",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "yZG7R-s-82Q",
-        "shorts_url": "https://youtube.com/shorts/yZG7R-s-82Q",
-        "title": "Hydrogen ke Spectrum me Lines kaise aati hain? Rydberg Formula! #Shorts",
-        "topic": "Rydberg Formula Hydrogen Spectrum Explained",
-        "duration": 28.833,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch3_edu_9x16/01_ch3_edu_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch3_edu_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch3_edu_9x16/qa/scene_01_orbital_atom.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch3_edu_9x16/qa/scene_02_math_derivation.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch3_edu_9x16/qa/scene_03_odometer_caliper.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch3_edu_9x16/qa/scene_04_animated_checklist.png"
-        ],
-        "publishAt": "2026-12-27T13:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch4_sheru",
-        "channel": "T4G Kids",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "Vgzve6KKXCA",
-        "shorts_url": "https://youtube.com/shorts/Vgzve6KKXCA",
-        "title": "Golu Haathi Aur Aawaz Wali Mitti Ka Raaz! 🐘✨ Jungle Mystery #Shorts",
-        "topic": "Golu Haathi Aur Aawaz Wali Mitti",
-        "duration": 24.467,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch4_sheru_9x16/01_ch4_sheru_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch4_sheru_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": true,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch4_sheru_9x16/qa/scene_01_storybook_diorama.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch4_sheru_9x16/qa/scene_02_vision_scanner.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch4_sheru_9x16/qa/scene_03_nested_funnel.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch4_sheru_9x16/qa/scene_04_quote_spotlight.png"
-        ],
-        "publishAt": "2026-12-27T13:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
-      },
-      {
-        "ch_key": "ch5_dharma",
-        "channel": "T4G Dharma",
-        "format": "short_9x16",
-        "status": "uploaded",
-        "privacy": "private",
-        "video_id": "3Ku8a5Ss9-w",
-        "shorts_url": "https://youtube.com/shorts/3Ku8a5Ss9-w",
-        "title": "Day 66: Indra, The Unstoppable Cloud-Breaker | Rigveda 1.7.6 #Shorts",
-        "topic": "Day 66 Rigveda 1.7.6",
-        "duration": 37.9,
-        "mp4": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch5_dharma_9x16/01_ch5_dharma_9x16_Final.mp4",
-        "thumbnail": "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch5_dharma_9x16/thumbnail_1280x720.jpg",
-        "thumbnail_uploaded": false,
-        "qc_frames": [
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch5_dharma_9x16/qa/scene_01_sacred_mandala.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch5_dharma_9x16/qa/scene_02_animated_checklist.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch5_dharma_9x16/qa/scene_03_quote_spotlight.png",
-          "/home/runner/work/t4g-5ch-shorts-autopilot/t4g-5ch-shorts-autopilot/output/studio_runs/2026-12-26_234826_ch5_dharma_9x16/qa/scene_04_kinetic_word_stack.png"
-        ],
-        "publishAt": "2026-12-27T13:30:00Z",
-        "uploadStatus": "processed",
-        "processingStatus": "succeeded"
       }
     ]
   }
