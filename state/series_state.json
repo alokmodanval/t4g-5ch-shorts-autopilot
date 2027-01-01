@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 82,
+  "next_dharma_day": 83,
   "completed_days": [
     1,
     2,
@@ -81,12 +81,14 @@
     78,
     79,
     80,
-    81
+    81,
+    82
   ],
-  "edu_topic_index": 80,
-  "sheru_topic_index": 82,
+  "edu_topic_index": 81,
+  "sheru_topic_index": 83,
   "recent_topics": {
     "ch1_t4g": [
+      "AI Projects Failure List",
       "AI Invents Strange New Math",
       "2027 AI Cost Prediction",
       "Nvidia's 100+ Startup Investment Spree",
@@ -145,10 +147,10 @@
       "Hyprlabs Shape-Shifting Delivery Robots",
       "SpaceX 64-Foot Noise Wall",
       "Instinct AI launches own app",
-      "Nvidia Stock Gives Back Gains",
-      "Nvidia Chip Diversion Control Plan"
+      "Nvidia Stock Gives Back Gains"
     ],
     "ch2_tools4genz": [
+      "Agent Team vs Chat Cost",
       "Claude 5.6 Three.js Weather",
       "Claude 5.6 on AWS Bedrock",
       "Software Factory Logic Explained",
@@ -207,10 +209,10 @@
       "AI Unit Test Confidence Audit",
       "MCP AI Integration",
       "Presage SmartSpectra SDK Challenge Winners",
-      "Podcast Led Build Workflow",
-      "AI Agent ReAct Loop"
+      "Podcast Led Build Workflow"
     ],
     "ch3_edu": [
+      "Hund's Rule Atomic Stability",
       "Wien's Displacement Law Explained",
       "Polarization and Brewster's Law",
       "Faraday's Law of Electrolysis",
@@ -269,10 +271,10 @@
       "Faraday's Law of Electromagnetic Induction",
       "Tyndall Effect Colloid Scattering Physics",
       "Gravitation & Escape Velocity",
-      "Coulomb's Law Electrostatics Guide",
-      "Radioactive Decay Half Life Physics"
+      "Coulomb's Law Electrostatics Guide"
     ],
     "ch4_sheru": [
+      "Tinku Aur Pyaasi Ret Ka Raaz",
       "Golu Haathi Aur Sapno Ke Ghunghru Ka Raaz",
       "Cheeku Tota Aur Maya Talab Raaz",
       "Rocky Robot Aur Magnetic Ped Raaz",
@@ -331,10 +333,10 @@
       "Tinku Kachhua Aur Sunehra Sandook",
       "Golu Haathi Aur Whisper Tree Ka Raaz",
       "Cheeku Tota Aur Udte Phalon Ka Raaz",
-      "Rocky Robot Aur Chamchamate Rang Manch Ka Raaz",
-      "Tara Aur Gaati Kyari Ka Raaz"
+      "Rocky Robot Aur Chamchamate Rang Manch Ka Raaz"
     ],
     "ch5_dharma": [
+      "Day 82 Rigveda 1.9.2",
       "Day 81 Rigveda 1.9.1",
       "Day 80 Rigveda 1.8.10",
       "Day 79 Rigveda 1.8.9",
@@ -393,16 +395,15 @@
       "Day 26 Rigveda 1.3.8",
       "Day 25 Rigveda 1.3.7",
       "Day 24 Rigveda 1.3.6",
-      "Day 23 Rigveda 1.3.5",
-      "Day 22 Rigveda 1.3.4"
+      "Day 23 Rigveda 1.3.5"
     ]
   },
   "last_success_date_ist": {
-    "ch1_t4g": "2027-01-01",
-    "ch2_tools4genz": "2027-01-01",
-    "ch3_edu": "2027-01-01",
-    "ch4_sheru": "2027-01-01",
-    "ch5_dharma": "2027-01-01"
+    "ch1_t4g": "2027-01-02",
+    "ch2_tools4genz": "2027-01-02",
+    "ch3_edu": "2027-01-02",
+    "ch4_sheru": "2027-01-02",
+    "ch5_dharma": "2027-01-02"
   },
   "last_success_slot_ist": {
     "2026-12-22:morning_7am": {
@@ -586,6 +587,13 @@
       "ch1_t4g": "jXQrssGb0t4",
       "ch2_tools4genz": "B2wEI7hhI-w",
       "ch5_dharma": "nYgZaBG428M"
+    },
+    "2027-01-02:morning_7am": {
+      "ch1_t4g": "LllAgl9quIM",
+      "ch2_tools4genz": "fzp6tZymAHo",
+      "ch3_edu": "HLsiGAB1fYM",
+      "ch4_sheru": "oOqoQBnCTyQ",
+      "ch5_dharma": "SOHm_bD-IkU"
     }
   },
   "used_visual_urls": [
@@ -818,6 +826,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
       "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
       "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
       "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
@@ -876,8 +885,7 @@
       "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
       "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
       "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
-      "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/",
-      "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/"
+      "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/"
     ],
     "ch5_dharma": [
       "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%AF",
@@ -897,6 +905,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/shubham399/my-agent-team-costs-33x-one-chat-here-is-what-it-bought-41n4",
       "https://dev.to/amananandrai/i-rebuilt-indias-monuments-in-threejs-with-claude-opus-56-and-now-they-have-weather-enp",
       "https://dev.to/ndcodes/the-newest-claude-is-on-aws-if-your-data-stays-in-the-uk-you-want-the-older-one-4cgc",
       "https://dev.to/amananandrai/software-factories-explained-from-hitachi-in-1969-to-grok-bot-and-dots-22c8",
@@ -959,70 +968,70 @@
   },
   "recent_palettes": {
     "ch1_t4g": [
-      "d01_braun_swiss_orange",
       "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
       "d01_braun_swiss_orange",
-      "d02_vercel_blueprint_cobalt"
+      "d02_vercel_blueprint_cobalt",
+      "d08_swiss_kinetic_limestone"
     ],
     "ch2_tools4genz": [
-      "d09_macos_ide_indigo",
       "dark_doc",
       "d07_emerald_quant_telemetry",
       "d09_macos_ide_indigo",
       "d05_neo_brutalist_zine",
       "dark_doc",
       "d07_emerald_quant_telemetry",
-      "d02_vercel_blueprint_cobalt"
+      "d02_vercel_blueprint_cobalt",
+      "d05_neo_brutalist_zine"
     ],
     "ch3_edu": [
-      "dark_doc",
       "d06_cad_cyanotype_light",
       "d03_warm_editorial_paper",
       "dark_doc",
       "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
       "dark_doc",
-      "d06_cad_cyanotype_light"
-    ],
-    "ch4_sheru": [
-      "d04_frosted_ice_glass",
-      "d03_warm_editorial_paper",
-      "kids_starlight",
-      "d05_neo_brutalist_zine",
-      "d03_warm_editorial_paper",
-      "kids_starlight",
-      "d05_neo_brutalist_zine",
+      "d06_cad_cyanotype_light",
       "d04_frosted_ice_glass"
     ],
+    "ch4_sheru": [
+      "d03_warm_editorial_paper",
+      "kids_starlight",
+      "d05_neo_brutalist_zine",
+      "d03_warm_editorial_paper",
+      "kids_starlight",
+      "d05_neo_brutalist_zine",
+      "d04_frosted_ice_glass",
+      "d03_warm_editorial_paper"
+    ],
     "ch5_dharma": [
-      "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
-      "sacred_obsidian"
+      "sacred_obsidian",
+      "d03_warm_editorial_paper"
     ]
   },
   "recent_openers": {
     "ch1_t4g": [
-      "kinetic_hook",
       "vision_scanner",
       "kinetic_hook",
       "kinetic_word_stack",
       "kinetic_hook",
       "kinetic_hook",
       "split_vs",
-      "vision_scanner"
+      "vision_scanner",
+      "kinetic_hook"
     ],
     "ch2_tools4genz": [
-      "kinetic_hook",
       "packet_flow",
+      "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
@@ -1032,30 +1041,30 @@
     ],
     "ch3_edu": [
       "kinetic_hook",
-      "kinetic_hook",
       "orbital_atom",
       "split_vs",
       "kinetic_hook",
       "nested_funnel",
       "kinetic_hook",
-      "kinetic_hook"
+      "kinetic_hook",
+      "orbital_atom"
     ],
     "ch4_sheru": [
-      "vision_scanner",
       "storybook_diorama",
       "storybook_diorama",
       "vision_scanner",
       "vision_scanner",
       "kinetic_hook",
       "kinetic_hook",
-      "quote_spotlight"
+      "quote_spotlight",
+      "storybook_diorama"
     ],
     "ch5_dharma": [
-      "animated_checklist",
       "dharma_mantra",
       "dharma_mantra",
       "dharma_mantra",
       "sacred_mandala",
+      "dharma_mantra",
       "dharma_mantra",
       "dharma_mantra",
       "dharma_mantra"
