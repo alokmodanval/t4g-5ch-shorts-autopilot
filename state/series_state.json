@@ -84,8 +84,8 @@
     81,
     82
   ],
-  "edu_topic_index": 81,
-  "sheru_topic_index": 83,
+  "edu_topic_index": 82,
+  "sheru_topic_index": 84,
   "recent_topics": {
     "ch1_t4g": [
       "AI Projects Failure List",
@@ -212,6 +212,7 @@
       "Podcast Led Build Workflow"
     ],
     "ch3_edu": [
+      "Rutherford Alpha Scattering Experiment",
       "Hund's Rule Atomic Stability",
       "Wien's Displacement Law Explained",
       "Polarization and Brewster's Law",
@@ -270,10 +271,10 @@
       "Carnot Engine Efficiency",
       "Faraday's Law of Electromagnetic Induction",
       "Tyndall Effect Colloid Scattering Physics",
-      "Gravitation & Escape Velocity",
-      "Coulomb's Law Electrostatics Guide"
+      "Gravitation & Escape Velocity"
     ],
     "ch4_sheru": [
+      "Meenu Billi Aur Gayab Akshar Raaz",
       "Tinku Aur Pyaasi Ret Ka Raaz",
       "Golu Haathi Aur Sapno Ke Ghunghru Ka Raaz",
       "Cheeku Tota Aur Maya Talab Raaz",
@@ -332,8 +333,7 @@
       "Meenu Billi Aur Khamosh Sangeet",
       "Tinku Kachhua Aur Sunehra Sandook",
       "Golu Haathi Aur Whisper Tree Ka Raaz",
-      "Cheeku Tota Aur Udte Phalon Ka Raaz",
-      "Rocky Robot Aur Chamchamate Rang Manch Ka Raaz"
+      "Cheeku Tota Aur Udte Phalon Ka Raaz"
     ],
     "ch5_dharma": [
       "Day 82 Rigveda 1.9.2",
@@ -401,8 +401,8 @@
   "last_success_date_ist": {
     "ch1_t4g": "2027-01-02",
     "ch2_tools4genz": "2027-01-02",
-    "ch3_edu": "2027-01-02",
-    "ch4_sheru": "2027-01-02",
+    "ch3_edu": "2027-01-01",
+    "ch4_sheru": "2027-01-01",
     "ch5_dharma": "2027-01-02"
   },
   "last_success_slot_ist": {
@@ -586,7 +586,9 @@
     "2027-01-01:evening_7pm": {
       "ch1_t4g": "jXQrssGb0t4",
       "ch2_tools4genz": "B2wEI7hhI-w",
-      "ch5_dharma": "nYgZaBG428M"
+      "ch5_dharma": "nYgZaBG428M",
+      "ch3_edu": "UG4Xe9_SOJs",
+      "ch4_sheru": "AX1_oRHxToU"
     },
     "2027-01-02:morning_7am": {
       "ch1_t4g": "LllAgl9quIM",
@@ -988,24 +990,24 @@
       "d05_neo_brutalist_zine"
     ],
     "ch3_edu": [
-      "d06_cad_cyanotype_light",
       "d03_warm_editorial_paper",
       "dark_doc",
       "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
       "dark_doc",
       "d06_cad_cyanotype_light",
-      "d04_frosted_ice_glass"
+      "d04_frosted_ice_glass",
+      "dark_doc"
     ],
     "ch4_sheru": [
-      "d03_warm_editorial_paper",
       "kids_starlight",
       "d05_neo_brutalist_zine",
       "d03_warm_editorial_paper",
       "kids_starlight",
       "d05_neo_brutalist_zine",
       "d04_frosted_ice_glass",
-      "d03_warm_editorial_paper"
+      "d03_warm_editorial_paper",
+      "kids_starlight"
     ],
     "ch5_dharma": [
       "sacred_obsidian",
@@ -1040,24 +1042,24 @@
       "kinetic_hook"
     ],
     "ch3_edu": [
-      "kinetic_hook",
       "orbital_atom",
       "split_vs",
       "kinetic_hook",
       "nested_funnel",
       "kinetic_hook",
       "kinetic_hook",
+      "orbital_atom",
       "orbital_atom"
     ],
     "ch4_sheru": [
-      "storybook_diorama",
       "storybook_diorama",
       "vision_scanner",
       "vision_scanner",
       "kinetic_hook",
       "kinetic_hook",
       "quote_spotlight",
-      "storybook_diorama"
+      "storybook_diorama",
+      "kinetic_hook"
     ],
     "ch5_dharma": [
       "dharma_mantra",
