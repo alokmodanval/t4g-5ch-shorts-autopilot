@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 84,
+  "next_dharma_day": 85,
   "completed_days": [
     1,
     2,
@@ -83,12 +83,14 @@
     80,
     81,
     82,
-    83
+    83,
+    84
   ],
   "edu_topic_index": 83,
-  "sheru_topic_index": 85,
+  "sheru_topic_index": 86,
   "recent_topics": {
     "ch1_t4g": [
+      "Social Media Feed Control Guide",
       "2027 AI Autonomous Pentesting Shift",
       "AI Projects Failure List",
       "AI Invents Strange New Math",
@@ -147,10 +149,10 @@
       "Google Pauses Mercor Data Partnership",
       "SpaceX Engineers Cool Data Centers",
       "Hyprlabs Shape-Shifting Delivery Robots",
-      "SpaceX 64-Foot Noise Wall",
-      "Instinct AI launches own app"
+      "SpaceX 64-Foot Noise Wall"
     ],
     "ch2_tools4genz": [
+      "Vibe coding in toolbox",
       "Sync AI Code and Maps",
       "Agent Team vs Chat Cost",
       "Claude 5.6 Three.js Weather",
@@ -209,8 +211,7 @@
       "AI Coding Agents Internal Architecture",
       "Hackathon Winners Study Workflow",
       "AI Unit Test Confidence Audit",
-      "MCP AI Integration",
-      "Presage SmartSpectra SDK Challenge Winners"
+      "MCP AI Integration"
     ],
     "ch3_edu": [
       "Pauli Exclusion Principle Explained",
@@ -275,6 +276,7 @@
       "Tyndall Effect Colloid Scattering Physics"
     ],
     "ch4_sheru": [
+      "Tara Aur Prism Paani Ka Raaz",
       "Chhote Sheru Aur Chamkti Parchayi Raaz",
       "Meenu Billi Aur Gayab Akshar Raaz",
       "Tinku Aur Pyaasi Ret Ka Raaz",
@@ -333,10 +335,10 @@
       "Tara Aur Bikhre Sitaron Ka Raaz",
       "Chhote Sheru Aur Baadlo Ka Raaz",
       "Meenu Billi Aur Khamosh Sangeet",
-      "Tinku Kachhua Aur Sunehra Sandook",
-      "Golu Haathi Aur Whisper Tree Ka Raaz"
+      "Tinku Kachhua Aur Sunehra Sandook"
     ],
     "ch5_dharma": [
+      "Day 84 Rigveda 1.9.4",
       "Day 83 Rigveda 1.9.3",
       "Day 82 Rigveda 1.9.2",
       "Day 81 Rigveda 1.9.1",
@@ -395,8 +397,7 @@
       "Day 28 Rigveda 1.3.10",
       "Day 27 Rigveda 1.3.9",
       "Day 26 Rigveda 1.3.8",
-      "Day 25 Rigveda 1.3.7",
-      "Day 24 Rigveda 1.3.6"
+      "Day 25 Rigveda 1.3.7"
     ]
   },
   "last_success_date_ist": {
@@ -407,22 +408,6 @@
     "ch5_dharma": "2027-01-02"
   },
   "last_success_slot_ist": {
-    "2026-12-22:morning_7am": {
-      "ch1_t4g": "73FJ8gBprws",
-      "ch2_tools4genz": "bZPc0CYMBd0",
-      "ch4_sheru": "CT-5L-Su78M",
-      "ch5_dharma": "96GfuptMLdE"
-    },
-    "2026-12-22:noon_12pm": {
-      "ch4_sheru": "4AbfR0dp-FA"
-    },
-    "2026-12-22:evening_7pm": {
-      "ch1_t4g": "QaMYACm3zyM",
-      "ch2_tools4genz": "LRRFRvFlMiY",
-      "ch3_edu": "5rC2hosMH0Q",
-      "ch4_sheru": "fhZR_0GqkOo",
-      "ch5_dharma": "i-2aS1QWSU0"
-    },
     "2026-12-25:evening_7pm": {
       "ch1_t4g": "uPUwqSsQnt0",
       "ch2_tools4genz": "WBN1lSql1R0",
@@ -604,6 +589,12 @@
       "ch3_edu": "UaM5oUwm1Uc",
       "ch4_sheru": "skiAfwbBJQg",
       "ch5_dharma": "pYjkxXoG9p4"
+    },
+    "2027-01-02:evening_7pm": {
+      "ch1_t4g": "okS7UFBFHvg",
+      "ch2_tools4genz": "RdvX6gzY2BI",
+      "ch4_sheru": "GX_BRZr3lwk",
+      "ch5_dharma": "gUM2XXGiKfM"
     }
   },
   "used_visual_urls": [
@@ -836,6 +827,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
       "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
       "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
       "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
@@ -894,8 +886,7 @@
       "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
       "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
       "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
-      "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
-      "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/"
+      "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/"
     ],
     "ch5_dharma": [
       "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%AF",
@@ -915,6 +906,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/startupcafe/vibe-coding-where-are-you-in-my-personal-toolbox-1eeb",
       "https://dev.to/thethirdcup/ink-diff-your-ai-moved-the-code-your-map-didnt-243f",
       "https://dev.to/shubham399/my-agent-team-costs-33x-one-chat-here-is-what-it-bought-41n4",
       "https://dev.to/amananandrai/i-rebuilt-indias-monuments-in-threejs-with-claude-opus-56-and-now-they-have-weather-enp",
@@ -973,30 +965,29 @@
       "https://dev.to/gramli/more-tests-less-confidence-unit-testing-in-the-ai-age-40gp",
       "https://dev.to/devteam/congrats-to-the-presage-smartspectra-sdk-challenge-winners-563b",
       "https://dev.to/codenewbie/you-dont-have-to-want-to-be-a-developer-to-build-something-anymore-10ac",
-      "https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0",
-      "https://dev.to/maame-codes/be-honest-how-much-of-your-code-did-ai-write-in-2026-i-asked-a-room-full-of-developers-first-58n1"
+      "https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0"
     ]
   },
   "recent_palettes": {
     "ch1_t4g": [
-      "d08_swiss_kinetic_limestone",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
       "d01_braun_swiss_orange",
       "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
-      "d01_braun_swiss_orange"
+      "d01_braun_swiss_orange",
+      "dark_doc"
     ],
     "ch2_tools4genz": [
-      "d07_emerald_quant_telemetry",
       "d09_macos_ide_indigo",
       "d05_neo_brutalist_zine",
       "dark_doc",
       "d07_emerald_quant_telemetry",
       "d02_vercel_blueprint_cobalt",
       "d05_neo_brutalist_zine",
-      "d09_macos_ide_indigo"
+      "d09_macos_ide_indigo",
+      "d02_vercel_blueprint_cobalt"
     ],
     "ch3_edu": [
       "dark_doc",
@@ -1009,34 +1000,34 @@
       "d03_warm_editorial_paper"
     ],
     "ch4_sheru": [
-      "d05_neo_brutalist_zine",
       "d03_warm_editorial_paper",
       "kids_starlight",
       "d05_neo_brutalist_zine",
       "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
       "kids_starlight",
-      "d04_frosted_ice_glass"
+      "d04_frosted_ice_glass",
+      "d03_warm_editorial_paper"
     ],
     "ch5_dharma": [
-      "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
-      "d08_swiss_kinetic_limestone"
+      "d08_swiss_kinetic_limestone",
+      "sacred_obsidian"
     ]
   },
   "recent_openers": {
     "ch1_t4g": [
-      "kinetic_hook",
       "kinetic_word_stack",
       "kinetic_hook",
       "kinetic_hook",
       "split_vs",
       "vision_scanner",
+      "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook"
     ],
@@ -1048,7 +1039,7 @@
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
-      "kinetic_hook"
+      "attention_matrix"
     ],
     "ch3_edu": [
       "split_vs",
@@ -1062,18 +1053,18 @@
     ],
     "ch4_sheru": [
       "vision_scanner",
-      "vision_scanner",
       "kinetic_hook",
       "kinetic_hook",
       "quote_spotlight",
       "storybook_diorama",
       "kinetic_hook",
-      "storybook_diorama"
+      "storybook_diorama",
+      "kinetic_hook"
     ],
     "ch5_dharma": [
       "dharma_mantra",
-      "dharma_mantra",
       "sacred_mandala",
+      "dharma_mantra",
       "dharma_mantra",
       "dharma_mantra",
       "dharma_mantra",
