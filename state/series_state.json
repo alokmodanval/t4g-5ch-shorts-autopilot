@@ -1,5 +1,5 @@
 {
-  "next_dharma_day": 83,
+  "next_dharma_day": 84,
   "completed_days": [
     1,
     2,
@@ -82,12 +82,14 @@
     79,
     80,
     81,
-    82
+    82,
+    83
   ],
-  "edu_topic_index": 82,
-  "sheru_topic_index": 84,
+  "edu_topic_index": 83,
+  "sheru_topic_index": 85,
   "recent_topics": {
     "ch1_t4g": [
+      "2027 AI Autonomous Pentesting Shift",
       "AI Projects Failure List",
       "AI Invents Strange New Math",
       "2027 AI Cost Prediction",
@@ -146,10 +148,10 @@
       "SpaceX Engineers Cool Data Centers",
       "Hyprlabs Shape-Shifting Delivery Robots",
       "SpaceX 64-Foot Noise Wall",
-      "Instinct AI launches own app",
-      "Nvidia Stock Gives Back Gains"
+      "Instinct AI launches own app"
     ],
     "ch2_tools4genz": [
+      "Sync AI Code and Maps",
       "Agent Team vs Chat Cost",
       "Claude 5.6 Three.js Weather",
       "Claude 5.6 on AWS Bedrock",
@@ -208,10 +210,10 @@
       "Hackathon Winners Study Workflow",
       "AI Unit Test Confidence Audit",
       "MCP AI Integration",
-      "Presage SmartSpectra SDK Challenge Winners",
-      "Podcast Led Build Workflow"
+      "Presage SmartSpectra SDK Challenge Winners"
     ],
     "ch3_edu": [
+      "Pauli Exclusion Principle Explained",
       "Rutherford Alpha Scattering Experiment",
       "Hund's Rule Atomic Stability",
       "Wien's Displacement Law Explained",
@@ -270,10 +272,10 @@
       "Radioactive Decay Carbon Dating Physics",
       "Carnot Engine Efficiency",
       "Faraday's Law of Electromagnetic Induction",
-      "Tyndall Effect Colloid Scattering Physics",
-      "Gravitation & Escape Velocity"
+      "Tyndall Effect Colloid Scattering Physics"
     ],
     "ch4_sheru": [
+      "Chhote Sheru Aur Chamkti Parchayi Raaz",
       "Meenu Billi Aur Gayab Akshar Raaz",
       "Tinku Aur Pyaasi Ret Ka Raaz",
       "Golu Haathi Aur Sapno Ke Ghunghru Ka Raaz",
@@ -332,10 +334,10 @@
       "Chhote Sheru Aur Baadlo Ka Raaz",
       "Meenu Billi Aur Khamosh Sangeet",
       "Tinku Kachhua Aur Sunehra Sandook",
-      "Golu Haathi Aur Whisper Tree Ka Raaz",
-      "Cheeku Tota Aur Udte Phalon Ka Raaz"
+      "Golu Haathi Aur Whisper Tree Ka Raaz"
     ],
     "ch5_dharma": [
+      "Day 83 Rigveda 1.9.3",
       "Day 82 Rigveda 1.9.2",
       "Day 81 Rigveda 1.9.1",
       "Day 80 Rigveda 1.8.10",
@@ -394,15 +396,14 @@
       "Day 27 Rigveda 1.3.9",
       "Day 26 Rigveda 1.3.8",
       "Day 25 Rigveda 1.3.7",
-      "Day 24 Rigveda 1.3.6",
-      "Day 23 Rigveda 1.3.5"
+      "Day 24 Rigveda 1.3.6"
     ]
   },
   "last_success_date_ist": {
     "ch1_t4g": "2027-01-02",
     "ch2_tools4genz": "2027-01-02",
-    "ch3_edu": "2027-01-01",
-    "ch4_sheru": "2027-01-01",
+    "ch3_edu": "2027-01-02",
+    "ch4_sheru": "2027-01-02",
     "ch5_dharma": "2027-01-02"
   },
   "last_success_slot_ist": {
@@ -596,6 +597,13 @@
       "ch3_edu": "HLsiGAB1fYM",
       "ch4_sheru": "oOqoQBnCTyQ",
       "ch5_dharma": "SOHm_bD-IkU"
+    },
+    "2027-01-02:noon_12pm": {
+      "ch1_t4g": "key24VvfRD4",
+      "ch2_tools4genz": "UiYP1rqI4jg",
+      "ch3_edu": "UaM5oUwm1Uc",
+      "ch4_sheru": "skiAfwbBJQg",
+      "ch5_dharma": "pYjkxXoG9p4"
     }
   },
   "used_visual_urls": [
@@ -828,6 +836,7 @@
   },
   "recent_sources": {
     "ch1_t4g": [
+      "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
       "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
       "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
       "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
@@ -886,8 +895,7 @@
       "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
       "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
       "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
-      "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
-      "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/"
+      "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/"
     ],
     "ch5_dharma": [
       "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%AF",
@@ -907,6 +915,7 @@
       "https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda/Book_1/Hymn_3"
     ],
     "ch2_tools4genz": [
+      "https://dev.to/thethirdcup/ink-diff-your-ai-moved-the-code-your-map-didnt-243f",
       "https://dev.to/shubham399/my-agent-team-costs-33x-one-chat-here-is-what-it-bought-41n4",
       "https://dev.to/amananandrai/i-rebuilt-indias-monuments-in-threejs-with-claude-opus-56-and-now-they-have-weather-enp",
       "https://dev.to/ndcodes/the-newest-claude-is-on-aws-if-your-data-stays-in-the-uk-you-want-the-older-one-4cgc",
@@ -970,69 +979,69 @@
   },
   "recent_palettes": {
     "ch1_t4g": [
-      "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
       "dark_doc",
       "d02_vercel_blueprint_cobalt",
       "d08_swiss_kinetic_limestone",
       "d01_braun_swiss_orange",
       "d02_vercel_blueprint_cobalt",
-      "d08_swiss_kinetic_limestone"
+      "d08_swiss_kinetic_limestone",
+      "d01_braun_swiss_orange"
     ],
     "ch2_tools4genz": [
-      "dark_doc",
       "d07_emerald_quant_telemetry",
       "d09_macos_ide_indigo",
       "d05_neo_brutalist_zine",
       "dark_doc",
       "d07_emerald_quant_telemetry",
       "d02_vercel_blueprint_cobalt",
-      "d05_neo_brutalist_zine"
+      "d05_neo_brutalist_zine",
+      "d09_macos_ide_indigo"
     ],
     "ch3_edu": [
-      "d03_warm_editorial_paper",
       "dark_doc",
       "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
       "dark_doc",
       "d06_cad_cyanotype_light",
       "d04_frosted_ice_glass",
-      "dark_doc"
+      "dark_doc",
+      "d03_warm_editorial_paper"
     ],
     "ch4_sheru": [
-      "kids_starlight",
       "d05_neo_brutalist_zine",
       "d03_warm_editorial_paper",
       "kids_starlight",
       "d05_neo_brutalist_zine",
       "d04_frosted_ice_glass",
       "d03_warm_editorial_paper",
-      "kids_starlight"
+      "kids_starlight",
+      "d04_frosted_ice_glass"
     ],
     "ch5_dharma": [
-      "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
       "d03_warm_editorial_paper",
       "d08_swiss_kinetic_limestone",
       "sacred_obsidian",
-      "d03_warm_editorial_paper"
+      "d03_warm_editorial_paper",
+      "d08_swiss_kinetic_limestone"
     ]
   },
   "recent_openers": {
     "ch1_t4g": [
-      "vision_scanner",
       "kinetic_hook",
       "kinetic_word_stack",
       "kinetic_hook",
       "kinetic_hook",
       "split_vs",
       "vision_scanner",
+      "kinetic_hook",
       "kinetic_hook"
     ],
     "ch2_tools4genz": [
-      "packet_flow",
+      "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
       "kinetic_hook",
@@ -1042,30 +1051,30 @@
       "kinetic_hook"
     ],
     "ch3_edu": [
-      "orbital_atom",
       "split_vs",
       "kinetic_hook",
       "nested_funnel",
       "kinetic_hook",
       "kinetic_hook",
       "orbital_atom",
+      "orbital_atom",
       "orbital_atom"
     ],
     "ch4_sheru": [
-      "storybook_diorama",
       "vision_scanner",
       "vision_scanner",
       "kinetic_hook",
       "kinetic_hook",
       "quote_spotlight",
       "storybook_diorama",
-      "kinetic_hook"
+      "kinetic_hook",
+      "storybook_diorama"
     ],
     "ch5_dharma": [
       "dharma_mantra",
       "dharma_mantra",
-      "dharma_mantra",
       "sacred_mandala",
+      "dharma_mantra",
       "dharma_mantra",
       "dharma_mantra",
       "dharma_mantra",
